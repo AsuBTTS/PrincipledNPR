@@ -1,5 +1,9 @@
 # 渲染管线
 
+## MatCap
+
+`NPREditor/Private/NPRMatCapGraph.cpp` 从普通表面或直接连接的 Substrate BSDF 取得法线，转到相机空间后调用插件资产 `MF_MatCap`。复用函数使用 UE 原生节点计算 UV、纹理采样、颜色与混合。`NPRMatCapMaterialBuilder` 把函数的 `Contribution` 输出加到传统或兼容 Substrate 根节点的 Emissive，也可将 `BlendedColor` 接到兼容表面的颜色输入。着色运行在 Surface 材质内，`NPRRuntime` 加载并校验每槽的材质与持久化参数，同时支持从 Style Profile 重新应用风格。[函数接口与 GPU 验证](../features/matcap-material-function.md)
+
 本插件当前没有独立的 `Shaders/` 源码目录。Outline 通过 UE 材质资产实现；`Tools/create_outline_backend_assets.py` 是其可读构造来源，Screen HLSL 写在材质 Custom 节点中。HLSL 是 GPU 执行的着色程序语言；Custom 节点允许把一段 HLSL 放入材质图。
 
 ## Outline 数据流

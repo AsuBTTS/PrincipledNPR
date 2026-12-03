@@ -1,0 +1,241 @@
+{
+  "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "resolution": [
+    257,
+    257
+  ],
+  "textureResolution": [
+    256,
+    256
+  ],
+  "framebuffer": "RGBA32F linear",
+  "checks": [
+    {
+      "name": "disable, zero weight and missing texture return base",
+      "pass": true,
+      "readback": {
+        "base": [
+          0.22,
+          0.3,
+          0.43
+        ],
+        "half": [
+          0.36098,
+          0.40098,
+          0.46598
+        ],
+        "full": [
+          0.501961,
+          0.501961,
+          0.501961
+        ]
+      }
+    },
+    {
+      "name": "half weight is exact coverage interpolation",
+      "pass": true,
+      "readback": {
+        "red": [
+          0.22,
+          0.36098,
+          0.501961
+        ]
+      }
+    },
+    {
+      "name": "four blend equations",
+      "pass": true,
+      "readback": [
+        {
+          "mode": "Replace",
+          "rgb": [
+            0.501961,
+            0.501961,
+            0.501961
+          ],
+          "pass": true
+        },
+        {
+          "mode": "Add",
+          "rgb": [
+            0.721961,
+            0.801961,
+            0.931961
+          ],
+          "pass": true
+        },
+        {
+          "mode": "Multiply",
+          "rgb": [
+            0.110431,
+            0.150588,
+            0.215843
+          ],
+          "pass": true
+        },
+        {
+          "mode": "Screen",
+          "rgb": [
+            0.611529,
+            0.651373,
+            0.716118
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "intensity scales source, tint is decoded sRGB, coverage stays separate",
+      "pass": true,
+      "readback": {
+        "addAtIntensity4": [
+          2.227843,
+          2.307843,
+          2.437843
+        ],
+        "multiplyAtIntensity0": [
+          0,
+          0,
+          0
+        ],
+        "tintFF8000": [
+          0.501961,
+          0.108354,
+          0
+        ]
+      }
+    },
+    {
+      "name": "UV scale, offset, quarter turn and clamp",
+      "pass": true,
+      "readback": {
+        "original": [
+          0.664997,
+          0.5,
+          0.25098
+        ],
+        "scale2": [
+          0.830009,
+          0.5,
+          0.25098
+        ],
+        "scale025": [
+          0.541253,
+          0.5,
+          0.25098
+        ],
+        "vertical": [
+          0.335003,
+          0.169991
+        ],
+        "offset015": [
+          0.815594,
+          0.5,
+          0.25098
+        ],
+        "rotate90": [
+          0.5,
+          0.664997,
+          0.25098
+        ],
+        "clamped": [
+          1,
+          0.5,
+          0.25098
+        ]
+      }
+    },
+    {
+      "name": "mesh mask channel, inversion, strength and empty mask",
+      "pass": true,
+      "readback": {
+        "maskLeft": [
+          0.22,
+          0.3,
+          0.43
+        ],
+        "maskRight": [
+          0.501961,
+          0.501961,
+          0.501961
+        ],
+        "halfMaskLeft": [
+          0.36098,
+          0.40098,
+          0.46598
+        ],
+        "greenTop": [
+          0.22,
+          0.3,
+          0.43
+        ],
+        "greenBottom": [
+          0.501961,
+          0.501961,
+          0.501961
+        ]
+      }
+    },
+    {
+      "name": "normal influence moves UV monotonically",
+      "pass": true,
+      "readback": {
+        "centerURGB": [
+          0.5,
+          0.692096,
+          0.854933
+        ]
+      }
+    },
+    {
+      "name": "off-axis correction recenters in perspective and is inert in orthographic",
+      "pass": true,
+      "readback": {
+        "offAxisU": [
+          0.414982,
+          0.458517,
+          0.502037
+        ],
+        "orthographicU": [
+          0.6649969220161438,
+          0.6649969220161438
+        ]
+      }
+    },
+    {
+      "name": "higher mip removes high-frequency texture detail",
+      "pass": true,
+      "readback": {
+        "levels": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "meanAdjacentRedDifference": [
+          0.288093,
+          0.246565,
+          0.137944,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "simulated light changes base-color contribution while emissive addition stays fixed",
+      "pass": true,
+      "readback": {
+        "baseColorRedDelta": [
+          0.241129,
+          0.456317
+        ],
+        "emissiveRedDelta": [
+          0.501961,
+          0.501961
+        ]
+      }
+    }
+  ]
+}
