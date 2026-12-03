@@ -17,6 +17,6 @@ namespace NPRRimMaterialBuilder
 
 namespace NPRMatCapMaterialBuilder
 {
-    UMaterialInstanceConstant* Build(UMaterialInterface* Source, FString& Error);
+    UMaterialInstanceConstant* Build(UMaterialInterface* Source, FString& Error, bool bUpgradeControls = false);
     UMaterialInstanceConstant* Bake(UMaterialInstanceConstant* Preview, const FString& Root, FString& Error);
 }

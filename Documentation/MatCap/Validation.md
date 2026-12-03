@@ -77,3 +77,20 @@
 3. 以该关卡启动打包程序，使用 `-d3d12 -ExecCmds="Automation RunTests NPR.MatCap.RestoredMap" -TestExit="Automation Test Queue Empty"`。检查实际用例通过。首次 Game 运行发现恢复路径将 Cook 中的材质槽误判成外部替换。修正后检查范围包括重新创建 MID、参数读回和运行时更新。
 
 角色测试最初引用旧的生成 Toon 资产，加载时引擎发生访问异常。随后改用工程已存在的 Surface Toon 母材质和陈千语网格。本次验证范围包括相应的受控材质与组合。任意分层、透明、多 LOD、动画质量、完整 GI、Shipping 与生产性能需独立验证。
+
+
+## 最终回归与打包验证
+
+2026-12-03 在 Windows、UE 5.8.3、RTX 4060 Laptop GPU 和 DX12 SM6 下运行以下检查。
+
+| 检查 | 结果 |
+| --- | --- |
+| 构建 | Win64 Development 的 Editor 和 Game 目标均通过。 |
+| 编辑器 | 在 `L_MatCapDemo` 执行 `Automation RunTests NPR.`，26 项全部通过。覆盖原生 MatCap 面板、逐槽编辑、GPU 投影和描边，以及原有 Rim、Toon、Surface 回归。 |
+| Cook 与打包 | 将演示关卡和 `NPR.MatCap.EditorWorkflow` 生成的测试关卡一起 Cook，Stage 和 Archive 均通过。 |
+| 打包后的新关卡 | `NPR.MatCap.RestoredProfileMap` 通过。从磁盘恢复 Profile、材质槽和贴图，读回 UV 偏移、Mip 和混合方式，并在同一个 MID 上重新应用 Profile 和关卡配置。 |
+| 打包后的原演示关卡 | `NPR.MatCap.RestoredMap` 通过。恢复冷色球和暖色倒角模型各自保存的贴图与权重，并覆盖零权重与遮罩恢复。 |
+
+运行编辑器用例后，从 `Saved/NPR/MatCap/ProfileMap.txt` 读取生成的关卡包路径。将它和 `/Game/NPR/MatCapDemo/L_MatCapDemo` 放进 Win64 Development 的打包关卡列表。分别启动两张关卡，运行对应的 `NPR.MatCap.RestoredProfileMap` 或 `NPR.MatCap.RestoredMap`。测试生成的关卡以及派生材质只作为本地验证输入。
+
+窗口与 GPU 证据见 [MatCap 面板原图](MaterialFunctionEvidence/EditorPanel.png) 和 [材质函数验证](MaterialFunction.md#本轮-ue-验证)。本轮打包范围为 Win64 Development。Shipping、其他平台、复杂 Substrate 分层、真实投影阴影和生产性能需要专项验证。

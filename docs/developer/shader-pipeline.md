@@ -2,7 +2,7 @@
 
 ## MatCap
 
-`NPREditor/Private/NPRMatCapGraph.cpp` 使用 UE 原生法线、相机向量、变换、数学和纹理节点构造材质图。直接连接的 Substrate 根节点从各自的 BSDF 法线输入取样，再转为世界空间。`NPRMatCapMaterialBuilder` 复用 Rim 的原表面派生入口，将 MatCap 的线性贡献添加到传统 Emissive 或兼容的 Substrate 根节点，并在重新派生旧图时修正原有的法线接线。`NPRRuntime` 只加载和校验已保存的材质与槽配置。着色图直接在表面材质中执行，无独立渲染阶段。公式、限制及 GPU 验证见 [MatCap](../features/matcap.md)。
+`NPREditor/Private/NPRMatCapGraph.cpp` 从普通表面或直接连接的 Substrate BSDF 取得法线，转到相机空间后调用插件资产 `MF_MatCap`。复用函数使用 UE 原生节点计算 UV、纹理采样、颜色与混合。`NPRMatCapMaterialBuilder` 把函数的 `Contribution` 输出加到传统或兼容 Substrate 根节点的 Emissive，也可将 `BlendedColor` 接到兼容表面的颜色输入。着色运行在 Surface 材质内，`NPRRuntime` 加载并校验每槽的材质与持久化参数，同时支持从 Style Profile 重新应用风格。[函数接口与 GPU 验证](../features/matcap-material-function.md)
 
 本插件当前没有独立的 `Shaders/` 源码目录。Outline 通过 UE 材质资产实现；`Tools/create_outline_backend_assets.py` 是其可读构造来源，Screen HLSL 写在材质 Custom 节点中。HLSL 是 GPU 执行的着色程序语言；Custom 节点允许把一段 HLSL 放入材质图。
 

@@ -5,21 +5,19 @@
 #include "Materials/MaterialExpressionAdd.h"
 #include "Materials/MaterialExpressionCameraVectorWS.h"
 #include "Materials/MaterialExpressionComponentMask.h"
-#include "Materials/MaterialExpressionConstant2Vector.h"
-#include "Materials/MaterialExpressionDivide.h"
-#include "Materials/MaterialExpressionDotProduct.h"
+#include "Materials/MaterialExpressionFunctionInput.h"
 #include "Materials/MaterialExpressionLinearInterpolate.h"
-#include "Materials/MaterialExpressionMax.h"
+#include "Materials/MaterialExpressionMaterialFunctionCall.h"
 #include "Materials/MaterialExpressionMultiply.h"
 #include "Materials/MaterialExpressionNormalize.h"
 #include "Materials/MaterialExpressionPixelNormalWS.h"
 #include "Materials/MaterialExpressionScalarParameter.h"
-#include "Materials/MaterialExpressionSubtract.h"
 #include "Materials/MaterialExpressionSubstrate.h"
-#include "Materials/MaterialExpressionTextureSampleParameter2D.h"
+#include "Materials/MaterialExpressionTextureObjectParameter.h"
 #include "Materials/MaterialExpressionTransform.h"
 #include "Materials/MaterialExpressionVectorParameter.h"
 #include "Materials/MaterialExpressionVertexNormalWS.h"
+#include "Materials/MaterialFunctionInterface.h"
 
 namespace NPRMatCapGraph
 {
@@ -42,15 +40,6 @@ public:
         return Node;
     }
 
-    template<class T>
-    T* Binary(int32 Column, UMaterialExpression* A, UMaterialExpression* B)
-    {
-        auto* Node = Create<T>(Column);
-        Node->A.Connect(0, A);
-        Node->B.Connect(0, B);
-        return Node;
-    }
-
     UMaterialExpression* Channels(int32 Column, UMaterialExpression* Source, bool R, bool G, bool B)
     {
         auto* Node = Create<UMaterialExpressionComponentMask>(Column);
@@ -62,14 +51,14 @@ public:
         return Node;
     }
 
-    UMaterialExpression* Scalar(const TCHAR* Name, float Default)
+    UMaterialExpression* Scalar(const TCHAR* Name, float Default, float Min = 0, float Max = 1)
     {
         auto* Node = Create<UMaterialExpressionScalarParameter>(0);
         Node->Group = TEXT("MatCap");
         Node->ParameterName = Name;
         Node->DefaultValue = Default;
-        Node->SliderMin = 0;
-        Node->SliderMax = 1;
+        Node->SliderMin = Min;
+        Node->SliderMax = Max;
         return Node;
     }
 
@@ -91,18 +80,22 @@ public:
         return Node;
     }
 
-    UMaterialExpression* Sample(int32 Column, const TCHAR* Name, UTexture2D* Default, UMaterialExpression* UV)
+    UMaterialExpression* TextureObject(const TCHAR* Name, UTexture2D* Default)
     {
-        auto* Node = Create<UMaterialExpressionTextureSampleParameter2D>(Column);
+        auto* Node = Create<UMaterialExpressionTextureObjectParameter>(0);
         Node->Group = TEXT("MatCap");
         Node->ParameterName = Name;
         Node->Texture = Default;
         Node->SamplerType = SAMPLERTYPE_Color;
-        Node->SamplerSource = SSM_Clamp_WorldGroupSettings;
-        if (UV)
-        {
-            Node->Coordinates.Connect(0, UV);
-        }
+        return Node;
+    }
+
+    UMaterialExpression* Vector(const TCHAR* Name, FLinearColor Default)
+    {
+        auto* Node = Create<UMaterialExpressionVectorParameter>(0);
+        Node->ParameterName = Name;
+        Node->Group = TEXT("MatCap");
+        Node->DefaultValue = Default;
         return Node;
     }
 
@@ -167,12 +160,19 @@ void UpgradeSubstrateNormal(UMaterial& Material)
     }
 }
 
-UMaterialExpression* Add(UMaterial& Material)
+UMaterialExpressionMaterialFunctionCall* Add(UMaterial& Material)
 {
-    FNodes Nodes(Material);
     auto* White = LoadObject<UTexture2D>(nullptr, TEXT("/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture"));
     auto* Black = LoadObject<UTexture2D>(nullptr, TEXT("/Engine/EngineResources/Black.Black"));
-    if (!White || !Black)
+    auto* Function = LoadObject<UMaterialFunctionInterface>(nullptr, TEXT("/PrincipledNPR/MatCap/MF_MatCap.MF_MatCap"));
+    if (!White || !Black || !Function)
+    {
+        return nullptr;
+    }
+
+    FNodes Nodes(Material);
+    auto* Call = Nodes.Create<UMaterialExpressionMaterialFunctionCall>(5, TEXT("NPR MatCap"));
+    if (!Call->SetMaterialFunction(Function))
     {
         return nullptr;
     }
@@ -190,45 +190,40 @@ UMaterialExpression* Add(UMaterial& Material)
     }
     auto* Normalize = Nodes.Create<UMaterialExpressionNormalize>(2);
     Normalize->VectorInput.Connect(0, NormalBlend);
-    auto* N = Nodes.ToCamera(3, Normalize);
-    auto* NormalXY = Nodes.Channels(4, N, true, true, false);
-    auto* NormalZ = Nodes.Channels(4, N, false, false, true);
 
-    // Minimal rotation from the camera's forward axis to the per-pixel view ray.
     auto* Ray = Nodes.Create<UMaterialExpressionMultiply>(3);
     Ray->A.Connect(0, Nodes.ToCamera(2, Nodes.Create<UMaterialExpressionCameraVectorWS>(1)));
     Ray->ConstB = -1.f;
-    auto* RayXY = Nodes.Channels(4, Ray, true, true, false);
-    auto* RayZ = Nodes.Channels(4, Ray, false, false, true);
-    auto* Facing = Nodes.Binary<UMaterialExpressionDotProduct>(4, N, Ray);
-    auto* Numerator = Nodes.Binary<UMaterialExpressionAdd>(5, Facing, NormalZ);
-    auto* RayScale = Nodes.Create<UMaterialExpressionAdd>(5);
-    RayScale->A.Connect(0, RayZ);
-    RayScale->ConstB = 1.f;
-    auto* Denominator = Nodes.Create<UMaterialExpressionMax>(6);
-    Denominator->A.Connect(0, RayScale);
-    Denominator->ConstB = .001f;
-    auto* Factor = Nodes.Binary<UMaterialExpressionDivide>(7, Numerator, Denominator);
-    auto* Correction = Nodes.Binary<UMaterialExpressionMultiply>(8, RayXY, Factor);
-    auto* Corrected = Nodes.Binary<UMaterialExpressionSubtract>(9, NormalXY, Correction);
-    auto* Projected = Nodes.Lerp(9, NormalXY, Corrected, Nodes.Scalar(Perspective, 0));
 
-    auto* SignedScale = Nodes.Create<UMaterialExpressionConstant2Vector>(8);
-    SignedScale->R = .5f;
-    SignedScale->G = -.5f;
-    auto* UV = Nodes.Create<UMaterialExpressionAdd>(10, TEXT("相机右方对应 U 增大，上方对应 V 减小"));
-    UV->A.Connect(0, Nodes.Binary<UMaterialExpressionMultiply>(9, Projected, SignedScale));
-    UV->ConstB = .5f;
-
-    auto* Color = Nodes.Channels(10, Nodes.Sample(10, Texture, Black, UV), true, true, true);
-    auto* MaskRed = Nodes.Channels(10, Nodes.Sample(9, Mask, White, nullptr), true, false, false);
-    auto* TintValue = Nodes.Create<UMaterialExpressionVectorParameter>(0);
-    TintValue->ParameterName = Tint;
-    TintValue->Group = TEXT("MatCap");
-    TintValue->DefaultValue = FLinearColor::White;
-    auto* TintRGB = Nodes.Channels(1, TintValue, true, true, true);
-    auto* Colored = Nodes.Binary<UMaterialExpressionMultiply>(11, Color, TintRGB);
-    auto* Blend = Nodes.Binary<UMaterialExpressionMultiply>(11, MaskRed, Nodes.Scalar(Weight, 0));
-    return Nodes.Binary<UMaterialExpressionMultiply>(11, Colored, Blend);
+    const TPair<FName, UMaterialExpression*> Pins[] = {
+        {TEXT("CameraNormal"), Nodes.ToCamera(3, Normalize)},
+        {TEXT("CameraRay"), Ray},
+        {TEXT("Perspective"), Nodes.Scalar(Perspective, 0)},
+        {TEXT("MatCapTexture"), Nodes.TextureObject(Texture, Black)},
+        {TEXT("MaskTexture"), Nodes.TextureObject(Mask, White)},
+        {TEXT("Weight"), Nodes.Scalar(Weight, 0)},
+        {TEXT("Tint"), Nodes.Channels(1, Nodes.Vector(Tint, FLinearColor::White), true, true, true)},
+        {TEXT("UVScale"), Nodes.Channels(1, Nodes.Vector(UVScale, FLinearColor(1, 1, 0)), true, true, false)},
+        {TEXT("UVOffset"), Nodes.Channels(1, Nodes.Vector(UVOffset, FLinearColor(0, 0, 0)), true, true, false)},
+        {TEXT("RotationDegrees"), Nodes.Scalar(Rotation, 0, -180, 180)},
+        {TEXT("MipBias"), Nodes.Scalar(MipBias, 0, 0, 8)},
+        {TEXT("Intensity"), Nodes.Scalar(Intensity, 1, 0, 4)},
+        {TEXT("MaskChannel"), Nodes.Scalar(MaskChannel, 0, 0, 3)},
+        {TEXT("MaskStrength"), Nodes.Scalar(MaskStrength, 1)},
+        {TEXT("InvertMask"), Nodes.Scalar(InvertMask, 0)},
+    };
+    for (const auto& Pin : Pins)
+    {
+        auto* Input = Call->FunctionInputs.FindByPredicate([&Pin](const FFunctionExpressionInput& Entry)
+        {
+            return Entry.ExpressionInput && Entry.ExpressionInput->InputName == Pin.Key;
+        });
+        if (!Input)
+        {
+            return nullptr;
+        }
+        Input->Input.Connect(0, Pin.Value);
+    }
+    return Call;
 }
 }

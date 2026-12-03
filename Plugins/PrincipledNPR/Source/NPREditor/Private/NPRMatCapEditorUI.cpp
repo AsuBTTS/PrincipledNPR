@@ -1,10 +1,14 @@
 #include "NPRMatCapEditorUI.h"
 #include "NPRMatCapGraph.h"
 
+#include "AssetThumbnail.h"
+#include "AssetToolsModule.h"
 #include "Components/MeshComponent.h"
 #include "Editor.h"
 #include "Engine/Selection.h"
 #include "Engine/Texture2D.h"
+#include "Factories/DataAssetFactory.h"
+#include "FileHelpers.h"
 #include "IDetailsView.h"
 #include "Materials/MaterialInstanceConstant.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -19,6 +23,7 @@
 #include "UObject/StrongObjectPtr.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/Layout/SSplitter.h"
 #include "Widgets/Layout/SWrapBox.h"
@@ -43,6 +48,8 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
     TSharedPtr<FNPRCharacterPreview> Preview;
     TSharedPtr<IDetailsView> Details;
     TSharedPtr<SVerticalBox> Targets;
+    TSharedPtr<FAssetThumbnailPool> TextureThumbnailPool;
+    TSharedPtr<FAssetThumbnail> TextureThumbnail;
     FDelegateHandle Undo;
     FString Status;
     bool bPending = false;
@@ -50,6 +57,9 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
 
     void NotifyPostChange(const FPropertyChangedEvent& Event, FProperty* Property) override
     {
+        const FName Member = Event.GetMemberPropertyName();
+        if (Member == GET_MEMBER_NAME_CHECKED(UNPRMatCapEditorOptions, Profile) ||
+            Member == GET_MEMBER_NAME_CHECKED(UNPRMatCapEditorOptions, MaterialKind)) return;
         if (auto* Draft = Current()) Draft->bDirty = true;
         bPending = true;
     }
@@ -68,6 +78,96 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
         return Slots ? Slots->Find(Slot) : nullptr;
     }
 
+    UTexture2D* SelectedTexture()
+    {
+        const auto* Draft = Current();
+        return Draft ? Draft->Options->Parameters.Texture.Get() : nullptr;
+    }
+
+    void RefreshThumbnail()
+    {
+        TextureThumbnail->SetAsset(SelectedTexture());
+    }
+
+    bool ReplaceDraftParameters(const FNPRMatCapParameters& Parameters, const FText& TransactionText)
+    {
+        auto* Draft = Current();
+        if (!Draft) return false;
+        const FScopedTransaction Transaction(TransactionText);
+        Draft->Options->Modify();
+        Draft->Options->Parameters = Parameters;
+        Draft->bDirty = true;
+        Details->ForceRefresh();
+        return Update();
+    }
+
+    bool LoadProfile()
+    {
+        const auto* Draft = Current();
+        if (!Draft || !IsValid(Draft->Options->Profile))
+        {
+            bError = true;
+            Status = TEXT("请先选择一个 Style Profile。");
+            return false;
+        }
+        FNPRMatCapParameters Resolved;
+        if (!Draft->Options->Profile->ResolveMatCapParameters(Draft->Options->MaterialKind, Resolved, Status))
+        {
+            bError = true;
+            return false;
+        }
+        return ReplaceDraftParameters(Resolved, NSLOCTEXT("NPR", "LoadMatCapStyle", "读取 MatCap 风格"));
+    }
+
+    bool SaveProfileDefaults()
+    {
+        auto* Draft = Current();
+        if (!Draft) return false;
+        const auto& Values = Draft->Options->Parameters;
+        bError = !Values.Validate(Status);
+        if (bError) return false;
+        for (const auto* Texture : {Values.Texture.Get(), Values.Mask.Get()})
+        {
+            if (Texture && !FPackageName::DoesPackageExist(Texture->GetOutermost()->GetName()))
+            {
+                Status = TEXT("请先保存 MatCap 贴图和遮罩资产。");
+                bError = true;
+                return false;
+            }
+        }
+
+        auto* Profile = Draft->Options->Profile.Get();
+        const bool bNew = !IsValid(Profile);
+        if (bNew)
+        {
+            auto* Factory = NewObject<UDataAssetFactory>();
+            Factory->DataAssetClass = UNPRStyleProfile::StaticClass();
+            Profile = Cast<UNPRStyleProfile>(FAssetToolsModule::GetModule().Get().CreateAssetWithDialog(
+                TEXT("SP_MatCap"), TEXT("/Game/NPR/Styles"), UNPRStyleProfile::StaticClass(), Factory, NAME_None, false));
+            if (!Profile) return false;
+        }
+        if (Profile->SchemaVersion != 1)
+        {
+            Status = TEXT("此风格版本不支持保存 MatCap。");
+            bError = true;
+            return false;
+        }
+        {
+            const FScopedTransaction Transaction(NSLOCTEXT("NPR", "SaveMatCapStyle", "写入 MatCap 风格默认值"));
+            Profile->Modify();
+            Profile->MatCap = Values;
+            Profile->Defaults.Values.Remove(FName(NPRMatCapContract::WeightId));
+            if (bNew) Profile->StyleId = Profile->GetFName();
+            Draft->Options->Modify();
+            Draft->Options->Profile = Profile;
+            Profile->MarkPackageDirty();
+        }
+        bError = !UEditorLoadingAndSavingUtils::SavePackages({Profile->GetOutermost()}, true);
+        Status = bError ? TEXT("无法保存风格资产，修改仍在内存中。") : TEXT("已保存 MatCap 风格默认值。");
+        Details->ForceRefresh();
+        return !bError;
+    }
+
     void ReadActor(AActor* Selected, bool bForce = false)
     {
         if (!bForce && Actor.Get() == Selected && Mesh.IsValid()) return;
@@ -79,6 +179,7 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
         Preview->ClearMaterialOverrides();
         Preview->LoadActor(Selected);
         Details->SetObject(nullptr);
+        RefreshThumbnail();
         Targets->ClearChildren();
         Status = TEXT("请在关卡大纲中只选中一个角色或静态网格对象。");
         bError = false;
@@ -108,10 +209,16 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
             Draft.Options.Reset(NewObject<UNPRMatCapEditorOptions>(GetTransientPackage(), NAME_None, RF_Transactional));
             if (auto* Component = Binding(Target, Index))
             {
-                if (const auto* Saved = Component->FindMatCap(Target, Index)) Draft.Options->Parameters = Saved->Parameters;
+                if (const auto* Saved = Component->FindMatCap(Target, Index))
+                {
+                    Draft.Options->Parameters = Saved->Parameters;
+                    Draft.Options->Profile = Saved->Profile;
+                    Draft.Options->MaterialKind = Saved->MaterialKind;
+                }
             }
         }
         Details->SetObject(Draft.Options.Get());
+        RefreshThumbnail();
         Preview->SelectRegion(Target, Index);
         Status = TEXT("请选择光泽贴图，勾选启用，再调整混合权重。");
         bError = false;
@@ -124,6 +231,7 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
         auto* Draft = Current();
         if (!Draft || !IsValid(Target)) return false;
         const auto& Values = Draft->Options->Parameters;
+        RefreshThumbnail();
         if (!Values.Validate(Status)) { bError = true; return false; }
         auto* Source = Target->GetMaterial(Slot);
         if (Draft->bDirty && Draft->Source.IsValid() && Draft->Source.Get() != Source)
@@ -144,16 +252,24 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
             bError = false;
             return true;
         }
-        if (!Draft->PreviewMID || Draft->Source.Get() != Source)
+        const auto NeedsControls = [&Values](const UMaterialInterface* Material)
+        {
+            return (Values.RequiresFunctionControls() && !FNPRMatCapParameters::HasFunctionControls(Material)) ||
+                (Values.Integration == ENPRMatCapIntegration::SurfaceColor && !FNPRMatCapParameters::SupportsSurfaceColor(Material));
+        };
+        const bool bUpgradePreview = Draft->PreviewMID && !Draft->Prepared && NeedsControls(Draft->PreviewMID.Get());
+        if (!Draft->PreviewMID || Draft->Source.Get() != Source || bUpgradePreview)
         {
             Draft->PreviewMID.Reset();
             Draft->Prepared.Reset();
             Draft->Source = Source;
             const auto* SourceGraph = Source ? Source->GetMaterial() : nullptr;
-            if (!FNPRMatCapParameters::IsSupported(Source) ||
+            const bool bHasMatCap = FNPRMatCapParameters::IsSupported(Source);
+            const bool bUpgradeControls = bHasMatCap && NeedsControls(Source);
+            if (!bHasMatCap || bUpgradeControls ||
                 (SourceGraph && NPRMatCapGraph::NeedsSubstrateNormalUpgrade(*SourceGraph)))
             {
-                Draft->Prepared.Reset(NPRMatCapMaterialBuilder::Build(Source, Status));
+                Draft->Prepared.Reset(NPRMatCapMaterialBuilder::Build(Source, Status, bUpgradeControls));
                 if (!Draft->Prepared) { Preview->SetMaterialOverride(Target, Slot, nullptr); bError = true; return false; }
             }
             auto* MID = Cast<UMaterialInstanceDynamic>(Source);
@@ -195,6 +311,8 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
         Settings.Mesh = Target;
         Settings.Slot = Slot;
         Settings.Parameters = Draft->Options->Parameters;
+        Settings.Profile = Draft->Options->Profile;
+        Settings.MaterialKind = Draft->Options->MaterialKind;
         if ((Settings.Parameters.Texture && Settings.Parameters.Texture->GetOutermost() == GetTransientPackage()) ||
             (Settings.Parameters.Mask && Settings.Parameters.Mask->GetOutermost() == GetTransientPackage()))
         {
@@ -261,6 +379,8 @@ void SNPRMatCapEditor::Construct(const FArguments& Args)
 {
     Impl = MakeUnique<FImpl>();
     Impl->Preview = MakeNPRCharacterPreview();
+    Impl->TextureThumbnailPool = MakeShared<FAssetThumbnailPool>(4);
+    Impl->TextureThumbnail = MakeShared<FAssetThumbnail>(FAssetData(), 96, 96, Impl->TextureThumbnailPool);
     FDetailsViewArgs DetailsArgs;
     DetailsArgs.bAllowSearch = false;
     DetailsArgs.NotifyHook = Impl.Get();
@@ -276,9 +396,12 @@ void SNPRMatCapEditor::Construct(const FArguments& Args)
                 auto* Binding = Impl->Binding(Impl->Mesh.Get(), Impl->Slot);
                 const auto* Saved = Binding ? Binding->FindMatCap(Impl->Mesh.Get(), Impl->Slot) : nullptr;
                 Draft->Options->Parameters = Saved ? Saved->Parameters : FNPRMatCapParameters();
+                Draft->Options->Profile = Saved ? Saved->Profile.Get() : nullptr;
+                Draft->Options->MaterialKind = Saved ? Saved->MaterialKind : ENPRMaterialKind::Generic;
                 Impl->Details->ForceRefresh();
             }
         }
+        Impl->RefreshThumbnail();
         Impl->Preview->Refresh();
     });
     Impl->Preview->SetRegionPicked([this](UMeshComponent* Mesh, int32 Slot, int32) { EditTarget(Mesh, Slot); });
@@ -295,6 +418,19 @@ void SNPRMatCapEditor::Construct(const FArguments& Args)
                     + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("隔离当前槽"))).OnClicked_Lambda([this] { Impl->Preview->Isolate(Impl->Mesh.Get(), Impl->Slot); return FReply::Handled(); })]
                     + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("显示全部材质"))).OnClicked_Lambda([this] { Impl->Preview->Isolate(nullptr, INDEX_NONE); return FReply::Handled(); })]]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 8)[SNew(STextBlock).Text_Lambda([this] { return FText::FromString(Impl->Actor.IsValid() ? Impl->Actor->GetActorLabel() : TEXT("未选中角色")); })]
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 4)
+                [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(6, 4))
+                    + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("读取风格"))).OnClicked_Lambda([this] { Impl->LoadProfile(); return FReply::Handled(); })]
+                    + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("保存风格默认值"))).OnClicked_Lambda([this] { Impl->SaveProfileDefaults(); return FReply::Handled(); })]
+                    + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("恢复默认值"))).OnClicked_Lambda([this]
+                    {
+                        Impl->ReplaceDraftParameters(FNPRMatCapParameters(), NSLOCTEXT("NPR", "ResetMatCap", "恢复 MatCap 默认值"));
+                        return FReply::Handled();
+                    })]]
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 4)
+                [SNew(SBox).WidthOverride(96).HeightOverride(96)
+                    .Visibility_Lambda([this] { return Impl->SelectedTexture() ? EVisibility::Visible : EVisibility::Collapsed; })
+                    [Impl->TextureThumbnail->MakeThumbnailWidget()]]
                 + SVerticalBox::Slot().AutoHeight()[Impl->Details.ToSharedRef()]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(SButton).Text(FText::FromString(TEXT("应用到所选槽"))).OnClicked_Lambda([this] { Impl->Apply(); return FReply::Handled(); })]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(STextBlock).AutoWrapText(true)
@@ -351,6 +487,42 @@ void SNPRMatCapEditor::Tick(const FGeometry& Geometry, double Time, float Delta)
 #include "UObject/SavePackage.h"
 #include "Widgets/Input/SCheckBox.h"
 #include "Widgets/SWindow.h"
+
+namespace
+{
+bool WriteMatCapProfileMap(const FString& Root, FNPRMatCapSlot Settings, FString& Error)
+{
+    const FString MapPath = Root / TEXT("L_ProfileBinding");
+    UPackage* Package = CreatePackage(*MapPath);
+    Package->SetPackageFlags(PKG_ContainsMap);
+    UWorld* World = UWorld::CreateWorld(EWorldType::Editor, false, TEXT("L_ProfileBinding"), Package);
+    World->SetFlags(RF_Public | RF_Standalone);
+
+    FActorSpawnParameters Spawn;
+    Spawn.Name = TEXT("NPRMatCapProfileProbe");
+    auto* Actor = World->SpawnActor<AStaticMeshActor>(FVector::ZeroVector, FRotator::ZeroRotator, Spawn);
+    auto* Mesh = Actor->GetStaticMeshComponent();
+    Mesh->SetMobility(EComponentMobility::Movable);
+    Mesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere")));
+    Mesh->SetMaterial(0, Settings.Source);
+    Settings.Mesh = Mesh;
+    Settings.Slot = 0;
+    auto* Binding = NewObject<UNPRStyleBindingComponent>(Actor, TEXT("MatCapProfileBinding"), RF_Transactional);
+    Actor->AddInstanceComponent(Binding);
+    Binding->RegisterComponent();
+    const bool bBound = Binding->ConfigureMatCap(Settings, Error);
+    Binding->RestoreMaterials();
+
+    FSavePackageArgs Args;
+    Args.TopLevelFlags = RF_Public | RF_Standalone;
+    Args.SaveFlags = SAVE_NoError;
+    const FString Filename = FPackageName::LongPackageNameToFilename(MapPath, FPackageName::GetMapPackageExtension());
+    const bool bSaved = bBound && UPackage::SavePackage(Package, World, *Filename, Args);
+    World->DestroyWorld(false);
+    World->RemoveFromRoot();
+    return bSaved && FFileHelper::SaveStringToFile(MapPath, *(FPaths::ProjectSavedDir() / TEXT("NPR/MatCap/ProfileMap.txt")));
+}
+}
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNPRMatCapEditorWorkflowTest, "NPR.MatCap.EditorWorkflow",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter | EAutomationTestFlags::NonNullRHI)
@@ -412,7 +584,36 @@ bool FNPRMatCapEditorWorkflowTest::RunTest(const FString&)
     TestTrue(TEXT("New texture reaches the actual preview instance"), ActualTexture == AlternateTexture);
     Options0.Texture = Texture;
     const FString Root = TEXT("/Game/Developers/NPRMatCapTests/") + FGuid::NewGuid().ToString(EGuidFormats::Digits);
+    auto* Profile = NewObject<UNPRStyleProfile>(CreatePackage(*(Root / TEXT("SP_ProfileBinding"))),
+        TEXT("SP_ProfileBinding"), RF_Public | RF_Standalone | RF_Transactional);
+    UI.Current()->Options->Profile = Profile;
+    UI.Current()->Options->MaterialKind = ENPRMaterialKind::Hair;
+    Options0.UVOffset = FVector2D(.125, -.05);
+    Options0.MipBias = 1.5f;
+    Options0.Intensity = 1.8f;
+    Options0.Integration = ENPRMatCapIntegration::SurfaceColor;
+    Options0.BlendMode = ENPRMatCapBlendMode::Multiply;
+    auto& HairWeight = Profile->MaterialOverrides.FindOrAdd(ENPRMaterialKind::Hair).Values.FindOrAdd(NPRMatCapContract::WeightId);
+    HairWeight.bIsSet = true;
+    HairWeight.Value = .75;
+    if (!TestTrue(TEXT("Panel saves typed MatCap profile to disk"), UI.SaveProfileDefaults())) { AddError(UI.Status); return false; }
+    if (!TestTrue(TEXT("Panel reset clears the selected texture and reuses the preview MID"),
+        UI.ReplaceDraftParameters(FNPRMatCapParameters(), FText::FromString(TEXT("Test reset"))) &&
+        UI.Current()->PreviewMID.Get() == PreviewMID && !UI.SelectedTexture())) return false;
+    float ResetWeight = -1;
+    TestTrue(TEXT("Default restoration writes zero weight on the preview"), PreviewMID->GetScalarParameterValue(
+        FHashedMaterialParameterInfo(NPRMatCapContract::Weight), ResetWeight) && ResetWeight == 0);
+    if (!TestTrue(TEXT("Panel loads the saved profile into the same preview"), UI.LoadProfile() &&
+        UI.Current()->PreviewMID.Get() == PreviewMID && UI.SelectedTexture() == Texture)) { AddError(UI.Status); return false; }
+    FLinearColor Offset;
+    TestTrue(TEXT("Loaded profile reaches material vector and scalar parameters"), PreviewMID->GetVectorParameterValue(
+        FHashedMaterialParameterInfo(NPRMatCapContract::UVOffset), Offset) && FMath::IsNearlyEqual(Offset.R, .125));
     if (!TestTrue(TEXT("Widget applies combined graph to actual character slot"), UI.Apply(Root))) { AddError(UI.Status); return false; }
+    const auto* Serialized = Existing->FindMatCap(Mesh, 0);
+    if (!TestTrue(TEXT("The saved slot retains the profile, kind and snapshot"), Serialized &&
+        Serialized->Profile == Profile && Serialized->MaterialKind == ENPRMaterialKind::Hair &&
+        Serialized->Parameters.Integration == ENPRMatCapIntegration::SurfaceColor)) return false;
+    if (!TestTrue(TEXT("Saved a test map for fresh-process verification"), WriteMatCapProfileMap(Root, *Serialized, Error))) { AddError(Error); return false; }
     auto* Combined = Existing->GetOwnedMaterial(Mesh, 0);
     TestTrue(TEXT("MatCap and Toon share material with original Toon profile"), Combined && Combined->GetToonProfileOverride_Internal() == Toon->GetToonProfileOverride_Internal());
     float Scalar = 0;
@@ -436,6 +637,12 @@ bool FNPRMatCapEditorWorkflowTest::RunTest(const FString&)
     TestTrue(TEXT("Registration sequence restores first weight"), Combined && Combined->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRMatCapContract::Weight), Scalar) && FMath::IsNearlyEqual(Scalar, .75f));
     auto* SecondMID = Other->GetOwnedMaterial(Mesh, 1);
     TestTrue(TEXT("Registration sequence restores second weight"), SecondMID && SecondMID->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRMatCapContract::Weight), Scalar) && FMath::IsNearlyEqual(Scalar, .2f));
+    HairWeight.Value = 0;
+    TestTrue(TEXT("Runtime profile reapplication updates only the target MID"), Existing->ApplyMatCapProfile(Mesh, 0, Profile, ENPRMaterialKind::Hair, Error) &&
+        Mesh->GetMaterial(0) == Combined && Mesh->GetMaterial(1) == SecondMID &&
+        Combined->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRMatCapContract::Weight), Scalar) && Scalar == 0);
+    TestTrue(TEXT("Reapply restores the saved slot without mutating the shared profile"), Existing->ApplyConfiguredMatCap(Error) &&
+        Combined->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRMatCapContract::Weight), Scalar) && FMath::IsNearlyEqual(Scalar, .75f));
     Existing->SuspendMatCapForSave();
     TestTrue(TEXT("Level serialization sees the original instead of transient MID"), Mesh->GetMaterial(0) == Original0);
     Existing->ResumeMatCapAfterSave();
@@ -464,6 +671,9 @@ bool FNPRMatCapEditorWorkflowTest::RunTest(const FString&)
     if (!TestNotNull(*Error, Converted.Get())) return false;
     TestTrue(TEXT("Converting an existing legacy MatCap to Toon updates its normal input"),
         FNPRMatCapParameters::IsSupported(Converted.Get()) && !NPRMatCapGraph::NeedsSubstrateNormalUpgrade(*Converted->GetMaterial()));
+    TStrongObjectPtr<UMaterialInstanceConstant> Upgraded(NPRMatCapMaterialBuilder::Build(Converted.Get(), Error, true));
+    TestTrue(TEXT("Legacy combined graph upgrades on a derived copy"),
+        Upgraded.IsValid() && FNPRMatCapParameters::SupportsSurfaceColor(Upgraded.Get()) && !FNPRMatCapParameters::HasFunctionControls(Converted.Get()));
     TStrongObjectPtr<UMaterialInstanceConstant> RevisedPreview(NPRToonBackend::BuildPreview(Mesh->GetMaterial(0),
         ENPRShadingModel::SubstrateToon, ToonParameters, ToonResponse, PrivateProfile, Error));
     if (!TestNotNull(*Error, RevisedPreview.Get())) return false;

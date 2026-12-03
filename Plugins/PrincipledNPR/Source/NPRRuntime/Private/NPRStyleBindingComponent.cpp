@@ -314,13 +314,15 @@ bool UNPRStyleBindingComponent::ApplyConfiguredMatCap(FString& OutError)
     OutError.Reset();
     for (const auto& Settings : MatCapSlots)
     {
-        if (!Settings.Parameters.Validate(OutError)) return false;
         if (!IsValid(Settings.Mesh) || Settings.Slot < 0 || Settings.Slot >= Settings.Mesh->GetNumMaterials() ||
             !IsValid(Settings.Source) || !FNPRMatCapParameters::IsSupported(Settings.Material))
         {
             OutError = TEXT("有 MatCap 槽位引用无效的网格或材质。");
             return false;
         }
+        const auto* Owned = GetOwnedMaterial(Settings.Mesh, Settings.Slot);
+        const UMaterialInterface* Parent = FNPRMatCapParameters::IsSupported(Owned) ? Owned : Settings.Material.Get();
+        if (!Settings.Parameters.CanApply(Parent, OutError)) return false;
     }
     for (const auto& Settings : MatCapSlots)
         if (!ApplyMatCapSlot(Settings, OutError)) return false;
@@ -381,6 +383,19 @@ bool UNPRStyleBindingComponent::ConfigureMatCap(const FNPRMatCapSlot& Settings, 
     bHadMatCapConfiguration = true;
 #endif
     return true;
+}
+
+bool UNPRStyleBindingComponent::ApplyMatCapProfile(UMeshComponent* Mesh, int32 SlotIndex, const UNPRStyleProfile* Profile,
+    ENPRMaterialKind Kind, FString& OutError)
+{
+    if (!IsValid(Profile))
+    {
+        OutError = TEXT("请选择有效的 MatCap 风格。");
+        return false;
+    }
+    FNPRMatCapParameters Resolved;
+    return Profile->ResolveMatCapParameters(Kind, Resolved, OutError)
+        && SetMatCapParameters(Mesh, SlotIndex, Resolved, OutError);
 }
 
 bool UNPRStyleBindingComponent::SetMatCapParameters(UMeshComponent* Mesh, int32 SlotIndex, const FNPRMatCapParameters& Parameters, FString& OutError)

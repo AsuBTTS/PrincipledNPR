@@ -9,15 +9,19 @@
 #include "RHI.h"
 #include "Materials/MaterialFunctionInterface.h"
 #include "Materials/MaterialExpressionAdd.h"
+#include "Materials/MaterialExpressionConstant.h"
 #include "Materials/MaterialExpressionConstant3Vector.h"
 #include "Materials/MaterialExpressionFunctionInput.h"
 #include "Materials/MaterialExpressionGetMaterialAttributes.h"
+#include "Materials/MaterialExpressionLinearInterpolate.h"
 #include "Materials/MaterialExpressionMaterialFunctionCall.h"
 #include "Materials/MaterialExpressionMultiply.h"
+#include "Materials/MaterialExpressionOneMinus.h"
 #include "Materials/MaterialExpressionScalarParameter.h"
 #include "Materials/MaterialExpressionSetMaterialAttributes.h"
 #include "Materials/MaterialExpressionSubstrate.h"
 #include "Materials/MaterialExpressionVectorParameter.h"
+#include "Materials/MaterialAttributeDefinitionMap.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
 #include "HAL/FileManager.h"
@@ -176,6 +180,120 @@ bool SaveDerivedSurfaceAsset(UObject* Asset, FString& Error)
     return true;
 }
 
+bool RetireMatCapWeight(UMaterial& Material)
+{
+    UMaterialExpressionScalarParameter* Weight = nullptr;
+    for (UMaterialExpression* Expression : Material.GetExpressions())
+    {
+        auto* Parameter = Cast<UMaterialExpressionScalarParameter>(Expression);
+        if (Parameter && Parameter->ParameterName == NPRMatCapContract::Weight)
+        {
+            if (Weight) return false;
+            Weight = Parameter;
+        }
+    }
+    if (!Weight) return false;
+
+    auto* Zero = Node<UMaterialExpressionConstant>(&Material);
+    Zero->R = 0;
+    for (UMaterialExpression* Expression : Material.GetExpressions())
+        for (FExpressionInput* Input : Expression->GetInputsView())
+            if (Input && Input->Expression == Weight) Input->Connect(0, Zero);
+    Weight->ParameterName = TEXT("NPR_RetiredMatCapWeight");
+    Weight->DefaultValue = 0;
+    return true;
+}
+
+bool ConnectMatCap(UMaterial& Material, UMaterialExpressionMaterialFunctionCall& Call, FString& Error)
+{
+    auto* Data = Material.GetEditorOnlyData();
+    auto* Root = Data->FrontMaterial.Expression;
+    if (!Root && Material.bUseMaterialAttributes)
+        return Extend(&Material, ENPRRimShadingModel::KeepOriginal, &Call, Error);
+
+    const bool bUnlit = !Root && Material.GetShadingModels().IsUnlit();
+    FExpressionInput* Color = bUnlit ? static_cast<FExpressionInput*>(&Data->EmissiveColor) : &Data->BaseColor;
+    const auto BaseDefault = FMaterialAttributeDefinitionMap::GetDefaultValue(MP_BaseColor);
+    FLinearColor Fallback(BaseDefault.X, BaseDefault.Y, BaseDefault.Z);
+    if (auto* Toon = Cast<UMaterialExpressionSubstrateToonBSDF>(Root))
+    {
+        Color = &Toon->BaseColor;
+        Fallback = FLinearColor(.18f, .18f, .18f);
+    }
+    if (auto* Models = Cast<UMaterialExpressionSubstrateShadingModels>(Root))
+    {
+        Color = &Models->BaseColor;
+        Fallback = FLinearColor::Black;
+    }
+    if (auto* Slab = Cast<UMaterialExpressionSubstrateSlabBSDF>(Root))
+    {
+        Color = &Slab->DiffuseAlbedo;
+        Fallback = FLinearColor(.18f, .18f, .18f);
+    }
+    if (!Root)
+    {
+        if (bUnlit) Fallback = Data->EmissiveColor.UseConstant ? FLinearColor(Data->EmissiveColor.Constant) : FLinearColor::Black;
+        else if (Data->BaseColor.UseConstant) Fallback = FLinearColor(Data->BaseColor.Constant);
+    }
+    FExpressionInput Original = *Color;
+    if (!Original.Expression)
+    {
+        auto* Constant = Node<UMaterialExpressionConstant3Vector>(&Material);
+        Constant->Constant = Fallback;
+        Original.Connect(0, Constant);
+    }
+
+    auto* Integration = Node<UMaterialExpressionScalarParameter>(&Material);
+    Integration->ParameterName = NPRMatCapContract::Integration;
+    Integration->Group = TEXT("MatCap");
+    Integration->SliderMax = 1;
+    auto* Blend = Node<UMaterialExpressionScalarParameter>(&Material);
+    Blend->ParameterName = NPRMatCapContract::BlendMode;
+    Blend->Group = TEXT("MatCap");
+    Blend->DefaultValue = 1;
+    Blend->SliderMax = 3;
+    FExpressionInput* BaseInput = nullptr;
+    FExpressionInput* ModeInput = nullptr;
+    for (int32 I = 0; I < Call.FunctionInputs.Num(); ++I)
+    {
+        const FName Name = Call.GetInputNameWithType(I, false);
+        if (Name == TEXT("BaseColor")) BaseInput = Call.GetInput(I);
+        if (Name == TEXT("BlendMode")) ModeInput = Call.GetInput(I);
+    }
+    if (!BaseInput || !ModeInput)
+    {
+        Error = TEXT("MF_MatCap 缺少颜色混合输入。");
+        return false;
+    }
+    *BaseInput = Original;
+    ModeInput->Connect(0, Blend);
+
+    auto* Output = Node<UMaterialExpressionLinearInterpolate>(&Material);
+    Output->A = Original;
+    Output->B.Connect(1, &Call);
+    Output->Alpha.Connect(0, Integration);
+    if (bUnlit)
+    {
+        auto* Add = Node<UMaterialExpressionAdd>(&Material);
+        Add->A = Original;
+        Add->B.Connect(0, &Call);
+        Output->A.Connect(0, Add);
+        Data->EmissiveColor.UseConstant = false;
+    }
+    else
+    {
+        auto* Gate = Node<UMaterialExpressionOneMinus>(&Material);
+        Gate->Input.Connect(0, Integration);
+        auto* Contribution = Node<UMaterialExpressionMultiply>(&Material);
+        Contribution->A.Connect(0, &Call);
+        Contribution->B.Connect(0, Gate);
+        if (!Extend(&Material, ENPRRimShadingModel::KeepOriginal, Contribution, Error)) return false;
+        if (!Root) Data->BaseColor.UseConstant = false;
+    }
+    Color->Connect(0, Output);
+    return true;
+}
+
 void CopyInheritedBaseOverrides(UMaterialInterface* Source, UMaterialInstanceConstant* Target)
 {
     TArray<UMaterialInstance*> Chain;
@@ -274,7 +392,7 @@ bool NPRRimMaterialBuilder::Save(UMaterialInstanceConstant* Material, FString& E
     return true;
 }
 
-UMaterialInstanceConstant* NPRMatCapMaterialBuilder::Build(UMaterialInterface* Source, FString& Error)
+UMaterialInstanceConstant* NPRMatCapMaterialBuilder::Build(UMaterialInterface* Source, FString& Error, bool bUpgradeControls)
 {
     Error.Reset();
     if (!IsValid(Source) || !Source->GetMaterial() || Source->GetMaterial()->MaterialDomain != MD_Surface ||
@@ -294,15 +412,21 @@ UMaterialInstanceConstant* NPRMatCapMaterialBuilder::Build(UMaterialInterface* S
     auto* Material = DuplicateObject<UMaterial>(Source->GetMaterial(), GetTransientPackage());
     Material->ClearFlags(RF_Public | RF_Standalone);
     Material->SetFlags(RF_Transient);
-    if (!FNPRMatCapParameters::IsSupported(Source))
+    const bool bHasMatCap = FNPRMatCapParameters::IsSupported(Source);
+    if (!bHasMatCap || bUpgradeControls)
     {
-        auto* Contribution = NPRMatCapGraph::Add(*Material);
-        if (!Contribution)
+        if (bHasMatCap && !RetireMatCapWeight(*Material))
         {
-            Error = TEXT("无法加载 MatCap 的默认贴图。");
+            Error = TEXT("无法识别旧图的 MatCap 权重，请从原始材质重新生成。");
             return nullptr;
         }
-        if (!Extend(Material, ENPRRimShadingModel::KeepOriginal, Contribution, Error)) return nullptr;
+        auto* Call = NPRMatCapGraph::Add(*Material);
+        if (!Call)
+        {
+            Error = TEXT("无法加载 MF_MatCap、默认贴图或连接材质函数输入。");
+            return nullptr;
+        }
+        if (!ConnectMatCap(*Material, *Call, Error)) return nullptr;
     }
     else
     {

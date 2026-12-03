@@ -31,9 +31,9 @@ Recipe MUST 声明效果标识、输出契约、组合规则、依赖和参数�
 - **WHEN** 两个效果声明相同实际材质参数
 - **THEN** Recipe 校验拒绝冲突
 
-### Requirement: Per-slot additive MatCap
+### Requirement: Per-slot MatCap
 
-兼容表面的 MatCap 必须按相机空间法线查询光泽贴图，把线性 RGB 贡献加到原自发光。`MatCapWeight` 使用 `0–1` 并在关闭时写 `0`。逐槽编辑器预览放在预览世界，应用后保存已生成材质和独立槽位配置。运行时只加载已生成材质和贴图引用。
+兼容表面的 MatCap 必须按相机空间法线查询光泽贴图。默认把线性 RGB 贡献加到原自发光，支持表面颜色的材质也可选择 Replace、Add、Multiply 或 Screen。`MatCapWeight` 使用 `0–1` 并在关闭时写 `0`。逐槽编辑器预览放在预览世界，应用后保存已生成材质、槽位参数以及所选风格和材质类别。运行时从已生成材质恢复 MID，并可重新应用已保存参数或显式解析 Style Profile。
 
 #### Scenario: MatCap is added to an already edited slot
 - **WHEN** 在已有 Toon 与 Rim 的兼容材质槽预览并应用 MatCap

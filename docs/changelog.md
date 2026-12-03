@@ -1,5 +1,13 @@
 # 更新记录
 
+## 2026-12-03 MatCap 风格与编辑器接入
+
+- MatCap 面板支持光泽贴图预览、完整参数控制、恢复默认值以及读取和保存 Style Profile。每槽配置随关卡保存，运行时可重新应用 Profile 或关卡中的配置。[MatCap 操作指南](features/matcap.md)
+
+## 2026-12-03 MatCap 材质函数
+
+- 新派生材质使用共享的 `MF_MatCap`。函数覆盖相机空间投影、UV 变换、Mip 偏移、颜色和遮罩，并分别输出加法光泽与四种混合后的颜色。[材质函数接线](features/matcap-material-function.md)
+
 ## 2026-11-15 MatCap 法线与 GPU 验证
 
 - 修正直接连接的 Substrate 材质读取 BSDF 法线的方式。此前生成的资产可在 MatCap 面板重新应用并保存。GPU 回归覆盖镜头旋转、法线贴图、透视、手动曝光和旧图升级。见 [MatCap](features/matcap.md)。

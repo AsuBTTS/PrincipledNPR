@@ -4,14 +4,14 @@
 #include "NPRMatCapParameters.h"
 
 class UMaterial;
-class UMaterialExpression;
+class UMaterialExpressionMaterialFunctionCall;
 
 namespace NPRMatCapGraph
 {
     using namespace NPRMatCapContract;
 
-    /** Builds native material expressions and returns the linear RGB contribution. */
-    UMaterialExpression* Add(UMaterial& Material);
+    /** Connects the slot parameters to MF_MatCap. Output 0 is the linear emissive contribution. */
+    UMaterialExpressionMaterialFunctionCall* Add(UMaterial& Material);
 
     bool NeedsSubstrateNormalUpgrade(const UMaterial& Material);
     void UpgradeSubstrateNormal(UMaterial& Material);

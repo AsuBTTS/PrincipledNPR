@@ -91,7 +91,14 @@ public:
     bool ConfigureMatCap(const FNPRMatCapSlot& Settings, FString& OutError);
 
     const FNPRMatCapSlot* FindMatCap(const UMeshComponent* Mesh, int32 Slot) const;
+
+    UFUNCTION(BlueprintCallable, Category="NPR|MatCap")
     bool ApplyConfiguredMatCap(FString& OutError);
+
+    /** Resolve a loaded style and apply it to the active MID for one configured slot. */
+    UFUNCTION(BlueprintCallable, Category="NPR|MatCap")
+    bool ApplyMatCapProfile(UMeshComponent* Mesh, int32 SlotIndex, const UNPRStyleProfile* Profile,
+        ENPRMaterialKind Kind, FString& OutError);
 
     UFUNCTION(BlueprintCallable, Category="NPR|MatCap")
     bool SetMatCapParameters(UMeshComponent* Mesh, int32 SlotIndex, const FNPRMatCapParameters& Parameters, FString& OutError);

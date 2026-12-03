@@ -9,7 +9,9 @@
 #include "HAL/FileManager.h"
 #include "ImageUtils.h"
 #include "Materials/Material.h"
+#include "Materials/MaterialExpressionConstant3Vector.h"
 #include "Materials/MaterialExpressionLinearInterpolate.h"
+#include "Materials/MaterialExpressionMaterialFunctionCall.h"
 #include "Materials/MaterialExpressionPixelNormalWS.h"
 #include "Materials/MaterialExpressionScalarParameter.h"
 #include "Materials/MaterialInstanceConstant.h"
@@ -49,6 +51,61 @@ UTexture2D* MakeMatCapProbeTexture(bool bGradient, float Mask = 1.f)
     return Texture;
 }
 
+UTexture2D* MakeMipProbeTexture()
+{
+    constexpr int32 Size = 64;
+    auto* Texture = UTexture2D::CreateTransient(Size, Size, PF_B8G8R8A8);
+    Texture->NeverStream = true;
+    Texture->SRGB = true;
+    for (int32 Level = 0, Width = Size; Width > 0; ++Level, Width >>= 1)
+    {
+        auto& Mips = Texture->GetPlatformData()->Mips;
+        if (Level > 0) Mips.Add(new FTexture2DMipMap());
+        FTexture2DMipMap& Mip = Mips[Level];
+        Mip.SizeX = Mip.SizeY = Width;
+        Mip.SizeZ = 1;
+        Mip.BulkData.Lock(LOCK_READ_WRITE);
+        auto* Pixels = reinterpret_cast<FColor*>(Mip.BulkData.Realloc(Width * Width * sizeof(FColor)));
+        for (int32 Y = 0; Y < Width; ++Y)
+        {
+            for (int32 X = 0; X < Width; ++X)
+            {
+                const bool bWhite = (((X << Level) / 4) ^ ((Y << Level) / 4)) & 1;
+                Pixels[Y * Width + X] = Level >= 3 ? FLinearColor(.5, .5, .5).ToFColorSRGB() : (bWhite ? FColor::White : FColor::Black);
+            }
+        }
+        Mip.BulkData.Unlock();
+    }
+    Texture->UpdateResource();
+    return Texture;
+}
+
+UMaterial* MakeBlendProbe(EMaterialShadingModel Model)
+{
+    auto* Material = NewObject<UMaterial>();
+    Material->SetShadingModel(Model);
+    auto* Call = NPRMatCapGraph::Add(*Material);
+    if (!Call) return nullptr;
+    auto* Base = NewObject<UMaterialExpressionConstant3Vector>(Material);
+    Base->Constant = FLinearColor(.22f, .3f, .43f);
+    auto* Mode = NewObject<UMaterialExpressionScalarParameter>(Material);
+    Mode->ParameterName = TEXT("ProbeBlendMode");
+    Mode->DefaultValue = 1;
+    Material->GetExpressionCollection().AddExpression(Base);
+    Material->GetExpressionCollection().AddExpression(Mode);
+    for (int32 Index = 0; Index < Call->FunctionInputs.Num(); ++Index)
+    {
+        if (Call->GetInputNameWithType(Index, false) == TEXT("BaseColor")) Call->GetInput(Index)->Connect(0, Base);
+        if (Call->GetInputNameWithType(Index, false) == TEXT("BlendMode")) Call->GetInput(Index)->Connect(0, Mode);
+    }
+    auto* Data = Material->GetEditorOnlyData();
+    FExpressionInput& Destination = Model == MSM_Unlit ? static_cast<FExpressionInput&>(Data->EmissiveColor) : static_cast<FExpressionInput&>(Data->BaseColor);
+    Destination.Connect(1, Call);
+    Material->PostEditChange();
+    Material->EnsureIsComplete();
+    return Material;
+}
+
 struct FMatCapProbe
 {
     FPreviewScene Scene{FPreviewScene::ConstructionValues().SetCreatePhysicsScene(false).SetTransactional(false)};
@@ -58,8 +115,12 @@ struct FMatCapProbe
     TStrongObjectPtr<UMaterialInstanceDynamic> UnlitMID;
     TStrongObjectPtr<UMaterialInstanceDynamic> ToonMID;
     TStrongObjectPtr<UMaterialInstanceDynamic> UpgradedMID;
+    TStrongObjectPtr<UMaterialInstanceDynamic> BlendMID;
+    TStrongObjectPtr<UMaterialInstanceDynamic> LitMID;
     TStrongObjectPtr<UTexture2D> Gradient{MakeMatCapProbeTexture(true)};
     TStrongObjectPtr<UTexture2D> BlackMask{MakeMatCapProbeTexture(false, 0)};
+    TStrongObjectPtr<UTexture2D> Gray{MakeMatCapProbeTexture(false, .5f)};
+    TStrongObjectPtr<UTexture2D> MipTexture{MakeMipProbeTexture()};
     UStaticMesh* Sphere = nullptr;
     UStaticMesh* Plane = nullptr;
     UStaticMeshComponent* Mesh = nullptr;
@@ -73,7 +134,7 @@ DEFINE_LATENT_AUTOMATION_COMMAND_TWO_PARAMETER(FNPRCaptureMatCapProbe, FAutomati
 
 bool FNPRCaptureMatCapProbe::Update()
 {
-    enum class ESurface { Sphere, Plane, ToonSphere, UpgradedToonSphere };
+    enum class ESurface { Sphere, Plane, ToonSphere, UpgradedToonSphere, BlendSphere, LitSphere };
     struct FCase
     {
         const TCHAR* Name;
@@ -86,6 +147,12 @@ bool FNPRCaptureMatCapProbe::Update()
         float NormalStrength = 0.f;
         float NormalInfluence = 1.f;
         TOptional<float> ExposureEV;
+        float OffsetU = 0;
+        float Rotation = 0;
+        int32 BlendMode = 1;
+        float MipBias = 0;
+        bool bMipTexture = false;
+        bool bBrightLight = true;
     };
     static const FCase Cases[] = {
         {TEXT("Weight0"), 0},
@@ -105,6 +172,22 @@ bool FNPRCaptureMatCapProbe::Update()
         {.Name = TEXT("NormalMapUpgraded"), .Surface = ESurface::UpgradedToonSphere, .NormalStrength = 1},
         {.Name = TEXT("ExposureMinus1EV"), .ExposureEV = -1.f},
         {.Name = TEXT("ExposurePlus1EV"), .ExposureEV = 1.f},
+        {.Name = TEXT("Offset"), .OffsetU = .15f},
+        {.Name = TEXT("Rotate90"), .Rotation = 90.f},
+        {.Name = TEXT("BlendOff"), .Weight = 0, .Surface = ESurface::BlendSphere},
+        {.Name = TEXT("BlendReplace"), .Surface = ESurface::BlendSphere, .BlendMode = 0},
+        {.Name = TEXT("BlendAdd"), .Surface = ESurface::BlendSphere},
+        {.Name = TEXT("BlendMultiply"), .Surface = ESurface::BlendSphere, .BlendMode = 2},
+        {.Name = TEXT("BlendScreen"), .Surface = ESurface::BlendSphere, .BlendMode = 3},
+        {.Name = TEXT("Mip0"), .Surface = ESurface::BlendSphere, .BlendMode = 0, .bMipTexture = true},
+        {.Name = TEXT("Mip4"), .Surface = ESurface::BlendSphere, .BlendMode = 0, .MipBias = 4, .bMipTexture = true},
+        {.Name = TEXT("LitBrightOff"), .Weight = 0, .Surface = ESurface::LitSphere},
+        {.Name = TEXT("LitBrightOn"), .Surface = ESurface::LitSphere},
+        {.Name = TEXT("LitDarkOff"), .Weight = 0, .Surface = ESurface::LitSphere, .bBrightLight = false},
+        {.Name = TEXT("LitDarkOn"), .Surface = ESurface::LitSphere, .bBrightLight = false},
+        {.Name = TEXT("EmissiveBrightOff"), .Weight = 0, .Surface = ESurface::ToonSphere},
+        {.Name = TEXT("EmissiveDarkOff"), .Weight = 0, .Surface = ESurface::ToonSphere, .bBrightLight = false},
+        {.Name = TEXT("EmissiveDarkOn"), .Surface = ESurface::ToonSphere, .bBrightLight = false},
     };
     const int32 Index = Probe->Frames.Num();
     if (Index < UE_ARRAY_COUNT(Cases))
@@ -114,12 +197,26 @@ bool FNPRCaptureMatCapProbe::Update()
         auto* MID = Probe->UnlitMID.Get();
         if (Case.Surface == ESurface::ToonSphere) MID = Probe->ToonMID.Get();
         if (Case.Surface == ESurface::UpgradedToonSphere) MID = Probe->UpgradedMID.Get();
+        if (Case.Surface == ESurface::BlendSphere) MID = Probe->BlendMID.Get();
+        if (Case.Surface == ESurface::LitSphere) MID = Probe->LitMID.Get();
         MID->SetScalarParameterValue(NPRMatCapGraph::Weight, Case.Weight);
         MID->SetScalarParameterValue(NPRMatCapGraph::Perspective, Case.Perspective);
         MID->SetScalarParameterValue(NPRMatCapGraph::NormalInfluence, Case.NormalInfluence);
         MID->SetTextureParameterValue(NPRMatCapGraph::Mask, Case.bBlackMask ? Probe->BlackMask.Get() :
             LoadObject<UTexture2D>(nullptr, TEXT("/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture")));
-        if (MID != Probe->UnlitMID.Get()) MID->SetScalarParameterValue(TEXT("NPR_NormalStrength"), Case.NormalStrength);
+        if (MID == Probe->ToonMID.Get() || MID == Probe->UpgradedMID.Get())
+        {
+            MID->SetScalarParameterValue(TEXT("NPR_NormalStrength"), Case.NormalStrength);
+        }
+        MID->SetVectorParameterValue(TEXT("NPR_MatCapUVOffset"), FLinearColor(Case.OffsetU, 0, 0));
+        MID->SetScalarParameterValue(TEXT("NPR_MatCapRotationDegrees"), Case.Rotation);
+        MID->SetScalarParameterValue(TEXT("NPR_MatCapMipBias"), Case.MipBias);
+        if (MID == Probe->BlendMID.Get() || MID == Probe->LitMID.Get())
+        {
+            MID->SetScalarParameterValue(TEXT("ProbeBlendMode"), Case.BlendMode);
+            MID->SetTextureParameterValue(NPRMatCapGraph::Texture, Case.bMipTexture ? Probe->MipTexture.Get() : Probe->Gray.Get());
+        }
+        Probe->Scene.SetLightBrightness(Case.bBrightLight ? 3.f : 0.f);
         Probe->Mesh->SetStaticMesh(bPlane ? Probe->Plane : Probe->Sphere);
         Probe->Mesh->SetMaterial(0, MID);
         Probe->Mesh->SetRelativeRotation(bPlane ? FRotationMatrix::MakeFromZ(-FVector::ForwardVector).Rotator() : FRotator::ZeroRotator);
@@ -189,6 +286,38 @@ bool FNPRCaptureMatCapProbe::Update()
     Test->TestTrue(TEXT("Final linear HDR exposes the MatCap contribution by two stops"), Dark.B > .02f &&
         FMath::IsNearlyEqual(Dark.R * 4, Bright.R, .04f) && FMath::IsNearlyEqual(Dark.G * 4, Bright.G, .04f) &&
         FMath::IsNearlyEqual(Dark.B * 4, Bright.B, .04f));
+    Test->TestEqual(TEXT("U offset changes actual texture lookup"), Pixel(TEXT("Offset")).R - On.R, .15f, .015f);
+    Test->TestEqual(TEXT("90 degree rotation maps original rightward U to positive V"),
+        Pixel(TEXT("Rotate90"), 170).G, static_cast<float>(Right), .015f);
+    const FLinearColor Base = Pixel(TEXT("BlendOff"));
+    const FLinearColor Gray = Pixel(TEXT("BlendReplace"));
+    Test->TestTrue(TEXT("Unlit replace samples the gray probe"), FMath::IsNearlyEqual(Gray.R, .5f, .02f));
+    Test->TestTrue(TEXT("Unlit Add matches base plus source"), Pixel(TEXT("BlendAdd")).Equals(Base + Gray, .008f));
+    Test->TestTrue(TEXT("Unlit Multiply matches base times source"), Pixel(TEXT("BlendMultiply")).Equals(Base * Gray, .008f));
+    Test->TestTrue(TEXT("Unlit Screen matches linear RGB filter"), Pixel(TEXT("BlendScreen")).Equals(
+        Base + (FLinearColor::White - Base) * Gray, .008f));
+
+    const auto Detail = [&](FName Name)
+    {
+        double Sum = 0;
+        for (int32 Y = 96; Y < 160; ++Y)
+            for (int32 X = 96; X < 160; ++X) Sum += FMath::Abs(Pixel(Name, X, Y).R - .5);
+        return Sum / (64 * 64);
+    };
+    const double Sharp = Detail(TEXT("Mip0")), Blurred = Detail(TEXT("Mip4"));
+    Test->TestTrue(TEXT("Positive Mip Bias reduces real sampled texture detail"), Sharp > .15 && Blurred < Sharp * .2);
+    const float BrightLit = Pixel(TEXT("LitBrightOn")).R - Pixel(TEXT("LitBrightOff")).R;
+    const float DarkLit = Pixel(TEXT("LitDarkOn")).R - Pixel(TEXT("LitDarkOff")).R;
+    const FLinearColor DarkDelta = Pixel(TEXT("EmissiveDarkOn")) - Pixel(TEXT("EmissiveDarkOff"));
+    Test->TestTrue(TEXT("Default Lit Base Color contribution responds to direct light"), BrightLit > DarkLit + .025f);
+    Test->TestTrue(TEXT("Toon emissive MatCap contribution is independent of direct light"), DarkDelta.Equals(CombinedDelta, .025f));
+    Test->AddInfo(FString::Printf(TEXT("Function GPU: mip detail %g -> %g, Base Color lit/dark increment %g / %g, emissive lit/dark increment %g / %g"),
+        Sharp, Blurred, BrightLit, DarkLit, CombinedDelta.R, DarkDelta.R));
+    const FString FunctionMetrics = FString::Printf(
+        TEXT("{\n  \"mip_detail_0_4\": [%g, %g],\n  \"default_lit_increment_light_on_off\": [%g, %g],\n  \"toon_emissive_increment_light_on_off\": [%g, %g]\n}\n"),
+        Sharp, Blurred, BrightLit, DarkLit, CombinedDelta.R, DarkDelta.R);
+    Test->TestTrue(TEXT("Material function GPU metrics written"), FFileHelper::SaveStringToFile(
+        FunctionMetrics, *(Probe->Directory / TEXT("FunctionMetrics.json"))));
     const FString Metrics = FString::Printf(TEXT("{\n  \"center\": [%g, %g, %g],\n  \"half\": [%g, %g, %g],\n  \"half_error\": %g,\n  \"horizontal\": [%g, %g],\n  \"vertical\": [%g, %g],\n  \"off_axis_fixed\": %g,\n  \"off_axis_corrected\": %g,\n  \"camera_yaw_u_minus30_0_plus30\": [%g, %g, %g],\n  \"normal_flat_uv\": [%g, %g],\n  \"normal_mapped_uv\": [%g, %g],\n  \"normal_excluded_uv\": [%g, %g],\n  \"exposure_minus1_ev\": [%g, %g, %g],\n  \"exposure_plus1_ev\": [%g, %g, %g]\n}\n"),
         On.R, On.G, On.B, Half.R, Half.G, Half.B, WeightError, Left, Right, Top, Bottom, Fixed.R, Corrected.R,
         YawMinus, YawZero, YawPlus, CombinedDelta.R, CombinedDelta.G, Fine.R, Fine.G, Smooth.R, Smooth.G,
@@ -251,6 +380,11 @@ bool FNPRMatCapProjectionTest::RunTest(const FString& Arguments)
     Probe->UnlitMID->SetTextureParameterValue(NPRMatCapGraph::Texture, Probe->Gradient.Get());
     Probe->ToonMID.Reset(UMaterialInstanceDynamic::Create(Probe->Surface.Get(), GetTransientPackage()));
     Probe->UpgradedMID.Reset(UMaterialInstanceDynamic::Create(Probe->UpgradedSurface.Get(), GetTransientPackage()));
+    TStrongObjectPtr<UMaterial> BlendMaterial(MakeBlendProbe(MSM_Unlit)), LitMaterial(MakeBlendProbe(MSM_DefaultLit));
+    if (!TestTrue(TEXT("Material function output compiles into Unlit and Default Lit"), BlendMaterial.IsValid() && LitMaterial.IsValid()))
+        return false;
+    Probe->BlendMID.Reset(UMaterialInstanceDynamic::Create(BlendMaterial.Get(), GetTransientPackage()));
+    Probe->LitMID.Reset(UMaterialInstanceDynamic::Create(LitMaterial.Get(), GetTransientPackage()));
     for (auto* MID : {Probe->ToonMID.Get(), Probe->UpgradedMID.Get()})
     {
         MID->SetTextureParameterValue(NPRMatCapGraph::Texture, Probe->Gradient.Get());
@@ -262,6 +396,7 @@ bool FNPRMatCapProjectionTest::RunTest(const FString& Arguments)
     Probe->Mesh->SetMaterial(0, Probe->UnlitMID.Get());
     Probe->Scene.AddComponent(Probe->Mesh, FTransform::Identity);
     Probe->Capture = NewObject<USceneCaptureComponent2D>();
+    Probe->Scene.SetLightDirection(FRotator(-20, 0, 0));
     Probe->Capture->CaptureSource = SCS_SceneColorHDR;
     Probe->Capture->OrthoWidth = 150;
     Probe->Capture->FOVAngle = 90;
