@@ -11,14 +11,11 @@
 #include "HAL/FileManager.h"
 #include "ImageUtils.h"
 #include "Materials/MaterialInstanceDynamic.h"
-#include "Materials/MaterialInstanceConstant.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "NPRBackendStylePackage.h"
-#include "NPRMatCapParameters.h"
 #include "NPROutlineActorComponent.h"
-#include "NPRRimMaterialBuilder.h"
 #include "NPRStyleBindingComponent.h"
 #include "NPRSurfaceRecipe.h"
 #include "PreviewScene.h"
@@ -40,7 +37,7 @@ struct FSurfaceFixture
     TMap<FString,TArray<FLinearColor>> Captures;
     FString Directory;
     int32 Variant=0, Delay=60;
-    bool bApplied=false, bMatCap=false;
+    bool bApplied=false;
 };
 
 class FSurfaceFrames : public IAutomationLatentCommand
@@ -50,7 +47,7 @@ public:
     virtual bool Update() override
     {
         struct FVariant {const TCHAR* Name; ESceneCaptureSource Source; bool Rim; bool BaseEmission; bool Additional; int32 Outline; bool Toon; bool FlatNormal;};
-        const FVariant SurfaceVariants[]={
+        const FVariant Variants[]={
             {TEXT("BaseColorOff"),SCS_BaseColor,false,false,false,0,false,false},
             {TEXT("BaseColorRim"),SCS_BaseColor,true,false,false,0,false,false},
             {TEXT("NormalOff"),SCS_Normal,false,false,false,0,false,false},
@@ -69,16 +66,8 @@ public:
             {TEXT("ToonBase"),SCS_FinalColorLDR,false,true,false,0,true,false},
             {TEXT("ToonRim"),SCS_FinalColorLDR,true,true,false,0,true,false}
         };
-        const FVariant MatCapVariants[] = {
-            {TEXT("MatCapDisabled"), SCS_FinalColorLDR, true, true, false, 0, false, false},
-            {TEXT("MatCapWithoutRim"), SCS_FinalColorLDR, false, true, true, 0, false, false},
-            {TEXT("MatCapRim"), SCS_FinalColorLDR, true, true, true, 0, false, false},
-            {TEXT("MatCapScreen"), SCS_FinalColorLDR, true, true, true, 1, false, false},
-            {TEXT("MatCapHull"), SCS_FinalColorLDR, true, true, true, 2, false, false},
-        };
         auto& F=*Fixture;
-        const TConstArrayView<FVariant> Variants = F.bMatCap ? MakeArrayView(MatCapVariants) : MakeArrayView(SurfaceVariants);
-        if(F.Variant==Variants.Num())
+        if(F.Variant==UE_ARRAY_COUNT(Variants))
         {
             auto Difference=[&](const TCHAR* A,const TCHAR* B)
             {
@@ -86,35 +75,6 @@ public:
                 for(int32 I=0;I<X.Num();++I)Sum+=FMath::Abs(X[I].R-Y[I].R)+FMath::Abs(X[I].G-Y[I].G)+FMath::Abs(X[I].B-Y[I].B);
                 return Sum/X.Num();
             };
-            if (F.bMatCap)
-            {
-                Test->TestTrue(TEXT("MatCap contributes alongside Rim"), Difference(TEXT("MatCapDisabled"), TEXT("MatCapRim")) > .005);
-                Test->TestTrue(TEXT("Rim remains visible alongside MatCap"), Difference(TEXT("MatCapWithoutRim"), TEXT("MatCapRim")) > .005);
-                const auto& NoOutline = F.Captures.FindChecked(TEXT("MatCapRim"));
-                TArray<int32> EdgeCounts;
-                for (const TCHAR* Name : {TEXT("MatCapScreen"), TEXT("MatCapHull")})
-                {
-                    const auto& Outlined = F.Captures.FindChecked(Name);
-                    Test->TestTrue(TEXT("Outline keeps the MatCap interior"), Outlined[256 * 512 + 256].Equals(NoOutline[256 * 512 + 256], .025f));
-                    Test->TestTrue(TEXT("Outline keeps the far background"), Outlined[12 * 512 + 12].Equals(NoOutline[12 * 512 + 12], .025f));
-                    int32 GreenEdge = 0;
-                    for (int32 I = 0; I < Outlined.Num(); ++I)
-                    {
-                        const FLinearColor& Edge = Outlined[I];
-                        if (Edge.G > Edge.R + .12f && Edge.G > Edge.B + .12f && Edge.G > NoOutline[I].G + .1f)
-                            ++GreenEdge;
-                    }
-                    EdgeCounts.Add(GreenEdge);
-                    Test->TestTrue(*FString::Printf(TEXT("%s draws a green silhouette (%d pixels)"), Name, GreenEdge), GreenEdge >= 30);
-                }
-                const FString Data = FString::Printf(TEXT("{\n  \"screen_and_hull_green_edge_pixels\": [%d, %d]\n}\n"), EdgeCounts[0], EdgeCounts[1]);
-                Test->AddInfo(Data);
-                Test->TestTrue(TEXT("Outline RGB checks written"), FFileHelper::SaveStringToFile(Data, *(F.Directory / TEXT("OutlineMetrics.json"))));
-                F.Outline->bEnabled = false;
-                F.Outline->RefreshOutline();
-                Fixture.Reset();
-                return true;
-            }
             Test->TestTrue(TEXT("Rim does not change actual BaseColor buffer"),Difference(TEXT("BaseColorOff"),TEXT("BaseColorRim"))<1e-5);
             Test->TestTrue(TEXT("Rim does not change actual Normal buffer"),Difference(TEXT("NormalOff"),TEXT("NormalRim"))<1e-5);
             Test->TestTrue(TEXT("Normal texture actually affects shading normal"),Difference(TEXT("NormalOff"),TEXT("NormalFlat"))>.01);
@@ -169,14 +129,7 @@ public:
             F.MID->SetVectorParameterValue(TEXT("NPR_AdditionalEmissiveColor"),FLinearColor(0,.12f,0,1));
             F.MID->SetScalarParameterValue(TEXT("NPR_AdditionalEmissiveScale"),V.Additional?1.f:0.f);
             FNPRRimParameters Values;Values.RimGrazingAngleRad=FMath::DegreesToRadians(25.);Values.RimPeakScale=V.Rim?1.f:0.f;Values.RimColor=FLinearColor::Red;
-            if (F.bMatCap)
-            {
-                F.MID->SetScalarParameterValue(NPRMatCapContract::Weight, V.Additional ? .5f : 0.f);
-                F.MID->SetScalarParameterValue(NPRRimContract::WidthMaterialName, 25.f);
-                F.MID->SetScalarParameterValue(NPRRimContract::IntensityMaterialName, Values.RimPeakScale);
-                F.MID->SetVectorParameterValue(NPRRimContract::ColorMaterialName, Values.RimColor);
-            }
-            else if(!Test->TestTrue(TEXT("Existing Rim setter on composed MID"),F.Binding->SetRimParameters(Values,Error)))return true;
+            if(!Test->TestTrue(TEXT("Existing Rim setter on composed MID"),F.Binding->SetRimParameters(Values,Error)))return true;
             Test->TestTrue(TEXT("All effects share one stable slot MID"),F.Mesh->GetMaterial(0)==F.MID);
             F.Outline->bEnabled=V.Outline!=0;
             F.Outline->BaseSettings.Method=V.Outline==2?ENPROutlineMethod::InvertedHull:ENPROutlineMethod::ScreenSpace;
@@ -209,36 +162,29 @@ public:
 private:
     FAutomationTestBase* Test;TSharedPtr<FSurfaceFixture> Fixture;
 };
+}
 
-bool RunSurfaceProbe(FAutomationTestBase& Test, bool bMatCap)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNPRSurfaceRenderTest,"NPR.Surface.RenderComposition",
+    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter|EAutomationTestFlags::NonNullRHI)
+
+bool FNPRSurfaceRenderTest::RunTest(const FString& Arguments)
 {
     auto* Recipe=LoadObject<UNPRSurfaceRecipe>(nullptr,TEXT("/PrincipledNPR/Surface/SR_DefaultLit_Rim.SR_DefaultLit_Rim"));
     auto* ToonRecipe=LoadObject<UNPRSurfaceRecipe>(nullptr,TEXT("/PrincipledNPR/Surface/SR_Toon_Rim.SR_Toon_Rim"));
     auto* Sphere=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Sphere.Sphere"));
-    if(!Test.TestTrue(TEXT("Saved Surface recipes and sphere load"),Recipe&&ToonRecipe&&Sphere))return false;
+    if(!TestTrue(TEXT("Saved Surface recipes and sphere load"),Recipe&&ToonRecipe&&Sphere))return false;
     LoadObject<UTexture>(nullptr,TEXT("/PrincipledNPR/Surface/T_SurfaceValidationChecker.T_SurfaceValidationChecker"));
     LoadObject<UTexture>(nullptr,TEXT("/PrincipledNPR/Surface/T_SurfaceValidationNormal.T_SurfaceValidationNormal"));
     Recipe->Material->EnsureIsComplete();ToonRecipe->Material->EnsureIsComplete();
     FAssetCompilingManager::Get().FinishAllCompilation();if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
     auto Fixture=MakeShared<FSurfaceFixture>();auto& F=*Fixture;
-    F.bMatCap = bMatCap;
     auto* Actor=F.Scene.GetWorld()->SpawnActor<AActor>();
     F.Mesh=NewObject<UStaticMeshComponent>(Actor,NAME_None,RF_Transactional);F.Mesh->SetStaticMesh(Sphere);
     Actor->SetRootComponent(F.Mesh);Actor->AddInstanceComponent(F.Mesh);F.Mesh->RegisterComponent();
     UNPRSurfaceRecipe* Selected=nullptr;FString Error;
     auto* Package=UNPRSurfaceComposerLibrary::ComposePackage(F.Mesh,TEXT("DefaultLit"),{Recipe},{TEXT("RimLight"),TEXT("AdditionalEmission")},{0},Selected,Error);
-    if(!Test.TestTrue(TEXT("Production composer and existing binder apply"),Package&&F.Binding->ApplyPackage(F.Mesh,Package,Error)))return false;
+    if(!TestTrue(TEXT("Production composer and existing binder apply"),Package&&F.Binding->ApplyPackage(F.Mesh,Package,Error)))return false;
     F.MID=Cast<UMaterialInstanceDynamic>(F.Mesh->GetMaterial(0));
-    if (bMatCap)
-    {
-        auto* Derived = NPRMatCapMaterialBuilder::Build(F.MID, Error);
-        if (!Test.TestNotNull(*Error, Derived)) return false;
-        F.MID = UMaterialInstanceDynamic::Create(Derived, F.Mesh);
-        F.MID->SetTextureParameterValue(NPRMatCapContract::Texture,
-            LoadObject<UTexture>(nullptr, TEXT("/PrincipledNPR/Surface/T_SurfaceValidationChecker.T_SurfaceValidationChecker")));
-        F.MID->SetVectorParameterValue(NPRMatCapContract::Tint, FLinearColor(.07f, .2f, .65f));
-        F.Mesh->SetMaterial(0, F.MID);
-    }
     F.Outline=NewObject<UNPROutlineActorComponent>(Actor);
     F.Outline->bEnabled=false;F.Outline->BaseSettings.Method=ENPROutlineMethod::ScreenSpace;
     F.Outline->BaseSettings.Color=FLinearColor(0,.8f,0,1);F.Outline->BaseSettings.WidthPixels=3;F.Outline->BaseSettings.HullWidthCm=1.5f;
@@ -257,25 +203,9 @@ bool RunSurfaceProbe(FAutomationTestBase& Test, bool bMatCap)
     F.Target=NewObject<UTextureRenderTarget2D>();F.Target->RenderTargetFormat=RTF_RGBA16f;F.Target->ClearColor=FLinearColor::Black;
     F.Target->InitAutoFormat(512,512);F.Target->UpdateResourceImmediate(true);F.Capture->TextureTarget=F.Target;
     F.Scene.AddComponent(F.Capture,FTransform(FRotator::ZeroRotator,FVector(-200,0,0)));
-    F.Directory = bMatCap ? FPaths::ProjectSavedDir() / TEXT("NPR/MatCap/Outline") :
-        FPaths::ConvertRelativePathToFull(FPaths::ProjectDir()/TEXT("Documentation/Surface/Validation"));
+    F.Directory=FPaths::ConvertRelativePathToFull(FPaths::ProjectDir()/TEXT("Documentation/Surface/Validation"));
     IFileManager::Get().MakeDirectory(*F.Directory,true);
     FAssetCompilingManager::Get().FinishAllCompilation();if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
-    FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FSurfaceFrames>(&Test,Fixture));return true;
-}
-}
-
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNPRSurfaceRenderTest,"NPR.Surface.RenderComposition",
-    EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter|EAutomationTestFlags::NonNullRHI)
-bool FNPRSurfaceRenderTest::RunTest(const FString&)
-{
-    return RunSurfaceProbe(*this, false);
-}
-
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNPRMatCapOutlineTest, "NPR.MatCap.OutlineGPU",
-    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter | EAutomationTestFlags::NonNullRHI)
-bool FNPRMatCapOutlineTest::RunTest(const FString&)
-{
-    return RunSurfaceProbe(*this, true);
+    FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FSurfaceFrames>(this,Fixture));return true;
 }
 #endif

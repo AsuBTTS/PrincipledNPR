@@ -121,10 +121,9 @@
   {
     "id": "matcap",
     "page": "features/matcap.md",
-    "status": "已实现并验证",
+    "status": "规划中",
     "evidence": [
-      "Documentation/MatCap/Validation.md",
-      "Documentation/MatCap/Evidence/Metrics.json"
+      "Documentation/Architecture.md"
     ]
   },
   {

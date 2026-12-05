@@ -1,32 +1,5 @@
 #include "NPRStyleProfile.h"
 
-bool UNPRStyleProfile::ResolveMatCapParameters(ENPRMaterialKind Kind, FNPRMatCapParameters& OutParameters, FString& OutError) const
-{
-    if (SchemaVersion != 1)
-    {
-        OutError = TEXT("不支持此 MatCap 风格版本。");
-        return false;
-    }
-
-    FNPRMatCapParameters Resolved = MatCap;
-    const FName Id(NPRMatCapContract::WeightId);
-    const auto* KindPatch = MaterialOverrides.Find(Kind);
-    const FNPRFloatOverride* Weight = KindPatch ? KindPatch->Values.Find(Id) : nullptr;
-    if (!Weight || !Weight->bIsSet) Weight = Defaults.Values.Find(Id);
-    if (Weight && Weight->bIsSet)
-    {
-        if (!FMath::IsFinite(Weight->Value) || Weight->Value < 0 || Weight->Value > 1)
-        {
-            OutError = TEXT("风格中的 MatCap 混合权重必须为 0–1 的有限值。");
-            return false;
-        }
-        Resolved.Weight = static_cast<float>(Weight->Value);
-    }
-    if (!Resolved.Validate(OutError)) return false;
-    OutParameters = MoveTemp(Resolved);
-    return true;
-}
-
 bool UNPRStyleProfile::ResolveToonParameters(ENPRMaterialKind Kind,FNPRToonParameters& OutParameters,FString& OutError) const
 {
     OutError.Reset();

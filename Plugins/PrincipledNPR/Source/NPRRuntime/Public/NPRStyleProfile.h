@@ -5,7 +5,6 @@
 #include "NPRSemanticTypes.h"
 #include "NPRRimParameters.h"
 #include "NPRToonParameters.h"
-#include "NPRMatCapParameters.h"
 #include "NPRStyleProfile.generated.h"
 
 class UCurveFloat;
@@ -45,13 +44,6 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Semantics")
     FNPRToonResponseSettings ToonResponse;
-
-    /** Typed MatCap settings. A sparse MatCapWeight override takes precedence over Weight here. */
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "MatCap")
-    FNPRMatCapParameters MatCap;
-
-    UFUNCTION(BlueprintCallable, Category = "NPR|MatCap")
-    bool ResolveMatCapParameters(ENPRMaterialKind Kind, FNPRMatCapParameters& OutParameters, FString& OutError) const;
 
     UFUNCTION(BlueprintCallable, Category = "NPR|Toon")
     bool ResolveToonParameters(ENPRMaterialKind Kind, FNPRToonParameters& OutParameters, FString& OutError) const;
