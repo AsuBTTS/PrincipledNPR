@@ -1,4 +1,5 @@
 #include "NPREyeEditorUI.h"
+#include "Styling/AppStyle.h"
 
 #include "AssetToolsModule.h"
 #include "Components/MeshComponent.h"
@@ -208,34 +209,25 @@ struct SNPREyeEditor::FImpl : FNotifyHook
         {
             const TWeakObjectPtr<UMeshComponent> Target = Row.Mesh;
             const int32 Index = Row.SlotIndex;
-            const FString Label = FString::Printf(TEXT("%s · [%d] %s"), *Row.Mesh->GetName(), Index, *Row.SlotName.ToString());
-            Targets->AddSlot().AutoHeight().Padding(0, 2)
-            [
-                SNew(SHorizontalBox)
-                + SHorizontalBox::Slot().FillWidth(1.f)
-                [
-                    SNew(SButton).OnClicked_Lambda([this, Target, Index]
-                    {
-                        Select(Target.Get(), Index);
-                        return FReply::Handled();
-                    })
-                    [
-                        SNew(STextBlock).Text(FText::FromString(Label)).AutoWrapText(true)
+            const FString Label = FString::Printf(TEXT("[%d]  %s"), Index, *Row.SlotName.ToString());
+            const FString MaterialName = GetNameSafe(Row.Mesh->GetMaterial(Index));
+            Targets->AddSlot().AutoHeight().Padding(0,3)
+            [SNew(SBorder).BorderImage(FAppStyle::GetBrush("WhiteBrush"))
+                .BorderBackgroundColor_Lambda([this,Target,Index]{return Isolation.IsIsolated(Target.Get(),Index)?FLinearColor(.045f,.095f,.085f):FLinearColor(.035f,.038f,.042f);})
+                .Padding(FMargin(10,8))
+                [SNew(SVerticalBox)
+                    + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(Label)).Font(FAppStyle::GetFontStyle("PropertyWindow.BoldFont")).AutoWrapText(true)]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0,3,0,6)[SNew(STextBlock).Text(FText::FromString(MaterialName)).ColorAndOpacity(FSlateColor::UseSubduedForeground()).AutoWrapText(true)]
+                    + SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
+                        + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,12,0)[SNew(SCheckBox)
+                            .IsChecked_Lambda([this,Target,Index]{return Isolation.IsIsolated(Target.Get(),Index)?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
+                            .OnCheckStateChanged_Lambda([this,Target,Index](ECheckBoxState Value){Isolation.Set(*Preview,Target.Get(),Index,Value==ECheckBoxState::Checked);})
+                            .ToolTipText(FText::FromString(TEXT("勾选只预览此材质槽；取消勾选恢复全部材质。隔离不修改关卡。")))
+                            [SNew(STextBlock).Text_Lambda([this,Target,Index]{return FText::FromString(Isolation.IsIsolated(Target.Get(),Index)?TEXT("隔离中"):TEXT("隔离"));})]]
+                        + SHorizontalBox::Slot().AutoWidth()[SNew(SButton).ButtonStyle(FAppStyle::Get(),"PrimaryButton").ContentPadding(FMargin(10,4))
+                            .OnClicked_Lambda([this,Target,Index]{Select(Target.Get(),Index);return FReply::Handled();})
+                            [SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold",10)).Text(FText::FromString(TEXT("编辑参数")))]]
                     ]
-                ]
-                + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6, 0)
-                [
-                    SNew(SCheckBox)
-                    .IsChecked_Lambda([this, Target, Index]
-                    {
-                        return Isolation.IsIsolated(Target.Get(), Index) ? ECheckBoxState::Checked : ECheckBoxState::Unchecked;
-                    })
-                    .OnCheckStateChanged_Lambda([this, Target, Index](ECheckBoxState State)
-                    {
-                        Isolation.Set(*Preview, Target.Get(), Index, State == ECheckBoxState::Checked);
-                    })
-                    .ToolTipText(FText::FromString(TEXT("只显示此材质槽；取消勾选恢复全部材质。隔离只影响预览副本。")))
-                    [ SNew(STextBlock).Text(FText::FromString(TEXT("隔离"))) ]
                 ]
             ];
         }

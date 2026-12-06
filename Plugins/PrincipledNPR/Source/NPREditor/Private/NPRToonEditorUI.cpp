@@ -1,4 +1,5 @@
 #include "NPRToonEditorUI.h"
+#include "Styling/AppStyle.h"
 #include "NPRToonEditorOptions.h"
 #include "NPRToonBackend.h"
 #include "NPRCharacterPreview.h"
@@ -320,16 +321,23 @@ struct SNPRToonEditor::FImpl
     void AddTarget(UMeshComponent* Mesh,int32 Slot,const FString& Text)
     {
         TWeakObjectPtr<UMeshComponent> Weak=Mesh;
-        Targets->AddSlot().AutoHeight().Padding(0,2)[SNew(SHorizontalBox)
-            +SHorizontalBox::Slot().FillWidth(1)[SNew(SButton).ContentPadding(FMargin(8,6)).ToolTipText(FText::FromString(Text))
-                .ButtonColorAndOpacity_Lambda([this,Weak,Slot]{return Options.IsValid()&&Options->Mesh==Weak.Get()&&Options->SlotIndex==Slot?NPRToonUI::Amber:FLinearColor(.1f,.13f,.16f);})
-                .OnClicked_Lambda([this,Weak,Slot]{Select(Weak.Get(),Slot);return FReply::Handled();})
-                [SNew(STextBlock).Text(FText::FromString(Text)).AutoWrapText(true).WrappingPolicy(ETextWrappingPolicy::AllowPerCharacterWrapping)]]
-            +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6,0)[SNew(SCheckBox)
-                .IsChecked_Lambda([this,Weak,Slot]{return Isolation.IsIsolated(Weak.Get(),Slot)?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
-                .OnCheckStateChanged_Lambda([this,Weak,Slot](ECheckBoxState Value){Isolation.Set(*Preview,Weak.Get(),Slot,Value==ECheckBoxState::Checked);})
-                .ToolTipText(FText::FromString(TEXT("只显示此材质槽；取消勾选恢复全部材质。隔离只影响预览副本。")))
-                [SNew(STextBlock).Text(FText::FromString(TEXT("隔离")))]]];
+        const FString MaterialName=GetNameSafe(Mesh->GetMaterial(Slot));
+        Targets->AddSlot().AutoHeight().Padding(0,3)[SNew(SBorder).BorderImage(FAppStyle::GetBrush("WhiteBrush"))
+            .BorderBackgroundColor_Lambda([this,Weak,Slot]{return Isolation.IsIsolated(Weak.Get(),Slot)?FLinearColor(.045f,.095f,.085f):FLinearColor(.035f,.038f,.042f);}).Padding(FMargin(10,8))
+            [SNew(SVerticalBox)
+                +SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(Text)).Font(FAppStyle::GetFontStyle("PropertyWindow.BoldFont")).AutoWrapText(true)]
+                +SVerticalBox::Slot().AutoHeight().Padding(0,3,0,6)[SNew(STextBlock).Text(FText::FromString(MaterialName)).ColorAndOpacity(FSlateColor::UseSubduedForeground()).AutoWrapText(true)]
+                +SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
+                    +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,12,0)[SNew(SCheckBox)
+                        .IsChecked_Lambda([this,Weak,Slot]{return Isolation.IsIsolated(Weak.Get(),Slot)?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
+                        .OnCheckStateChanged_Lambda([this,Weak,Slot](ECheckBoxState Value){Isolation.Set(*Preview,Weak.Get(),Slot,Value==ECheckBoxState::Checked);})
+                        .ToolTipText(FText::FromString(TEXT("勾选只预览此材质槽；取消勾选恢复全部材质。隔离不修改关卡。")))
+                        [SNew(STextBlock).Text_Lambda([this,Weak,Slot]{return FText::FromString(Isolation.IsIsolated(Weak.Get(),Slot)?TEXT("隔离中"):TEXT("隔离"));})]]
+                    +SHorizontalBox::Slot().AutoWidth()[SNew(SButton).ButtonStyle(FAppStyle::Get(),"PrimaryButton").ContentPadding(FMargin(10,4))
+                        .OnClicked_Lambda([this,Weak,Slot]{Select(Weak.Get(),Slot);return FReply::Handled();})
+                        [SNew(STextBlock).Font(FCoreStyle::GetDefaultFontStyle("Bold",10)).Text(FText::FromString(TEXT("编辑参数")))]]
+                ]
+            ]];
     }
     TSharedRef<SWidget> Scalar(const TCHAR* Label,int32 Index,double Min,double Max,double SliderMax)
     {

@@ -161,7 +161,7 @@ Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeMaterial.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeMaterial.cpp.txt) | f1e87d0115ec978473f6e0dc781c64059ddf7b284d40644af63a8de515c8524f |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingEye.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingEye.cpp.txt) | 9d29e4dd2493cf13b98c4b49ee8d49e787018348ac2c3c03cd037fa688a1cf76 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeMaterialBuilder.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeMaterialBuilder.cpp.txt) | a41eb895af03de030c00c9516652a9450c410ac30efb175d8e21f2c639b96383 |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp.txt) | 37dce170564a6eb08bb4f7c6cb676157224b051a14a40b3d66b2a331367ed79f |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp.txt) | e6bc6b8aef9055717b00eaa25504a6c314e90380f0ead2dfc9a09658f386ffa8 |
 | [Tools/Eye/EyeOptics.hlsl](/generated/source/Tools/Eye/EyeOptics.hlsl.txt) | 95ff9b1a18b6dd986be70a0847c0e4a478bc40a6d5f2fe496c4d6fe214cbbd61 |
 | [Tools/Eye/create_eye_appearance.py](/generated/source/Tools/Eye/create_eye_appearance.py.txt) | d46ce245cf6ed53cf26d87ded045520d64dcca5bc24419f385846db8f53f4391 |
 | [Tools/Eye/verify_eye_optics.py](/generated/source/Tools/Eye/verify_eye_optics.py.txt) | 60d49f95baeb723ac0b582a358165f82c5d835112562d12f6fc192678e1312b6 |
@@ -174,7 +174,7 @@ Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonBackend.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonBackend.cpp.txt) | b5a0b131b831f958c0bc29caa19ca432317b3ec397c30e29ea144721eaf11021 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorOptions.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorOptions.h.txt) | ffaaa8a3883461d12da13a3706f20eff3ff6068d8c84f5396f80ae5ddd9b532a |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.h.txt) | 4800a38c99e3e390aa343193ce0a43f9474166312c8e0a765b52281fa653f22a |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.cpp.txt) | 82fe60afb122aefbc83be302660d88c69717ca2c34c4073b42f9f461059f9e04 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.cpp.txt) | 3c2e290dd8e5682a9cd8e5f1a7db3debf2ea80524f3920eba6adb78d03f6a93d |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRToonBackendTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRToonBackendTests.cpp.txt) | c9714bd79388b351441aa947563bca1f9cb426a758ff759fc3b72ab737d305e4 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRToonRenderTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRToonRenderTests.cpp.txt) | 143803561715052be3a99f10ef8bff4cbdee32ef82907a9b6cbd99a38e7a4e8f |
 | [Documentation/Surface/SurfaceContract.v1.json](/generated/source/Documentation/Surface/SurfaceContract.v1.json) | 5927f6beae73f1f5f99dcb51a311e0a6c28d3721fb525b5214859dd66c5f8a0c |
