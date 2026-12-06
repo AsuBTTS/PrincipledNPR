@@ -3,6 +3,7 @@ import importlib.util
 import json
 import math
 from pathlib import Path
+import sys
 import traceback
 
 import unreal as u
@@ -19,7 +20,12 @@ def run():
 
     spec = importlib.util.spec_from_file_location("eye_demo_map_helpers", Path(__file__).with_name("create_eye_demo_map.py"))
     helpers = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(helpers)
+    write_bytecode = sys.dont_write_bytecode
+    try:
+        sys.dont_write_bytecode = True
+        spec.loader.exec_module(helpers)
+    finally:
+        sys.dont_write_bytecode = write_bytecode
     assert helpers.LEVELS.load_level("/Game/EndfieldRender/Levels/Map_Main")
     world = u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
     actor = next(a for a in helpers.ACTORS.get_all_level_actors() if a.get_name() == "SkeletalMeshActor_1")
