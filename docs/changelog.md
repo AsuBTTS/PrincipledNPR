@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2026-12-06：材质槽隔离与陈千语眼部对照
+
+- Toon、Eye 和 MatCap 的槽位列表增加逐行隔离，工具栏状态与当前槽同步；隔离只影响预览副本。
+- 在原有 `L_TwoStyle_CharacterProbe` 光照下留存陈千语改前、改后两张同机位 UE 图；原始对照在 `Documentation/Eye/Research/Validation.md`。
+
 ## 2026-12-06 Eye 眼睛特化
 
 - 增加虹膜内陷、瞳孔与外层高光控制、角色空间绑定和独立 Eye 面板。透视平面实验确认核心视差、IOR=1 对照和外层位置。[Eye 操作](features/eye.md) · [GPU 证据](reference/eye-optics.md)

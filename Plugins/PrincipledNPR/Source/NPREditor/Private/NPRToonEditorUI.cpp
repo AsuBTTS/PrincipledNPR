@@ -32,6 +32,7 @@
 #include "Widgets/SWindow.h"
 #include "Widgets/Layout/SSplitter.h"
 #include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/SBoxPanel.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SExpandableArea.h"
@@ -111,6 +112,7 @@ struct SNPRToonEditor::FImpl
     TStrongObjectPtr<UNPRToonEditorOptions> Options;
     TMap<TWeakObjectPtr<UMeshComponent>,TMap<int32,TStrongObjectPtr<UNPRToonEditorOptions>>> Drafts;
     TSharedPtr<FNPRCharacterPreview> Preview;
+    FNPRMaterialSlotIsolation Isolation;
     TSharedPtr<SVerticalBox> Targets;
     TSharedPtr<NPRToonUI::SCurve> MainCurve;
     TSharedPtr<IDetailsView> NativeDetails;
@@ -192,7 +194,7 @@ struct SNPRToonEditor::FImpl
         if(Selected==Actor.Get()&&!Force)return;
         TWeakObjectPtr<UMeshComponent> PreviousMesh=Options.IsValid()?Options->Mesh.Get():nullptr;
         const int32 PreviousSlot=Options.IsValid()?Options->SlotIndex:INDEX_NONE;
-        EndEdit();Actor=Selected;Options.Reset();Preview->LoadActor(Selected);
+        EndEdit();Isolation.Clear(*Preview);Actor=Selected;Options.Reset();Preview->LoadActor(Selected);
         if(IsValid(Selected))
         {
             for(const auto& Entry:Drafts)if(Entry.Key.IsValid()&&Entry.Key->GetOwner()==Selected)
@@ -318,10 +320,16 @@ struct SNPRToonEditor::FImpl
     void AddTarget(UMeshComponent* Mesh,int32 Slot,const FString& Text)
     {
         TWeakObjectPtr<UMeshComponent> Weak=Mesh;
-        Targets->AddSlot().AutoHeight().Padding(0,2)[SNew(SButton).ContentPadding(FMargin(8,6)).ToolTipText(FText::FromString(Text))
-            .ButtonColorAndOpacity_Lambda([this,Weak,Slot]{return Options.IsValid()&&Options->Mesh==Weak.Get()&&Options->SlotIndex==Slot?NPRToonUI::Amber:FLinearColor(.1f,.13f,.16f);})
-            .OnClicked_Lambda([this,Weak,Slot]{Select(Weak.Get(),Slot);return FReply::Handled();})
-            [SNew(STextBlock).Text(FText::FromString(Text)).AutoWrapText(true).WrappingPolicy(ETextWrappingPolicy::AllowPerCharacterWrapping)]];
+        Targets->AddSlot().AutoHeight().Padding(0,2)[SNew(SHorizontalBox)
+            +SHorizontalBox::Slot().FillWidth(1)[SNew(SButton).ContentPadding(FMargin(8,6)).ToolTipText(FText::FromString(Text))
+                .ButtonColorAndOpacity_Lambda([this,Weak,Slot]{return Options.IsValid()&&Options->Mesh==Weak.Get()&&Options->SlotIndex==Slot?NPRToonUI::Amber:FLinearColor(.1f,.13f,.16f);})
+                .OnClicked_Lambda([this,Weak,Slot]{Select(Weak.Get(),Slot);return FReply::Handled();})
+                [SNew(STextBlock).Text(FText::FromString(Text)).AutoWrapText(true).WrappingPolicy(ETextWrappingPolicy::AllowPerCharacterWrapping)]]
+            +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6,0)[SNew(SCheckBox)
+                .IsChecked_Lambda([this,Weak,Slot]{return Isolation.IsIsolated(Weak.Get(),Slot)?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
+                .OnCheckStateChanged_Lambda([this,Weak,Slot](ECheckBoxState Value){Isolation.Set(*Preview,Weak.Get(),Slot,Value==ECheckBoxState::Checked);})
+                .ToolTipText(FText::FromString(TEXT("只显示此材质槽；取消勾选恢复全部材质。隔离只影响预览副本。")))
+                [SNew(STextBlock).Text(FText::FromString(TEXT("隔离")))]]];
     }
     TSharedRef<SWidget> Scalar(const TCHAR* Label,int32 Index,double Min,double Max,double SliderMax)
     {
@@ -453,7 +461,12 @@ void SNPRToonEditor::Construct(const FArguments&)
             +SSplitter::Slot().Value(.17f)[SNew(SBorder).Padding(10)[SNew(SVerticalBox)
                 +SVerticalBox::Slot().AutoHeight()[Title(TEXT("区域选择 / Submesh"))]
                 +SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(STextBlock).AutoWrapText(true).Text(FText::FromString(TEXT("在预览模型上点选，或选择下方 Section。应用以材质槽为单位；共用槽的区域同步变化。")))]
-                +SVerticalBox::Slot().AutoHeight()[SNew(SButton).Text(FText::FromString(TEXT("隔离当前槽"))).OnClicked_Lambda([this]{if(Impl->Options.IsValid())Impl->Preview->Isolate(Impl->Options->Mesh,Impl->Options->SlotIndex);return FReply::Handled();})]
+                +SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(6,4))
+                    +SWrapBox::Slot()[SNew(SCheckBox)
+                        .IsChecked_Lambda([this]{return Impl->Options.IsValid()&&Impl->Isolation.IsIsolated(Impl->Options->Mesh,Impl->Options->SlotIndex)?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
+                        .OnCheckStateChanged_Lambda([this](ECheckBoxState Value){if(Impl->Options.IsValid())Impl->Isolation.Set(*Impl->Preview,Impl->Options->Mesh,Impl->Options->SlotIndex,Value==ECheckBoxState::Checked);})
+                        [SNew(STextBlock).Text(FText::FromString(TEXT("隔离当前槽")))]]
+                    +SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("显示全部材质"))).OnClicked_Lambda([this]{Impl->Isolation.Clear(*Impl->Preview);return FReply::Handled();})]]
                 +SVerticalBox::Slot().FillHeight(1)[SNew(SScrollBox)+SScrollBox::Slot()[SAssignNew(Impl->Targets,SVerticalBox)]]
             ]]
         ]

@@ -22,8 +22,10 @@
 #include "Misc/NotifyHook.h"
 #include "UObject/StrongObjectPtr.h"
 #include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SCheckBox.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
+#include "Widgets/SBoxPanel.h"
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/Layout/SSplitter.h"
 #include "Widgets/Layout/SWrapBox.h"
@@ -46,6 +48,7 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
     int32 Slot = INDEX_NONE;
     TMap<TWeakObjectPtr<UMeshComponent>, TMap<int32, FDraft>> Drafts;
     TSharedPtr<FNPRCharacterPreview> Preview;
+    FNPRMaterialSlotIsolation Isolation;
     TSharedPtr<IDetailsView> Details;
     TSharedPtr<SVerticalBox> Targets;
     TSharedPtr<FAssetThumbnailPool> TextureThumbnailPool;
@@ -176,6 +179,7 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
         Slot = INDEX_NONE;
         bPending = false;
         Drafts.Reset();
+        Isolation.Clear(*Preview);
         Preview->ClearMaterialOverrides();
         Preview->LoadActor(Selected);
         Details->SetObject(nullptr);
@@ -190,9 +194,23 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
             const int32 Index = Row.SlotIndex;
             const FString Label = FString::Printf(TEXT("%s · [%d] %s"), *Row.Mesh->GetName(), Index, *Row.SlotName.ToString());
             Targets->AddSlot().AutoHeight().Padding(0, 2)
-            [SNew(SButton).OnClicked_Lambda([this, Target, Index] { Select(Target.Get(), Index); return FReply::Handled(); })
-                .ButtonColorAndOpacity_Lambda([this, Target, Index] { return Mesh == Target && Slot == Index ? FLinearColor(1.f, .55f, .12f) : FLinearColor::White; })
-                [SNew(STextBlock).Text(FText::FromString(Label)).AutoWrapText(true)]];
+            [SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(1.f)
+                [SNew(SButton).OnClicked_Lambda([this, Target, Index] { Select(Target.Get(), Index); return FReply::Handled(); })
+                    .ButtonColorAndOpacity_Lambda([this, Target, Index] { return Mesh == Target && Slot == Index ? FLinearColor(1.f, .55f, .12f) : FLinearColor::White; })
+                    [SNew(STextBlock).Text(FText::FromString(Label)).AutoWrapText(true)]]
+                + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6, 0)
+                [SNew(SCheckBox)
+                    .IsChecked_Lambda([this, Target, Index]
+                    {
+                        return Isolation.IsIsolated(Target.Get(), Index) ? ECheckBoxState::Checked : ECheckBoxState::Unchecked;
+                    })
+                    .OnCheckStateChanged_Lambda([this, Target, Index](ECheckBoxState State)
+                    {
+                        Isolation.Set(*Preview, Target.Get(), Index, State == ECheckBoxState::Checked);
+                    })
+                    .ToolTipText(FText::FromString(TEXT("只显示此材质槽；取消勾选恢复全部材质。隔离只影响预览副本。")))
+                    [SNew(STextBlock).Text(FText::FromString(TEXT("隔离")))]]];
         }
         if (!Rows.IsEmpty()) Select(Rows[0].Mesh, Rows[0].SlotIndex);
     }
@@ -415,8 +433,17 @@ void SNPRMatCapEditor::Construct(const FArguments& Args)
                         Impl->ReadActor(Selected, true);
                         return FReply::Handled();
                     })]
-                    + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("隔离当前槽"))).OnClicked_Lambda([this] { Impl->Preview->Isolate(Impl->Mesh.Get(), Impl->Slot); return FReply::Handled(); })]
-                    + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("显示全部材质"))).OnClicked_Lambda([this] { Impl->Preview->Isolate(nullptr, INDEX_NONE); return FReply::Handled(); })]]
+                    + SWrapBox::Slot()[SNew(SCheckBox)
+                        .IsChecked_Lambda([this]
+                        {
+                            return Impl->Isolation.IsIsolated(Impl->Mesh.Get(), Impl->Slot) ? ECheckBoxState::Checked : ECheckBoxState::Unchecked;
+                        })
+                        .OnCheckStateChanged_Lambda([this](ECheckBoxState State)
+                        {
+                            Impl->Isolation.Set(*Impl->Preview, Impl->Mesh.Get(), Impl->Slot, State == ECheckBoxState::Checked);
+                        })
+                        [SNew(STextBlock).Text(FText::FromString(TEXT("隔离当前槽")))]]
+                    + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("显示全部材质"))).OnClicked_Lambda([this] { Impl->Isolation.Clear(*Impl->Preview); return FReply::Handled(); })]]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 8)[SNew(STextBlock).Text_Lambda([this] { return FText::FromString(Impl->Actor.IsValid() ? Impl->Actor->GetActorLabel() : TEXT("未选中角色")); })]
                 + SVerticalBox::Slot().AutoHeight().Padding(0, 4)
                 [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(6, 4))

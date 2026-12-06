@@ -21,6 +21,8 @@
 #include "UObject/StrongObjectPtr.h"
 #include "UObject/UnrealType.h"
 #include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SCheckBox.h"
+#include "Widgets/SBoxPanel.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/Layout/SSplitter.h"
@@ -50,10 +52,10 @@ struct SNPREyeEditor::FImpl : FNotifyHook
     int32 DebugView = 0;
     int32 LightIndex = 0;
     bool bPending = false;
-    bool bIsolated = false;
     double LastChange = 0.;
     FString Status;
     TSharedPtr<FNPRCharacterPreview> Preview;
+    FNPRMaterialSlotIsolation Isolation;
     TSharedPtr<IDetailsView> Details;
     TSharedPtr<SVerticalBox> Targets;
     FDelegateHandle UndoHandle;
@@ -193,6 +195,7 @@ struct SNPREyeEditor::FImpl : FNotifyHook
         Slot = INDEX_NONE;
         Details->SetObject(nullptr);
         Targets->ClearChildren();
+        Isolation.Clear(*Preview);
         Preview->ClearMaterialOverrides();
         Preview->LoadActor(Selected);
         if (!IsValid(Selected))
@@ -208,13 +211,31 @@ struct SNPREyeEditor::FImpl : FNotifyHook
             const FString Label = FString::Printf(TEXT("%s · [%d] %s"), *Row.Mesh->GetName(), Index, *Row.SlotName.ToString());
             Targets->AddSlot().AutoHeight().Padding(0, 2)
             [
-                SNew(SButton).OnClicked_Lambda([this, Target, Index]
-                {
-                    Select(Target.Get(), Index);
-                    return FReply::Handled();
-                })
+                SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(1.f)
                 [
-                    SNew(STextBlock).Text(FText::FromString(Label)).AutoWrapText(true)
+                    SNew(SButton).OnClicked_Lambda([this, Target, Index]
+                    {
+                        Select(Target.Get(), Index);
+                        return FReply::Handled();
+                    })
+                    [
+                        SNew(STextBlock).Text(FText::FromString(Label)).AutoWrapText(true)
+                    ]
+                ]
+                + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6, 0)
+                [
+                    SNew(SCheckBox)
+                    .IsChecked_Lambda([this, Target, Index]
+                    {
+                        return Isolation.IsIsolated(Target.Get(), Index) ? ECheckBoxState::Checked : ECheckBoxState::Unchecked;
+                    })
+                    .OnCheckStateChanged_Lambda([this, Target, Index](ECheckBoxState State)
+                    {
+                        Isolation.Set(*Preview, Target.Get(), Index, State == ECheckBoxState::Checked);
+                    })
+                    .ToolTipText(FText::FromString(TEXT("只显示此材质槽；取消勾选恢复全部材质。隔离只影响预览副本。")))
+                    [ SNew(STextBlock).Text(FText::FromString(TEXT("隔离"))) ]
                 ]
             ];
         }
@@ -508,11 +529,17 @@ void SNPREyeEditor::Construct(const FArguments&)
                 Impl->DebugView = (Impl->DebugView + 1) % 4;
                 Impl->Update();
             })]
-            + SWrapBox::Slot()[Button(TEXT("隔离槽位"), [this]
-            {
-                Impl->bIsolated = !Impl->bIsolated;
-                Impl->Preview->Isolate(Impl->bIsolated ? Impl->Mesh.Get() : nullptr, Impl->Slot);
-            })]
+            + SWrapBox::Slot()[SNew(SCheckBox)
+                .IsChecked_Lambda([this]
+                {
+                    return Impl->Isolation.IsIsolated(Impl->Mesh.Get(), Impl->Slot) ? ECheckBoxState::Checked : ECheckBoxState::Unchecked;
+                })
+                .OnCheckStateChanged_Lambda([this](ECheckBoxState State)
+                {
+                    Impl->Isolation.Set(*Impl->Preview, Impl->Mesh.Get(), Impl->Slot, State == ECheckBoxState::Checked);
+                })
+                [ SNew(STextBlock).Text(FText::FromString(TEXT("隔离当前槽"))) ]]
+            + SWrapBox::Slot()[Button(TEXT("显示全部材质"), [this] { Impl->Isolation.Clear(*Impl->Preview); })]
             + SWrapBox::Slot()[Button(TEXT("共享双眼槽"), [this]
             {
                 if (auto* Draft = Impl->Current())

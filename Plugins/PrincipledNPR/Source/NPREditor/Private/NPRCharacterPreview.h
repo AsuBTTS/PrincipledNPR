@@ -37,4 +37,43 @@ public:
     virtual bool PickRegionAtNormalized(float X,float Y) { return false; }
 };
 
+/** Keeps the checked state for the single isolated material slot in a shared preview. */
+class FNPRMaterialSlotIsolation
+{
+public:
+    bool IsIsolated(const UMeshComponent* Mesh, int32 SlotIndex) const
+    {
+        return IsValid(Mesh) && SlotIndex >= 0 && IsolatedMesh.Get() == Mesh && IsolatedSlot == SlotIndex;
+    }
+
+    void Set(FNPRCharacterPreview& Preview, UMeshComponent* Mesh, int32 SlotIndex, bool bIsolated)
+    {
+        if (bIsolated)
+        {
+            if (IsValid(Mesh) && Preview.Isolate(Mesh, SlotIndex))
+            {
+                IsolatedMesh = Mesh;
+                IsolatedSlot = SlotIndex;
+            }
+            return;
+        }
+
+        if (IsIsolated(Mesh, SlotIndex))
+        {
+            Clear(Preview);
+        }
+    }
+
+    void Clear(FNPRCharacterPreview& Preview)
+    {
+        Preview.Isolate(nullptr, INDEX_NONE);
+        IsolatedMesh.Reset();
+        IsolatedSlot = INDEX_NONE;
+    }
+
+private:
+    TWeakObjectPtr<UMeshComponent> IsolatedMesh;
+    int32 IsolatedSlot = INDEX_NONE;
+};
+
 TSharedRef<FNPRCharacterPreview> MakeNPRCharacterPreview();

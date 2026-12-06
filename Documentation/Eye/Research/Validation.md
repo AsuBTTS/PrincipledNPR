@@ -51,3 +51,17 @@ d=0.30R、IOR=1.376 时，中心位移除以虹膜半径后的读回如下。负
 [完整相机、参数、图像哈希及读回记录](Evidence/UE/Captures.json) · [实际角色正面](Evidence/UE/Original_0.png) · [实际角色 -45°](Evidence/UE/Original_m45.png) · [-45° 双 POM 归零](Evidence/UE/ZeroPOM_m45.png)
 
 同一角色的眨眼、动画、其他 LOD、Cook、其他显卡和性能仍待检验。角色资料与图像按仓库现有私有研究范围留存，来源为本项目 EndfieldRender 资产。[UE 捕获脚本](capture_reference.py)。PNG 证据做无损重编码并校验 RGB 字节一致。独立启动复跑捕获脚本获得全部 14 张图。复跑的正面、-45° 双 POM 归零与正面阴影关闭图在红通道的平均绝对误差为 0，原材质 -45° 图为 0.058（8 位数值）。
+
+## 陈千语角色预览前后对照
+
+2026-12-06 在 Windows / UE 5.8.3 中使用已打开的 `/Game/NPR/Maps/L_TwoStyle_CharacterProbe`、角色 `PNPR_ChenQianyu_EndfieldLike` 和该关卡原有光照。我们没有添加背景或替换场景灯光。使用 Level Editor 的 `HighResShot 1920x1080` 在相同视角捕获；截图是实际编辑器 GPU 输出，不是合成图。原始 PNG 的哈希与 `Saved/QianyuNPR/Comparison/` 中的捕获文件一致。
+
+![改前：陈千语原始眼部材质，同一关卡灯光。](Evidence/UE/ChenQianyu/Before_EyePreview.png)
+
+改前：眼部槽沿用 `MI_ChenQianyu_08_Initial`，作为基线。
+
+![改后：启用 NPR Eye 预览后的陈千语，同机位和关卡灯光。](Evidence/UE/ChenQianyu/After_EyePreview.png)
+
+改后：眼部槽使用 NPR Eye 生成的临时预览材质，眼影槽使用 Eye 预览绑定；虹膜颜色、内层视差和艺术高光由 Eye 参数控制。图中能直接看到两眼从原本的红色瞳孔与暗色虹膜转为更浅的青绿色虹膜和强调高光。此次仅用来验收 Eye 外观接入；没有保存角色或关卡资产，也没有证明该组参数是最终角色风格。两个文件分别保留，未拼接或改绘；相同相机机位使眼睛区域可以直接比较。
+
+这一关卡截图检验了 Eye 预览和现有角色材质的组合，不覆盖移动视角下的深度连续性、其他眼型、动画眨眼或 Cook 结果。材质槽行的“隔离”仅控制编辑器预览副本，可通过取消勾选或“显示全部材质”恢复全角色显示。
