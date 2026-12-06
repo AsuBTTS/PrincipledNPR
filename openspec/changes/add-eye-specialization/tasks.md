@@ -22,4 +22,6 @@
 - [x] 4.1 Run mathematical, regression, Editor/Game/Cook and independent reopen checks.
 - [x] 4.2 Compare representative planar, curved, layered and character fixtures with camera, lighting, motion, masking, temporal and cost evidence.
 - [x] 4.3 Update OpenSpec, Chinese source documentation, website generation, parameter reference, shader pipeline, status and changelog.
-- [ ] 4.4 Verify the final diff, commit and open the PR against dev. Track downstream documentation deployment in accordance with branch permissions.
+- [x] 4.4 Verify the final diff, commit and open [PR #12](https://github.com/AsuBTTS/PrincipledNPR/pull/12) against dev.
+
+GitHub Pages deployment and hosted link verification follow the repository's dev merge workflow.
