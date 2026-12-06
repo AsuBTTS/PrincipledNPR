@@ -1,0 +1,202 @@
+SetMaterialAttributes_0
+   1 <- Add_2[0]
+TextureSampleParameter2D_0
+   ParameterName=T_EyeBaseColor
+   ConstMipValue=-1
+   bShowOutputNameOnPin=True
+TextureCoordinate_0
+   UTiling=1.000000
+   VTiling=1.000000
+Multiply_0
+   ConstB=1.000000
+   0 <- TextureCoordinate_0[0]
+   1 <- AppendVector_0[0]
+Add_0
+   ConstB=1.000000
+   0 <- Multiply_0[0]
+   1 <- AppendVector_1[0]
+Saturate_0
+   0 <- Add_0[0]
+NamedRerouteDeclaration_14
+   Name=Base_UV
+   0 <- Saturate_0[0]
+VectorParameter_0
+   DefaultValue=(R=1.000000,G=1.000000,B=0.000000,A=0.000000)
+   ParameterName=Base_UV
+   bShowOutputNameOnPin=True
+AppendVector_0
+   0 <- VectorParameter_0[1]
+   1 <- VectorParameter_0[2]
+AppendVector_1
+   0 <- VectorParameter_0[3]
+   1 <- VectorParameter_0[4]
+TextureSampleParameter2D_1
+   ParameterName=T_Base_Color
+   ConstMipValue=-1
+   Texture=/Script/Engine.Texture2D'/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear'
+   SamplerType=SAMPLERTYPE_LinearColor
+   bShowOutputNameOnPin=True
+   0 <- MaterialFunctionCall_1[0]
+NamedRerouteUsage_0
+   Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Eye.M_Common_Eye:MaterialExpressionNamedRerouteDeclaration_14'
+Multiply_1
+   ConstB=1.000000
+   0 <- LinearInterpolate_1[0]
+   1 <- VectorParameter_1[0]
+VectorParameter_1
+   DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=1.000000)
+   ParameterName=BaseColor
+   bShowOutputNameOnPin=True
+MaterialFunctionCall_0
+   MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap'
+   In: Multiply_1
+   bShowOutputNameOnPin=True
+   0 <- Multiply_1[0]
+LinearInterpolate_0
+   ConstB=1.000000
+   ConstAlpha=0.500000
+   0 <- Multiply_1[0]
+   1 <- MaterialFunctionCall_0[0]
+   2 <- Reroute_0[0]
+ScalarParameter_0
+   DefaultValue=1.000000
+   ParameterName=TonemapInverse
+Reroute_0
+   0 <- ScalarParameter_0[0]
+ScalarParameter_4
+   DefaultValue=1.000000
+   ParameterName=BaseColor_Power
+Power_0
+   ConstExponent=2.000000
+   0 <- LinearInterpolate_0[0]
+   1 <- ScalarParameter_4[0]
+Saturate_2
+   0 <- Power_0[0]
+MaterialFunctionCall_9
+   MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_RGB_Remapped.MF_RGB_Remapped'
+   Mask_Input: Saturate_2
+   bShowOutputNameOnPin=True
+   0 <- Saturate_2[0]
+TextureObjectParameter_0
+   ParameterName=EyeMask
+   ConstMipValue=-1
+   Texture=/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Common/Tex/T_Eye.T_Eye'
+   bShowOutputNameOnPin=True
+Constant4Vector_0
+   bShowOutputNameOnPin=True
+ScalarParameter_1
+   DefaultValue=-5.000000
+   ParameterName=Height Ratio_BaseColor
+MaterialFunctionCall_1
+   MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions01/Texturing/ParallaxOcclusionMapping.ParallaxOcclusionMapping'
+   Heightmap Texture: TextureObjectParameter_0
+   Height Ratio: Divide_0
+   Min Steps: Constant_1
+   Max Steps: Constant_2
+   UVs: NamedRerouteUsage_0
+   Heightmap Channel: Constant4Vector_0
+   bShowOutputNameOnPin=True
+   0 <- TextureObjectParameter_0[0]
+   1 <- Divide_0[0]
+   2 <- Constant_1[0]
+   3 <- Constant_2[0]
+   4 <- NamedRerouteUsage_0[0]
+   5 <- Constant4Vector_0[0]
+Constant_1
+   R=25.000000
+Constant_2
+   R=45.000000
+Divide_0
+   B=()
+   ConstA=1.000000
+   ConstB=100.000000
+   0 <- ScalarParameter_1[0]
+NamedRerouteUsage_1
+   Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Eye.M_Common_Eye:MaterialExpressionNamedRerouteDeclaration_14'
+TextureObjectParameter_1
+   ParameterName=EyeMask
+   ConstMipValue=-1
+   Texture=/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Common/Tex/T_Eye.T_Eye'
+   SamplerType=SAMPLERTYPE_LinearColor
+   bShowOutputNameOnPin=True
+Constant4Vector_1
+   bShowOutputNameOnPin=True
+ScalarParameter_2
+   DefaultValue=-5.000000
+   ParameterName=Height Ratio_HighLight
+MaterialFunctionCall_2
+   MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions01/Texturing/ParallaxOcclusionMapping.ParallaxOcclusionMapping'
+   Heightmap Texture: TextureObjectParameter_1
+   Height Ratio: Divide_1
+   Min Steps: Constant_0
+   Max Steps: Constant_3
+   UVs: NamedRerouteUsage_1
+   Heightmap Channel: Constant4Vector_1
+   bShowOutputNameOnPin=True
+   0 <- TextureObjectParameter_1[0]
+   1 <- Divide_1[0]
+   2 <- Constant_0[0]
+   3 <- Constant_3[0]
+   4 <- NamedRerouteUsage_1[0]
+   5 <- Constant4Vector_1[0]
+Constant_0
+   R=25.000000
+Constant_3
+   R=45.000000
+Divide_1
+   B=()
+   ConstA=1.000000
+   ConstB=100.000000
+   0 <- ScalarParameter_2[0]
+VectorParameter_2
+   DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=1.000000)
+   ParameterName=HighLightColor
+   bShowOutputNameOnPin=True
+Multiply_2
+   ConstB=1.000000
+   0 <- VectorParameter_2[0]
+   1 <- TextureSampleParameter2D_2[1]
+Add_1
+   ConstB=1.000000
+   0 <- MaterialFunctionCall_9[0]
+   1 <- Multiply_2[0]
+TextureSampleParameter2D_2
+   ParameterName=HighlightColor
+   ConstMipValue=-1
+   Texture=/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Common/Tex/T_Eye.T_Eye'
+   SamplerType=SAMPLERTYPE_LinearColor
+   bShowOutputNameOnPin=True
+   0 <- MaterialFunctionCall_2[0]
+LinearInterpolate_1
+   ConstB=1.000000
+   ConstAlpha=0.500000
+   0 <- TextureSampleParameter2D_1[0]
+   1 <- TextureSampleParameter2D_3[0]
+   2 <- TextureSampleParameter2D_1[4]
+TextureSampleParameter2D_3
+   ParameterName=T_Base_Color
+   ConstMipValue=-1
+   Texture=/Script/Engine.Texture2D'/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear'
+   SamplerType=SAMPLERTYPE_LinearColor
+   bShowOutputNameOnPin=True
+   0 <- MaterialFunctionCall_2[0]
+NamedRerouteUsage_2
+   Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Eye.M_Common_Eye:MaterialExpressionNamedRerouteDeclaration_14'
+VectorParameter_3
+   DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)
+   ParameterName=HighLightColorAdd
+   bShowOutputNameOnPin=True
+Add_2
+   ConstB=1.000000
+   0 <- Add_1[0]
+   1 <- Multiply_5[0]
+Multiply_3
+   ConstB=1.000000
+   0 <- TextureSampleParameter2D_3[0]
+   1 <- TextureSampleParameter2D_3[4]
+OneMinus_0
+   0 <- TextureSampleParameter2D_3[4]
+Multiply_5
+   ConstB=1.000000
+   0 <- VectorParameter_3[0]
+   1 <- Multiply_3[0]

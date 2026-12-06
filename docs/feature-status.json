@@ -1,5 +1,15 @@
 [
   {
+    "id": "eye-specialization",
+    "page": "features/eye.md",
+    "status": "已实现并验证",
+    "evidence": [
+      "Documentation/Eye/Validation/OpticsProbe/Readback.json",
+      "Documentation/Eye/Validation/Demo/EyeDemoReadback.json",
+      "Documentation/Eye/Validation/Integration/Automation.json"
+    ]
+  },
+  {
     "id": "npr-feature-navigation",
     "page": "guides/npr-workspace.md",
     "status": "已实现并验证",

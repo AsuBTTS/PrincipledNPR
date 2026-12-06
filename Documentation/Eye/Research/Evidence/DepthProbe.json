@@ -1,0 +1,807 @@
+{
+  "GL_VENDOR": "Intel",
+  "GL_RENDERER": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+  "GL_VERSION": "3.3.0 - Build 32.0.101.7088",
+  "rows": [
+    {
+      "mode": "Flat",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": -10.864,
+      "shift_over_iris_radius": -0.2146
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": -21.833,
+      "shift_over_iris_radius": -0.4312
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": -32.682,
+      "shift_over_iris_radius": -0.6455
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": -21.833,
+      "shift_over_iris_radius": -0.4312
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": -7.633,
+      "shift_over_iris_radius": -0.1056
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": -15.188,
+      "shift_over_iris_radius": -0.21
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": -22.812,
+      "shift_over_iris_radius": -0.3155
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": -15.188,
+      "shift_over_iris_radius": -0.21
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 7.633,
+      "shift_over_iris_radius": 0.1056
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 15.188,
+      "shift_over_iris_radius": 0.21
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 22.812,
+      "shift_over_iris_radius": 0.3155
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 15.188,
+      "shift_over_iris_radius": 0.21
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 10.864,
+      "shift_over_iris_radius": 0.2146
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 21.833,
+      "shift_over_iris_radius": 0.4312
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 32.682,
+      "shift_over_iris_radius": 0.6455
+    },
+    {
+      "mode": "Straight ray",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 21.833,
+      "shift_over_iris_radius": 0.4312
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": -5.682,
+      "shift_over_iris_radius": -0.1122
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": -11.167,
+      "shift_over_iris_radius": -0.2205
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": -16.864,
+      "shift_over_iris_radius": -0.3331
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": -21.833,
+      "shift_over_iris_radius": -0.4312
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": -5.0,
+      "shift_over_iris_radius": -0.0691
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": -10.0,
+      "shift_over_iris_radius": -0.1383
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": -15.0,
+      "shift_over_iris_radius": -0.2074
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": -15.188,
+      "shift_over_iris_radius": -0.21
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 5.0,
+      "shift_over_iris_radius": 0.0691
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 10.0,
+      "shift_over_iris_radius": 0.1383
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 15.0,
+      "shift_over_iris_radius": 0.2074
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 15.188,
+      "shift_over_iris_radius": 0.21
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 5.682,
+      "shift_over_iris_radius": 0.1122
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 11.167,
+      "shift_over_iris_radius": 0.2205
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 16.864,
+      "shift_over_iris_radius": 0.3331
+    },
+    {
+      "mode": "Flat refraction",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 21.833,
+      "shift_over_iris_radius": 0.4312
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": -6.0,
+      "shift_over_iris_radius": -0.1185
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": -12.654,
+      "shift_over_iris_radius": -0.2499
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": -20.0,
+      "shift_over_iris_radius": -0.395
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": -21.833,
+      "shift_over_iris_radius": -0.4312
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": -5.0,
+      "shift_over_iris_radius": -0.0691
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": -10.722,
+      "shift_over_iris_radius": -0.1483
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": -16.5,
+      "shift_over_iris_radius": -0.2282
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": -35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": -15.188,
+      "shift_over_iris_radius": -0.21
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 0,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 5.0,
+      "shift_over_iris_radius": 0.0691
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 10.722,
+      "shift_over_iris_radius": 0.1483
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 16.5,
+      "shift_over_iris_radius": 0.2282
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 35,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 15.188,
+      "shift_over_iris_radius": 0.21
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.0,
+      "ior": 1.376,
+      "shift_pixels": 0.0,
+      "shift_over_iris_radius": 0.0
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.15,
+      "ior": 1.376,
+      "shift_pixels": 6.0,
+      "shift_over_iris_radius": 0.1185
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.376,
+      "shift_pixels": 12.654,
+      "shift_over_iris_radius": 0.2499
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.45,
+      "ior": 1.376,
+      "shift_pixels": 20.0,
+      "shift_over_iris_radius": 0.395
+    },
+    {
+      "mode": "Curved normal",
+      "yaw": 55,
+      "depth_over_iris_radius": 0.3,
+      "ior": 1.0,
+      "shift_pixels": 21.833,
+      "shift_over_iris_radius": 0.4312
+    }
+  ]
+}

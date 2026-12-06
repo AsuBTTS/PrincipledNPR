@@ -1,0 +1,177 @@
+{
+  "engine": "5.8.3 CL 58210709",
+  "scene_asset": "/Game/EndfieldRender/Levels/Map_Main",
+  "actor": "SkeletalMeshActor_1",
+  "mesh_component": {
+    "component": "SKM_Base",
+    "materials": [
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Qianyu_Skin.MI_Qianyu_Skin",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst.MI_Chen_Face_Inst",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Qianyu_Cloth_01.MI_Qianyu_Cloth_01",
+      "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+      "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+      "/Game/EndfieldRender/Character/Common/Materials/MI_Eye_Shadow.MI_Eye_Shadow",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Eyebrow.MI_Eyebrow",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Eye.MI_Chen_Eye",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair.MI_Chen_Hair",
+      "/Game/EndfieldRender/Character/Common/Materials/MI_Hair_Shadow.MI_Hair_Shadow"
+    ],
+    "slots": [
+      "M_actor_chen_body_01_001",
+      "M_actor_chen_body_01_002",
+      "M_actor_chen_cloth_01",
+      "Chen_cloth_outline",
+      "M_actor_chen_cloth_01_001",
+      "M_eyeshadow_common_01",
+      "M_actor_chen_face_01_002",
+      "M_actor_chen_brow_01_002",
+      "M_actor_chen_iris_01_002",
+      "M_actor_chen_hair_01_001",
+      "M_hairshadow_common_03_001"
+    ],
+    "location": "<Struct 'Vector' {x: 0.000000, y: 0.000000, z: 0.000000}>",
+    "mesh": "<Object '/Game/EndfieldRender/Character/Qianyu/SKM_Chen.SKM_Chen' Class 'SkeletalMesh'>",
+    "bones": {
+      "eyeRtJoint": "<Struct 'Vector' {x: -1.451208, y: 5.391247, z: 148.629233}>",
+      "faceRtIrisJoint": "<Struct 'Vector' {x: -2.526469, y: 9.735152, z: 147.516095}>",
+      "faceRtPupilJoint": "<Struct 'Vector' {x: -2.465892, y: 9.505781, z: 147.592610}>",
+      "faceRtHighlightJoint": "<Struct 'Vector' {x: -3.427283, y: 9.626973, z: 147.933676}>",
+      "eyeLfJoint": "<Struct 'Vector' {x: 4.219741, y: 5.374727, z: 148.477660}>",
+      "faceLfIrisJoint": "<Struct 'Vector' {x: 5.259396, y: 9.712460, z: 147.307904}>",
+      "faceLfPupilJoint": "<Struct 'Vector' {x: 5.201735, y: 9.483446, z: 147.387639}>",
+      "faceLfHighlightJoint": "<Struct 'Vector' {x: 4.426605, y: 9.978084, z: 147.568673}>"
+    }
+  },
+  "textures": {
+    "/Game/EndfieldRender/Character/Common/Tex/T_Eye.T_Eye": {
+      "srgb": "False",
+      "compression_settings": "<TextureCompressionSettings.TC_BC7: 11>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_iris_01_D.T_actor_chen_iris_01_D": {
+      "srgb": "True",
+      "compression_settings": "<TextureCompressionSettings.TC_BC7: 11>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "/Game/EndfieldRender/Character/Common/Tex/MatCap/spa-eye.spa-eye": {
+      "srgb": "True",
+      "compression_settings": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>",
+      "size": [
+        288,
+        297
+      ]
+    },
+    "/Game/EndfieldRender/Character/Common/Tex/MatCap/spa-eye2.spa-eye2": {
+      "srgb": "True",
+      "compression_settings": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>",
+      "size": [
+        288,
+        297
+      ]
+    },
+    "/Game/EndfieldRender/Character/Common/Tex/MatCap/spa-eye_hi.spa-eye_hi": {
+      "srgb": "True",
+      "compression_settings": "<TextureCompressionSettings.TC_EDITOR_ICON: 7>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>",
+      "size": [
+        288,
+        297
+      ]
+    }
+  },
+  "texture_referencers": {
+    "/Game/EndfieldRender/Character/Common/Tex/T_Eye.T_Eye": [
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Eye",
+      "/Game/EndfieldRender/Character/Common/Materials/M_Common_Eye"
+    ],
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_iris_01_D.T_actor_chen_iris_01_D": [
+      "/Game/NPR/Characters/ChenQianyu/Materials/MI_Chen_Slot08_A",
+      "/Game/NPR/Characters/ChenQianyu/Materials/MI_Chen_Slot08_B",
+      "/Game/NPR/Characters/ChenQianyu/Materials/SemiPBRStylized/MI_ChenQianyu_08_Initial",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Eye"
+    ],
+    "/Game/EndfieldRender/Character/Common/Tex/MatCap/spa-eye.spa-eye": [],
+    "/Game/EndfieldRender/Character/Common/Tex/MatCap/spa-eye2.spa-eye2": [],
+    "/Game/EndfieldRender/Character/Common/Tex/MatCap/spa-eye_hi.spa-eye_hi": []
+  },
+  "assets": {
+    "Content/EndfieldRender/Character/Common/Materials/MI_Eye_Shadow.uasset": "8f965a555e0711c70fd4f6da631822800772c5abc8402941b355ae360d515430",
+    "Content/EndfieldRender/Character/Common/Materials/M_Common_Eye.uasset": "3ec544266c81ae97322e505c175e56e00aa44076e926f2f1089fab13819be4f1",
+    "Content/EndfieldRender/Character/Common/Materials/M_Shadow.uasset": "33abf3e1a631da99aec9988c78ea52beebe302a526555f8cebee8fa6a6cb5a01",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.uasset": "f59272ffe1de1761484025b17aad742d34ad46746cb30878655b3261b79ed632",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_RGB_Remapped.uasset": "905bba6da90d95b74d64465fff36153716169b4f2938c4925ceb34abf2ba2b32",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.uasset": "5b3f0444679c46d06dc581f07c741fca6ceada3a9e4c0baad70ecd40beac886c",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialTools/CB_RGB_Remapped.uasset": "f7b0d0b47a2654c5f942455233abc8dfeeb6722f32f6176673b2ce6ad2489706",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialTools/CL_Render.uasset": "4dd26a0814c791c9069219f01ce9d16ee385d6ce850824a1c6e0bca5fd080a4c",
+    "Content/EndfieldRender/Character/Common/Tex/T_Eye.uasset": "7a2b7f6a09481b2eb2d3faeab155fc46bebfc5ad2673c3b0514659e0e310fcf3",
+    "Content/EndfieldRender/Character/Common/Tex/MatCap/spa-eye.uasset": "cdcfed63d5a27cbbae09f61fc3082d6e5be6adb5bf4d99c7c7949b10fcde5b8d",
+    "Content/EndfieldRender/Character/Common/Tex/MatCap/spa-eye2.uasset": "3cd224eb36893fdc9e83a389c315d1828963e3a2231014145d9c06f7d7009db7",
+    "Content/EndfieldRender/Character/Common/Tex/MatCap/spa-eye_hi.uasset": "33d2a5f0a26ca14010c66e167408baa5e9bd2ef8088a65abee95e93a1f563a98",
+    "Content/EndfieldRender/Character/Qianyu/SKM_Chen.uasset": "a6d1fd82e79cbe6d67508b617627c48646a9970682c1fa2cf6c3dac795313df1",
+    "Content/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Eye.uasset": "9f1e271587f0180298fe75782a1df88c6fc6bae7c823e1ba06f93b707b199259",
+    "Content/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_iris_01_D.uasset": "a8a815d98492aff4e349a8e2da993a3bb2a82fb8d5c9176a0477ea64a44cf487",
+    "Content/EndfieldRender/Levels/Map_Main.umap": "956c1c9ac3d5f48fb8a7bf46066ae3ebc96979a5a512539afd6702dbc33f611b"
+  },
+  "graph_roots_and_instance_overrides": {
+    "M_Common_Eye": [
+      "BlendMode=",
+      "ShadingModels=(ShadingModelField=1)",
+      "RefractionMethod=RM_None",
+      "ROOT_OUTPUT 33 -> /Game/EndfieldRender/Character/Common/Materials/M_Common_Eye.M_Common_Eye:MaterialExpressionSetMaterialAttributes_0[0]"
+    ],
+    "MI_Chen_Eye": [
+      "Parent=/Script/Engine.Material'/Game/EndfieldRender/Character/Common/Materials/M_Common_Eye.M_Common_Eye'",
+      "ScalarParameterValues=((ParameterInfo=(Name=\"BaseColor_Power\"),ParameterValue=1.000000,ExpressionGUID=FF374900451601C1DB4BC59EA361A6EF),(ParameterInfo=(Name=\"Height Ratio_BaseColor\"),ParameterValue=-1.714043,ExpressionGUID=75567A91458AA31EEAEC75B93783CA40),(ParameterInfo=(Name=\"Height Ratio_HighLight\"),ParameterValue=0.220753,ExpressionGUID=427FDDED4E519EACA74EB2978B739899),(ParameterInfo=(Name=\"RefractionDepthBias\")))",
+      "VectorParameterValues=((ParameterInfo=(Name=\"BaseColor\"),ParameterValue=(R=2.000000,G=2.000000,B=2.000000,A=1.000000),ExpressionGUID=3A97B3BD45B4E3DA330D56A413FB14B6),(ParameterInfo=(Name=\"HighLightColor\"),ParameterValue=(R=0.614583,G=0.525232,B=0.407475,A=1.000000),ExpressionGUID=C821384147237F0EB440C4A4D1DA3B41),(ParameterInfo=(Name=\"HighLightColorAdd\"),ParameterValue=(R=1.500000,G=1.500000,B=1.500000,A=1.000000),ExpressionGUID=9B71121D482FC283FA6010A81FD91060))",
+      "TextureParameterValues=((ParameterInfo=(Name=\"T_Base_Color\"),ParameterValue=\"/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_iris_01_D.T_actor_chen_iris_01_D'\",ExpressionGUID=F8379BD648B13D748A427AA355A24428),(ParameterInfo=(Name=\"EyeMask\"),ParameterValue=\"/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Common/Tex/T_Eye.T_Eye'\",ExpressionGUID=030259E347EC774D18523089E6612F75))",
+      "StaticParameters=(EditorOnly=(MaterialLayers=()),MaterialLayers=())",
+      "BlendMode=",
+      "ShadingModels=(ShadingModelField=1)",
+      "RefractionMethod=RM_None",
+      "ROOT_OUTPUT 33 -> /Game/EndfieldRender/Character/Common/Materials/M_Common_Eye.M_Common_Eye:MaterialExpressionSetMaterialAttributes_0[0]"
+    ],
+    "MI_Eye_Shadow": [
+      "Parent=/Script/Engine.Material'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow'",
+      "ScalarParameterValues=((ParameterInfo=(Name=\"Offset\"),ParameterValue=-0.554745,ExpressionGUID=91F78DDD429AF85738804A8D45CC3351),(ParameterInfo=(Name=\"Opacity\"),ParameterValue=0.752000,ExpressionGUID=F9931EFF4F275A60B91907A745730E83),(ParameterInfo=(Name=\"OpacityEm\"),ParameterValue=0.584000,ExpressionGUID=B22C22FF422A024A7A6F5CB95E049E6E),(ParameterInfo=(Name=\"Smooth\"),ParameterValue=0.816000,ExpressionGUID=EC160FC04A7C03F01F65C9B8E2E55AC9),(ParameterInfo=(Name=\"Texcoord_Strengh\"),ExpressionGUID=262221EC4F7F4F641F928FA17652D0E3),(ParameterInfo=(Name=\"RefractionDepthBias\")))",
+      "VectorParameterValues=((ParameterInfo=(Name=\"Color\"),ParameterValue=(R=0.151042,G=0.151042,B=0.151042,A=0.000000),ExpressionGUID=92D23380422A7306FBFAA1B6D7E289E9))",
+      "TextureParameterValues=",
+      "StaticParameters=(EditorOnly=(MaterialLayers=()),MaterialLayers=())",
+      "BlendMode=BLEND_Translucent",
+      "ShadingModels=(ShadingModelField=1)",
+      "RefractionMethod=RM_None",
+      "ROOT_OUTPUT 0 -> /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_3[0]",
+      "ROOT_OUTPUT 1 -> /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_0[0]"
+    ]
+  }
+}

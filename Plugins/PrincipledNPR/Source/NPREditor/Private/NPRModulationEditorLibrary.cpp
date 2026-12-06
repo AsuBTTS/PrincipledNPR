@@ -1,4 +1,6 @@
 #include "NPRModulationEditorLibrary.h"
+#include "NPREyeMaterial.h"
+#include "NPREyeMaterialBuilder.h"
 #include "NPROutlineEditorUI.h"
 #include "NPRCharacterPreview.h"
 #include "NPRStyleBindingComponent.h"
@@ -55,6 +57,19 @@ TArray<FNPRMeshEffectInfo> UNPRModulationEditorLibrary::GetMeshEffects(AActor* A
                         if (MID->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRMatCapContract::Weight), Weight))
                             Add(TEXT("MatCap"), TEXT("NonPostProcess"), FString::Printf(TEXT("MatCap（权重 %.3g）"), Weight));
                     }
+                    if (Binding->FindEye(Mesh, Slot))
+                    {
+                        const FName EyeEnabled = NPREyeMaterial::Parameter(NPREyeMaterial::ESide::Primary, TEXT("Enabled"));
+                        const FName OtherEnabled = NPREyeMaterial::Parameter(NPREyeMaterial::ESide::Secondary, TEXT("Enabled"));
+                        float Primary = 0.f;
+                        float Secondary = 0.f;
+                        MID->GetScalarParameterValue(FHashedMaterialParameterInfo(EyeEnabled), Primary);
+                        MID->GetScalarParameterValue(FHashedMaterialParameterInfo(OtherEnabled), Secondary);
+                        if (Primary > 0.f || Secondary > 0.f)
+                        {
+                            Add(TEXT("Eye"), TEXT("NonPostProcess"), TEXT("Eye / 眼睛特化"));
+                        }
+                    }
                     float Intensity=0.f;
                     FLinearColor Color;
                     if(MID->GetScalarParameterValue(FHashedMaterialParameterInfo(FName(NPRRimContract::IntensityMaterialName)),Intensity) &&
@@ -76,4 +91,56 @@ TArray<FNPRMeshEffectInfo> UNPRModulationEditorLibrary::GetMeshEffects(AActor* A
         }
     }
     return Rows;
+}
+
+UMaterialInstanceConstant* UNPRModulationEditorLibrary::PrepareEyeMaterial(UMaterialInterface* Source, int32 UVChannel,
+    bool bSharedSlot, const FString& Destination, FString& OutError)
+{
+    auto* Preview = NPREyeMaterialBuilder::Build(Source, UVChannel, bSharedSlot, OutError);
+    return Preview && !Destination.IsEmpty() ? NPREyeMaterialBuilder::Bake(Preview, Destination, OutError) : Preview;
+}
+
+UNPRStyleBindingComponent* UNPRModulationEditorLibrary::InstallEyeBinding(const FNPREyeSlot& Settings, FString& OutError)
+{
+    UMeshComponent* Mesh = Settings.Mesh;
+    AActor* Owner = IsValid(Mesh) ? Mesh->GetOwner() : nullptr;
+    if (!IsValid(Owner))
+    {
+        OutError = TEXT("Eye 需要属于关卡角色的目标网格。");
+        return nullptr;
+    }
+    UNPRStyleBindingComponent* Binding = nullptr;
+    for (auto* Candidate : TInlineComponentArray<UNPRStyleBindingComponent*>(Owner))
+    {
+        if (Candidate->FindEye(Mesh, Settings.Slot) || Candidate->GetOwnedMaterial(Mesh, Settings.Slot))
+        {
+            Binding = Candidate;
+            break;
+        }
+    }
+    if (Binding && Binding->HasAnyFlags(RF_Transient))
+    {
+        OutError = TEXT("请先保存同槽 NPR 预览绑定。");
+        return nullptr;
+    }
+
+    Owner->Modify();
+    Mesh->Modify();
+    const bool bNew = !Binding;
+    if (bNew)
+    {
+        Binding = NewObject<UNPRStyleBindingComponent>(Owner, NAME_None, RF_Transactional);
+    }
+    Binding->Modify();
+    if (!Binding->ConfigureEye(Settings, OutError))
+    {
+        return nullptr;
+    }
+    if (bNew)
+    {
+        Owner->AddInstanceComponent(Binding);
+        Binding->RegisterComponent();
+    }
+    Owner->MarkPackageDirty();
+    return Binding;
 }

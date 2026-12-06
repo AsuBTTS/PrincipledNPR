@@ -643,9 +643,9 @@ bool FNPRMatCapEditorWorkflowTest::RunTest(const FString&)
         Combined->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRMatCapContract::Weight), Scalar) && Scalar == 0);
     TestTrue(TEXT("Reapply restores the saved slot without mutating the shared profile"), Existing->ApplyConfiguredMatCap(Error) &&
         Combined->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRMatCapContract::Weight), Scalar) && FMath::IsNearlyEqual(Scalar, .75f));
-    Existing->SuspendMatCapForSave();
+    Existing->SuspendRuntimeMaterialsForSave();
     TestTrue(TEXT("Level serialization sees the original instead of transient MID"), Mesh->GetMaterial(0) == Original0);
-    Existing->ResumeMatCapAfterSave();
+    Existing->ResumeRuntimeMaterialsAfterSave();
     TestTrue(TEXT("After save, the live MID retains its identity"), Mesh->GetMaterial(0) == Combined);
     auto Disabled = Options0;
     Disabled.bEnabled = false;

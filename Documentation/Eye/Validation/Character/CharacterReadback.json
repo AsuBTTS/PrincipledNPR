@@ -1,0 +1,559 @@
+{
+  "status": "captured",
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "captures": [
+    {
+      "image": "Source_-40_AA2.png",
+      "mode": "Source",
+      "yaw": -40,
+      "aa_requested": 2
+    },
+    {
+      "image": "Source_-40_AA4.png",
+      "mode": "Source",
+      "yaw": -40,
+      "aa_requested": 4
+    },
+    {
+      "image": "Source_+0_AA2.png",
+      "mode": "Source",
+      "yaw": 0,
+      "aa_requested": 2
+    },
+    {
+      "image": "Source_+0_AA4.png",
+      "mode": "Source",
+      "yaw": 0,
+      "aa_requested": 4
+    },
+    {
+      "image": "Source_+40_AA2.png",
+      "mode": "Source",
+      "yaw": 40,
+      "aa_requested": 2
+    },
+    {
+      "image": "Source_+40_AA4.png",
+      "mode": "Source",
+      "yaw": 40,
+      "aa_requested": 4
+    },
+    {
+      "image": "Flat_-40_AA2.png",
+      "mode": "Flat",
+      "yaw": -40,
+      "aa_requested": 2
+    },
+    {
+      "image": "Flat_-40_AA4.png",
+      "mode": "Flat",
+      "yaw": -40,
+      "aa_requested": 4
+    },
+    {
+      "image": "Flat_+0_AA2.png",
+      "mode": "Flat",
+      "yaw": 0,
+      "aa_requested": 2
+    },
+    {
+      "image": "Flat_+0_AA4.png",
+      "mode": "Flat",
+      "yaw": 0,
+      "aa_requested": 4
+    },
+    {
+      "image": "Flat_+40_AA2.png",
+      "mode": "Flat",
+      "yaw": 40,
+      "aa_requested": 2
+    },
+    {
+      "image": "Flat_+40_AA4.png",
+      "mode": "Flat",
+      "yaw": 40,
+      "aa_requested": 4
+    },
+    {
+      "image": "Parallax_-40_AA2.png",
+      "mode": "Parallax",
+      "yaw": -40,
+      "aa_requested": 2
+    },
+    {
+      "image": "Parallax_-40_AA4.png",
+      "mode": "Parallax",
+      "yaw": -40,
+      "aa_requested": 4
+    },
+    {
+      "image": "Parallax_+0_AA2.png",
+      "mode": "Parallax",
+      "yaw": 0,
+      "aa_requested": 2
+    },
+    {
+      "image": "Parallax_+0_AA4.png",
+      "mode": "Parallax",
+      "yaw": 0,
+      "aa_requested": 4
+    },
+    {
+      "image": "Parallax_+40_AA2.png",
+      "mode": "Parallax",
+      "yaw": 40,
+      "aa_requested": 2
+    },
+    {
+      "image": "Parallax_+40_AA4.png",
+      "mode": "Parallax",
+      "yaw": 40,
+      "aa_requested": 4
+    },
+    {
+      "image": "Refracted_-40_AA2.png",
+      "mode": "Refracted",
+      "yaw": -40,
+      "aa_requested": 2
+    },
+    {
+      "image": "Refracted_-40_AA4.png",
+      "mode": "Refracted",
+      "yaw": -40,
+      "aa_requested": 4
+    },
+    {
+      "image": "Refracted_+0_AA2.png",
+      "mode": "Refracted",
+      "yaw": 0,
+      "aa_requested": 2
+    },
+    {
+      "image": "Refracted_+0_AA4.png",
+      "mode": "Refracted",
+      "yaw": 0,
+      "aa_requested": 4
+    },
+    {
+      "image": "Refracted_+40_AA2.png",
+      "mode": "Refracted",
+      "yaw": 40,
+      "aa_requested": 2
+    },
+    {
+      "image": "Refracted_+40_AA4.png",
+      "mode": "Refracted",
+      "yaw": 40,
+      "aa_requested": 4
+    },
+    {
+      "image": "POM_-40_AA2.png",
+      "mode": "POM",
+      "yaw": -40,
+      "aa_requested": 2
+    },
+    {
+      "image": "POM_-40_AA4.png",
+      "mode": "POM",
+      "yaw": -40,
+      "aa_requested": 4
+    },
+    {
+      "image": "POM_+0_AA2.png",
+      "mode": "POM",
+      "yaw": 0,
+      "aa_requested": 2
+    },
+    {
+      "image": "POM_+0_AA4.png",
+      "mode": "POM",
+      "yaw": 0,
+      "aa_requested": 4
+    },
+    {
+      "image": "POM_+40_AA2.png",
+      "mode": "POM",
+      "yaw": 40,
+      "aa_requested": 2
+    },
+    {
+      "image": "POM_+40_AA4.png",
+      "mode": "POM",
+      "yaw": 40,
+      "aa_requested": 4
+    }
+  ],
+  "source": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Eye.MI_Chen_Eye",
+  "shadow": "/Game/EndfieldRender/Character/Common/Materials/MI_Eye_Shadow.MI_Eye_Shadow",
+  "iris": "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_iris_01_D.T_actor_chen_iris_01_D",
+  "slot": 8,
+  "source_shadow_preserved": true,
+  "depth_texture": "/Game/EndfieldRender/Character/Common/Tex/T_Eye.T_Eye",
+  "depth_channel": "G",
+  "adapted_source_iris_pom": 0,
+  "source_highlight_pom_preserved": true,
+  "partition": "shared style on overlapping UV0",
+  "comparison": {
+    "-40": [
+      {
+        "mode": "Source",
+        "full_frame_rgb_mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "eye_strip_rgb_mae": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "Flat",
+        "full_frame_rgb_mae": [
+          3.34,
+          2.78,
+          2.82
+        ],
+        "eye_strip_rgb_mae": [
+          6.46,
+          5.24,
+          5.31
+        ]
+      },
+      {
+        "mode": "Parallax",
+        "full_frame_rgb_mae": [
+          3.32,
+          2.78,
+          2.81
+        ],
+        "eye_strip_rgb_mae": [
+          6.38,
+          5.21,
+          5.25
+        ]
+      },
+      {
+        "mode": "Refracted",
+        "full_frame_rgb_mae": [
+          3.33,
+          2.78,
+          2.82
+        ],
+        "eye_strip_rgb_mae": [
+          6.41,
+          5.22,
+          5.28
+        ]
+      },
+      {
+        "mode": "POM",
+        "full_frame_rgb_mae": [
+          3.32,
+          2.77,
+          2.81
+        ],
+        "eye_strip_rgb_mae": [
+          6.37,
+          5.19,
+          5.23
+        ]
+      }
+    ],
+    "0": [
+      {
+        "mode": "Source",
+        "full_frame_rgb_mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "eye_strip_rgb_mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "left_image": {
+          "red_pupil": {
+            "pixels": 306,
+            "center": [
+              231.93,
+              247.22
+            ]
+          },
+          "warm_glint": {
+            "pixels": 241,
+            "center": [
+              195.52,
+              252.76
+            ]
+          }
+        },
+        "right_image": {
+          "red_pupil": {
+            "pixels": 299,
+            "center": [
+              535.04,
+              256.38
+            ]
+          },
+          "warm_glint": {
+            "pixels": 245,
+            "center": [
+              508.06,
+              262.84
+            ]
+          }
+        }
+      },
+      {
+        "mode": "Flat",
+        "full_frame_rgb_mae": [
+          0.4,
+          0.49,
+          0.6
+        ],
+        "eye_strip_rgb_mae": [
+          1.87,
+          2.3,
+          2.81
+        ],
+        "left_image": {
+          "red_pupil": {
+            "pixels": 265,
+            "center": [
+              231.53,
+              243.26
+            ]
+          },
+          "warm_glint": {
+            "pixels": 246,
+            "center": [
+              196.53,
+              252.81
+            ]
+          }
+        },
+        "right_image": {
+          "red_pupil": {
+            "pixels": 260,
+            "center": [
+              536.75,
+              252.27
+            ]
+          },
+          "warm_glint": {
+            "pixels": 251,
+            "center": [
+              509.27,
+              262.84
+            ]
+          }
+        }
+      },
+      {
+        "mode": "Parallax",
+        "full_frame_rgb_mae": [
+          0.41,
+          0.5,
+          0.6
+        ],
+        "eye_strip_rgb_mae": [
+          1.9,
+          2.3,
+          2.82
+        ],
+        "left_image": {
+          "red_pupil": {
+            "pixels": 263,
+            "center": [
+              231.79,
+              243.34
+            ]
+          },
+          "warm_glint": {
+            "pixels": 246,
+            "center": [
+              196.53,
+              252.81
+            ]
+          }
+        },
+        "right_image": {
+          "red_pupil": {
+            "pixels": 255,
+            "center": [
+              536.93,
+              252.09
+            ]
+          },
+          "warm_glint": {
+            "pixels": 251,
+            "center": [
+              509.27,
+              262.84
+            ]
+          }
+        }
+      },
+      {
+        "mode": "Refracted",
+        "full_frame_rgb_mae": [
+          0.41,
+          0.5,
+          0.6
+        ],
+        "eye_strip_rgb_mae": [
+          1.89,
+          2.3,
+          2.82
+        ],
+        "left_image": {
+          "red_pupil": {
+            "pixels": 267,
+            "center": [
+              231.68,
+              243.41
+            ]
+          },
+          "warm_glint": {
+            "pixels": 246,
+            "center": [
+              196.53,
+              252.81
+            ]
+          }
+        },
+        "right_image": {
+          "red_pupil": {
+            "pixels": 258,
+            "center": [
+              536.86,
+              252.09
+            ]
+          },
+          "warm_glint": {
+            "pixels": 251,
+            "center": [
+              509.27,
+              262.84
+            ]
+          }
+        }
+      },
+      {
+        "mode": "POM",
+        "full_frame_rgb_mae": [
+          0.41,
+          0.5,
+          0.6
+        ],
+        "eye_strip_rgb_mae": [
+          1.9,
+          2.3,
+          2.82
+        ],
+        "left_image": {
+          "red_pupil": {
+            "pixels": 263,
+            "center": [
+              231.79,
+              243.34
+            ]
+          },
+          "warm_glint": {
+            "pixels": 246,
+            "center": [
+              196.53,
+              252.81
+            ]
+          }
+        },
+        "right_image": {
+          "red_pupil": {
+            "pixels": 255,
+            "center": [
+              536.93,
+              252.09
+            ]
+          },
+          "warm_glint": {
+            "pixels": 251,
+            "center": [
+              509.27,
+              262.84
+            ]
+          }
+        }
+      }
+    ],
+    "40": [
+      {
+        "mode": "Source",
+        "full_frame_rgb_mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "eye_strip_rgb_mae": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mode": "Flat",
+        "full_frame_rgb_mae": [
+          0.3,
+          0.4,
+          0.48
+        ],
+        "eye_strip_rgb_mae": [
+          1.16,
+          1.6,
+          2.01
+        ]
+      },
+      {
+        "mode": "Parallax",
+        "full_frame_rgb_mae": [
+          0.36,
+          0.4,
+          0.49
+        ],
+        "eye_strip_rgb_mae": [
+          1.4,
+          1.62,
+          2.03
+        ]
+      },
+      {
+        "mode": "Refracted",
+        "full_frame_rgb_mae": [
+          0.33,
+          0.4,
+          0.49
+        ],
+        "eye_strip_rgb_mae": [
+          1.27,
+          1.61,
+          2.02
+        ]
+      },
+      {
+        "mode": "POM",
+        "full_frame_rgb_mae": [
+          0.36,
+          0.4,
+          0.49
+        ],
+        "eye_strip_rgb_mae": [
+          1.43,
+          1.61,
+          2.01
+        ]
+      }
+    ]
+  }
+}

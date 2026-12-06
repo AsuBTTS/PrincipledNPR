@@ -1,0 +1,298 @@
+{
+  "engine": "5.8.3-58210709",
+  "rhi": "D3D12 SM6",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "date": "2026-12-06",
+  "reports": [
+    {
+      "name": "full_editor_regression",
+      "succeeded": 26,
+      "succeeded_with_warnings": 3,
+      "failed": 1,
+      "tests": [
+        {
+          "path": "NPR.Editor.RimOriginalSurfacePixels.Legacy",
+          "state": "Success",
+          "warnings": 1,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Editor.RimOriginalSurfacePixels.Toon",
+          "state": "Success",
+          "warnings": 1,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Editor.PreviewSlotParameters",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Editor.RimOriginalMaterial",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Editor.RimPreviewPixels",
+          "state": "Success",
+          "warnings": 1,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Editor.RimWorkflow",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.Contract",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.MaterialIntegration",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.ProfileOverrides",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.Workspace",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.MatCap.CreateDemoMap",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.MatCap.EditorWorkflow",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.MatCap.GuideCapture",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.MatCap.OutlineGPU",
+          "state": "Fail",
+          "warnings": 0,
+          "errors": 3
+        },
+        {
+          "path": "NPR.MatCap.ProjectionGPU",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.MatCap.Window",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Rim.LiveBinding",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Rim.MaterialContract",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Rim.ProfileBinding",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Rim.RenderBinding",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Rim.StyleProfile",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Surface.Composer",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Surface.RenderComposition",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Toon.Adapter",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Toon.Contract",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Toon.EditorWorkflow",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Toon.Persistence",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Toon.Render",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Toon.RuntimeBinding",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Toon.WidgetRender",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "name": "editor_materials_bones_and_isolated_matcap",
+      "succeeded": 6,
+      "succeeded_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        {
+          "path": "NPR.Eye.BoneMotion",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.Contract",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.MaterialIntegration",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.ProfileOverrides",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.Workspace",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.MatCap.OutlineGPU",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "name": "win64_cooked_game",
+      "succeeded": 1,
+      "succeeded_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        {
+          "path": "NPR.Eye.RestoredMap",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "name": "editor_final_preview_and_matcap",
+      "succeeded": 6,
+      "succeeded_with_warnings": 0,
+      "failed": 0,
+      "tests": [
+        {
+          "path": "NPR.Eye.BoneMotion",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.Contract",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.MaterialIntegration",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.ProfileOverrides",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.Eye.Workspace",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "path": "NPR.MatCap.OutlineGPU",
+          "state": "Success",
+          "warnings": 0,
+          "errors": 0
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 #include "NPRRimEditorUI.h"
 #include "NPRToonEditorUI.h"
 #include "NPRMatCapEditorUI.h"
+#include "NPREyeEditorUI.h"
 #include "NPRCharacterPreview.h"
 #include "NPRModulationEditorLibrary.h"
 #include "NPRStyleBindingComponent.h"
@@ -425,9 +426,25 @@ public:
             Extent.Z/(TanHalfHorizontalFOV/Aspect))/0.78f + Extent.Y);
         Camera->Location = Center + FVector(0, Distance, Distance * 0.07f);
         Camera->Rotation = (Center - Camera->Location).Rotation();
+        Client->OverrideNearClipPlane(-1.f);
         Client->ApplySharedCamera();
         Invalidate();
         return true;
+    }
+    void AimNear(const FVector& Center, const FVector& Forward, float Distance)
+    {
+        Camera->Location = Center + Forward.GetSafeNormal() * Distance;
+        Camera->Rotation = (Center - Camera->Location).Rotation();
+        Client->OverrideNearClipPlane(FMath::Clamp(Distance * 0.01f, 0.01f, 1.f));
+        Client->SetLookAtLocation(Center);
+        Client->ApplySharedCamera();
+        Invalidate();
+    }
+
+    void SetLightDirection(const FRotator& Direction)
+    {
+        Scene->SetLightDirection(Direction);
+        Invalidate();
     }
     void SetLighting(int32 Index)
     {
@@ -634,6 +651,23 @@ public:
     virtual void SetEffectFilter(FName Effect) override
     {if(EffectFilter!=Effect){EffectFilter=Effect;bSolo=Effect==TEXT("RimLight");UpdateEffectProxy();Rebuild();Refresh();}}
     virtual bool Focus() override { const bool OK=Current->Focus();Original->ApplySharedCamera();return OK; }
+    virtual UMeshComponent* FindPreviewMesh(UMeshComponent* InSource) const override
+    {
+        return Current->CopyOf(InSource);
+    }
+
+    virtual void AimNear(const FVector& Center, const FVector& Forward, float Distance) override
+    {
+        bPendingFocus = false;
+        Current->AimNear(Center, Forward, Distance);
+        Original->AimNear(Center, Forward, Distance);
+    }
+
+    virtual void SetPreviewLightDirection(const FRotator& Direction) override
+    {
+        Current->SetLightDirection(Direction);
+        Original->SetLightDirection(Direction);
+    }
     virtual int32 MeshCount() const override {return Current->MeshCount();}
     virtual bool Export(const FString& Directory) override
     {
@@ -1193,7 +1227,7 @@ public:
 private:
     TSharedRef<SWidget> CategoryEntry(const TCHAR* Label,FName Effect)
     {return SNew(SButton).Text(FText::FromString(Label)).OnClicked_Lambda([this,Effect]
-        {if(Effect==TEXT("RimLight"))FNPROutlineEditorUI::SelectFeature(TEXT("Rim"));else if(Effect==TEXT("Toon")||Effect==TEXT("MatCap"))FNPROutlineEditorUI::SelectFeature(Effect);else FilterEffect(Effect);return FReply::Handled();});}
+        {if(Effect==TEXT("RimLight"))FNPROutlineEditorUI::SelectFeature(TEXT("Rim"));else if(Effect==TEXT("Toon")||Effect==TEXT("MatCap")||Effect==TEXT("Eye"))FNPROutlineEditorUI::SelectFeature(Effect);else FilterEffect(Effect);return FReply::Handled();});}
     void BuildRows()
     {
         const auto Rows=UNPRModulationEditorLibrary::GetMeshEffects(Actor.Get());
@@ -1210,8 +1244,8 @@ private:
             {
                 Buttons->AddSlot()[SNew(SButton).Text(FText::FromString(TEXT("只看 ")+Effect.ToString()))
                     .OnClicked_Lambda([this,Mesh,Slot,Effect]{Filter=Effect;Preview->SetRimTarget(Mesh.Get(),Slot);Preview->SetEffectFilter(Effect);Preview->Isolate(Mesh.Get(),Slot);return FReply::Handled();})];
-                if(Effect==TEXT("RimLight")||Effect==TEXT("Toon")||Effect==TEXT("MatCap")||Effect==TEXT("HullOutline")||Effect==TEXT("ScreenOutline"))
-                    Buttons->AddSlot()[SNew(SButton).Text(FText::FromString(Effect==TEXT("RimLight")?TEXT("编辑 Rim Light"):Effect==TEXT("Toon")?TEXT("编辑 Toon"):Effect==TEXT("MatCap")?TEXT("编辑 MatCap"):TEXT("编辑描边")))
+                if(Effect==TEXT("RimLight")||Effect==TEXT("Toon")||Effect==TEXT("MatCap")||Effect==TEXT("Eye")||Effect==TEXT("HullOutline")||Effect==TEXT("ScreenOutline"))
+                    Buttons->AddSlot()[SNew(SButton).Text(FText::FromString(Effect==TEXT("RimLight")?TEXT("编辑 Rim Light"):Effect==TEXT("Toon")?TEXT("编辑 Toon"):Effect==TEXT("MatCap")?TEXT("编辑 MatCap"):Effect==TEXT("Eye")?TEXT("编辑 Eye"):TEXT("编辑描边")))
                         .OnClicked_Lambda([Mesh,Slot,Effect]{FNPROutlineEditorUI::EditEffect(Mesh.Get(),Slot,Effect);return FReply::Handled();})];
             }
             RowsBox->AddSlot().AutoHeight().Padding(0,4)[SNew(SBorder).Padding(8)[SNew(SVerticalBox)
@@ -1254,44 +1288,77 @@ public:
         [SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight()[SNew(SBorder).BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder")).Padding(FMargin(14,10))
                 [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8,6))
-                    + SWrapBox::Slot()[FeatureEntry(TEXT("NPR 调制"),2)]
-                    + SWrapBox::Slot()[FeatureEntry(TEXT("Outline · 描边"),0)]
-                    + SWrapBox::Slot()[FeatureEntry(TEXT("Rim Light · 边缘光"),1)]
-                    + SWrapBox::Slot()[FeatureEntry(TEXT("Toon · 光照"),3)]
-                    + SWrapBox::Slot()[FeatureEntry(TEXT("MatCap · 材质光泽"),4)]]]
+                    + SWrapBox::Slot()[NavigationEntry(TEXT("NPR 调制"), EPage::Overview, 16)]
+                    + SWrapBox::Slot()[NavigationEntry(TEXT("General NPR · NPR 通用"), EPage::Outline, 12, true)]
+                    + SWrapBox::Slot()[NavigationEntry(TEXT("Specialized NPR · NPR 特化"), EPage::Face, 12, true)]]]
+            + SVerticalBox::Slot().AutoHeight().Padding(14, 6)
+            [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8, 6))
+                .Visibility_Lambda([this] { return NavigationVisibility(ESection::General); })
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Toon Shading · 光照"), EPage::Toon)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Outline · 描边"), EPage::Outline)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Rim Light · 边缘光"), EPage::Rim)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("MatCap · 材质光泽"), EPage::MatCap)]]
+            + SVerticalBox::Slot().AutoHeight().Padding(14, 6)
+            [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8, 6))
+                .Visibility_Lambda([this] { return NavigationVisibility(ESection::Specialized); })
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Face"), EPage::Face)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Hair"), EPage::Hair)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Eye · 眼睛"), EPage::Eye)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Skin"), EPage::Skin)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Cloth"), EPage::Cloth)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Metal"), EPage::Metal)]]
             + SVerticalBox::Slot().FillHeight(1)
-            [SAssignNew(FeaturePages,SWidgetSwitcher)
-                + SWidgetSwitcher::Slot()[SAssignNew(Outline,SNPROutlineEditor)]
-                + SWidgetSwitcher::Slot()[SAssignNew(Rim,SNPRRimEditor)]
-                + SWidgetSwitcher::Slot()[SAssignNew(Overview,SNPRActorEffects)]
-                + SWidgetSwitcher::Slot()[SAssignNew(Toon,SNPRToonEditor)]
-                + SWidgetSwitcher::Slot()[SAssignNew(MatCap,SNPRMatCapEditor)]
+            [SAssignNew(FeaturePages, SWidgetSwitcher).WidgetIndex(static_cast<int32>(ActivePage))
+                + SWidgetSwitcher::Slot()[SAssignNew(Overview, SNPRActorEffects)]
+                + SWidgetSwitcher::Slot()[SAssignNew(Toon, SNPRToonEditor)]
+                + SWidgetSwitcher::Slot()[SAssignNew(Outline, SNPROutlineEditor)]
+                + SWidgetSwitcher::Slot()[SAssignNew(Rim, SNPRRimEditor)]
+                + SWidgetSwitcher::Slot()[SAssignNew(MatCap, SNPRMatCapEditor)]
+                + SWidgetSwitcher::Slot()[Placeholder(TEXT("Face"))]
+                + SWidgetSwitcher::Slot()[Placeholder(TEXT("Hair"))]
+                + SWidgetSwitcher::Slot()[SAssignNew(EyeEditor, SNPREyeEditor)]
+                + SWidgetSwitcher::Slot()[Placeholder(TEXT("Skin"))]
+                + SWidgetSwitcher::Slot()[Placeholder(TEXT("Cloth"))]
+                + SWidgetSwitcher::Slot()[Placeholder(TEXT("Metal"))]
             ]
         ];
     }
-    void ShowOutline() {Show(0);}
-    void Show(int32 Feature)
-    {ActiveFeature=Feature;FeaturePages->SetActiveWidgetIndex(Feature);if(Feature==2){Overview->Reload();Overview->FilterEffect(TEXT("All"));}else if(Feature==1)Rim->SyncSelection();else if(Feature==3)Toon->SyncSelection();else if(Feature==4)MatCap->SyncSelection();else Outline->SyncSelection();}
+    void ShowOutline() { Show(EPage::Outline); }
+    void ShowOverview() { Show(EPage::Overview); }
+
     bool EditEffect(UMeshComponent* Mesh,int32 Slot,FName Effect)
     {
         if(!IsValid(Mesh)||Slot<0||Slot>=Mesh->GetNumMaterials())return false;
-        if(Effect==TEXT("RimLight")){Show(1);Rim->EditTarget(Mesh,Slot);return true;}
-        if(Effect==TEXT("Toon")){Show(3);Toon->EditTarget(Mesh,Slot);return true;}
-        if(Effect==TEXT("MatCap")){Show(4);MatCap->EditTarget(Mesh,Slot);return true;}
-        if(Effect==TEXT("HullOutline")||Effect==TEXT("ScreenOutline")){Show(0);return true;}
+        if(Effect==TEXT("RimLight")){Show(EPage::Rim);Rim->EditTarget(Mesh,Slot);return true;}
+        if(Effect==TEXT("Toon")){Show(EPage::Toon);Toon->EditTarget(Mesh,Slot);return true;}
+        if(Effect==TEXT("MatCap")){Show(EPage::MatCap);MatCap->EditTarget(Mesh,Slot);return true;}
+        if(Effect==TEXT("Eye")){Show(EPage::Eye);EyeEditor->EditTarget(Mesh,Slot);return true;}
+        if(Effect==TEXT("HullOutline")||Effect==TEXT("ScreenOutline")){ShowOutline();return true;}
         return false;
     }
     bool SelectFeature(FName Feature)
     {
-        if(Feature==TEXT("Overview")){Show(2);return true;}
-        if(Feature==TEXT("Rim")){Show(1);return true;}
-        if(Feature==TEXT("Toon")){Show(3);return true;}
-        if(Feature==TEXT("MatCap")){Show(4);return true;}
-        if(Feature==TEXT("Outline")){Show(0);return true;}
-        if(Feature==TEXT("Surface")||Feature==TEXT("HullOutline")||Feature==TEXT("ScreenOutline")){Show(2);Overview->FilterEffect(Feature);return true;}
+        if(Feature==TEXT("Overview")){ShowOverview();return true;}
+        if(Feature==TEXT("Rim")){Show(EPage::Rim);return true;}
+        if(Feature==TEXT("Toon")){Show(EPage::Toon);return true;}
+        if(Feature==TEXT("MatCap")){Show(EPage::MatCap);return true;}
+        if(Feature==TEXT("Eye")){Show(EPage::Eye);return true;}
+        if(Feature==TEXT("Outline")){ShowOutline();return true;}
+        if(Feature==TEXT("Surface")||Feature==TEXT("HullOutline")||Feature==TEXT("ScreenOutline")){ShowOverview();Overview->FilterEffect(Feature);return true;}
         return false;
     }
-    TSharedPtr<FNPRCharacterPreview> CurrentPreview()const{return ActiveFeature==1?Rim->GetPreview():ActiveFeature==2?Overview->GetPreview():ActiveFeature==3?Toon->GetPreview():ActiveFeature==4?MatCap->GetPreview():nullptr;}
+    TSharedPtr<FNPRCharacterPreview> CurrentPreview() const
+    {
+        switch (ActivePage)
+        {
+        case EPage::Overview: return Overview->GetPreview();
+        case EPage::Toon: return Toon->GetPreview();
+        case EPage::Rim: return Rim->GetPreview();
+        case EPage::MatCap: return MatCap->GetPreview();
+        case EPage::Eye: return EyeEditor->GetPreview();
+        default: return nullptr;
+        }
+    }
     TSharedPtr<SNPROutlineEditor> GetOutline() const { return Outline; }
 private:
     void Show(EPage Page)
@@ -1307,6 +1374,8 @@ private:
         case EPage::Toon: Toon->SyncSelection(); break;
         case EPage::Outline: Outline->SyncSelection(); break;
         case EPage::Rim: Rim->SyncSelection(); break;
+        case EPage::MatCap: MatCap->SyncSelection(); break;
+        case EPage::Eye: EyeEditor->SyncSelection(); break;
         default: break;
         }
     }
@@ -1358,6 +1427,7 @@ private:
     TSharedPtr<SNPRRimEditor> Rim;
     TSharedPtr<SNPRToonEditor> Toon;
     TSharedPtr<SNPRMatCapEditor> MatCap;
+    TSharedPtr<SNPREyeEditor> EyeEditor;
     TSharedPtr<SNPRActorEffects> Overview;
 };
 TWeakPtr<SNPRModulationEditor> ActiveWorkspace;

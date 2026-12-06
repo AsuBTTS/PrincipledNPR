@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-06 Eye 眼睛特化
+
+- 增加虹膜内陷、瞳孔与外层高光控制、角色空间绑定和独立 Eye 面板。透视平面实验确认核心视差、IOR=1 对照和外层位置。[Eye 操作](features/eye.md) · [GPU 证据](reference/eye-optics.md)
+
 ## 2026-12-03 MatCap 风格与编辑器接入
 
 - MatCap 面板支持光泽贴图预览、完整参数控制、恢复默认值以及读取和保存 Style Profile。每槽配置随关卡保存，运行时可重新应用 Profile 或关卡中的配置。[MatCap 操作指南](features/matcap.md)

@@ -5,6 +5,7 @@
 #include "NPRRimParameters.h"
 #include "NPRMatCapParameters.h"
 #include "NPRSemanticTypes.h"
+#include "NPREyeBinding.h"
 #include "NPRStyleBindingComponent.generated.h"
 
 class UMeshComponent;
@@ -160,17 +161,27 @@ public:
     bool SetRimParameters(const FNPRRimParameters& Parameters, FString& OutError);
     bool SetRimParametersForSlot(int32 SlotIndex, const FNPRRimParameters& Parameters, FString& OutError);
 
+    UFUNCTION(BlueprintCallable, Category="NPR|Eye")
+    bool ConfigureEye(const FNPREyeSlot& Settings, FString& OutError);
+
+    UFUNCTION(BlueprintCallable, Category="NPR|Eye")
+    bool ApplyConfiguredEye(FString& OutError);
+
+    const FNPREyeSlot* FindEye(const UMeshComponent* Mesh, int32 SlotIndex) const;
+    bool HasEyeSettings() const { return !EyeSlots.IsEmpty(); }
+
     bool HasMatCapSettings() const { return !MatCapSlots.IsEmpty(); }
     void ApplySavedEffects();
 #if WITH_EDITOR
-    void SuspendMatCapForSave();
-    void ResumeMatCapAfterSave();
+    void SuspendRuntimeMaterialsForSave();
+    void ResumeRuntimeMaterialsAfterSave();
 #endif
 
     UFUNCTION(BlueprintCallable, Category = "NPR|Binding")
     void RestoreMaterials();
 
 protected:
+    virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
     virtual void OnRegister() override;
     virtual void OnUnregister() override;
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
@@ -179,6 +190,14 @@ protected:
 #endif
 
 private:
+    bool ApplyEyeConfigurations(TConstArrayView<FNPREyeSlot> Settings, FString& OutError);
+
+    UPROPERTY()
+    TArray<FNPREyeSlot> EyeSlots;
+
+    UPROPERTY(Transient)
+    TMap<int32, TObjectPtr<UMaterialInstanceDynamic>> PreEyeMaterials;
+
     bool ApplyMatCapSlot(const FNPRMatCapSlot& Settings, FString& OutError, bool bConfigure = false);
     bool WriteRimParameters(const FNPRRimParameters& Parameters, FString& OutError, TOptional<int32> SlotFilter);
 
@@ -196,5 +215,6 @@ private:
 #if WITH_EDITOR
     TSet<int32> SuspendedSaveSlots;
     bool bHadMatCapConfiguration = false;
+    bool bHadEyeConfiguration = false;
 #endif
 };

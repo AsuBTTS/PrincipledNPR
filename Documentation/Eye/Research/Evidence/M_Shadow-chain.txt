@@ -1,0 +1,140 @@
+Multiply_3
+   ConstB=1.000000
+   0 <- HsvToRgb_0[0]
+   1 <- VectorParameter_0[0]
+Multiply_4
+   ConstB=1.000000
+   0 <- Multiply_1[0]
+   1 <- Saturate_0[0]
+Multiply_1
+   ConstB=1.000000
+   0 <- OneMinus_1[0]
+   1 <- Multiply_0[0]
+VectorParameter_0
+   DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=0.000000)
+   ParameterName=Color
+   bShowOutputNameOnPin=True
+ScalarParameter_0
+   DefaultValue=1.000000
+   ParameterName=Opacity
+TextureCoordinate_0
+   UTiling=1.000000
+   VTiling=1.000000
+StaticComponentMaskParameter_0
+   ParameterName=Mask
+   0 <- TextureCoordinate_0[0]
+ScalarParameter_1
+   ParameterName=Texcoord_Strengh
+LinearInterpolate_0
+   B=()
+   ConstB=1.000000
+   ConstAlpha=0.500000
+   0 <- MaterialFunctionCall_0[0]
+   2 <- ScalarParameter_1[0]
+Multiply_0
+   ConstB=1.000000
+   0 <- LinearInterpolate_0[0]
+   1 <- ScalarParameter_0[0]
+MaterialFunctionCall_0
+   MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+   Mask_Input: OneMinus_0
+   Smooth: ScalarParameter_3
+   Offset: ScalarParameter_4
+   bShowOutputNameOnPin=True
+   0 <- OneMinus_0[0]
+   1 <- ScalarParameter_3[0]
+   2 <- ScalarParameter_4[0]
+ScalarParameter_3
+   DefaultValue=1.000000
+   ParameterName=Smooth
+ScalarParameter_4
+   ParameterName=Offset
+OneMinus_0
+   0 <- StaticComponentMaskParameter_0[0]
+SceneColor_0
+   ConstInput=(X=0.000000,Y=0.000000)
+   bShowOutputNameOnPin=True
+   0 <- ScreenPosition_0[0]
+ScreenPosition_0
+   bShowOutputNameOnPin=True
+RgbToHsv_0
+   0 <- SceneColor_0[0]
+SceneDepth_0
+   ConstInput=(X=0.000000,Y=0.000000)
+   0 <- ScreenPosition_0[0]
+Saturate_1
+   0 <- Divide_0[0]
+Divide_0
+   ConstA=1.000000
+   ConstB=1000.000000
+   0 <- SceneDepth_0[0]
+   1 <- ScalarParameter_5[0]
+ScalarParameter_5
+   DefaultValue=1000.000000
+   ParameterName=Depth
+OneMinus_1
+   0 <- Saturate_1[0]
+Multiply_2
+   ConstB=1.000000
+   0 <- FeatureLevelSwitch_1[0]
+   1 <- VectorParameter_1[0]
+VectorParameter_1
+   DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=0.000000)
+   ParameterName=BackHSV
+   bShowOutputNameOnPin=True
+HsvToRgb_0
+   0 <- Multiply_2[0]
+SceneTexture_0
+   bShowOutputNameOnPin=True
+ComponentMask_0
+   R=True
+   0 <- SceneTexture_0[0]
+Subtract_0
+   ConstA=1.000000
+   ConstB=1.000000
+   0 <- ComponentMask_0[0]
+   1 <- PixelDepth_0[0]
+PixelDepth_0
+Divide_1
+   ConstA=1.000000
+   ConstB=2.000000
+   0 <- Subtract_0[0]
+   1 <- ScalarParameter_2[0]
+ScalarParameter_2
+   DefaultValue=0.100000
+   ParameterName=OpacityWidth
+Add_0
+   ConstB=1.000000
+   0 <- Divide_1[0]
+   1 <- ScalarParameter_6[0]
+ScalarParameter_6
+   ParameterName=Strengh
+Saturate_0
+   0 <- Add_0[0]
+FeatureLevelSwitch_0
+   0 <- Reroute_0[0]
+   1 <- Multiply_5[0]
+   2 <- Multiply_5[0]
+   3 <- Reroute_0[0]
+   4 <- Reroute_0[0]
+   5 <- Reroute_0[0]
+Reroute_0
+   0 <- Multiply_1[0]
+FeatureLevelSwitch_1
+   0 <- Reroute_1[0]
+   1 <- Constant_0[0]
+   2 <- Constant_0[0]
+   3 <- Reroute_1[0]
+   4 <- Reroute_1[0]
+   5 <- Reroute_1[0]
+Reroute_1
+   0 <- RgbToHsv_0[0]
+ScalarParameter_7
+   DefaultValue=1.000000
+   ParameterName=OpacityEm
+Multiply_5
+   ConstB=1.000000
+   0 <- LinearInterpolate_0[0]
+   1 <- ScalarParameter_7[0]
+Constant_0
+   R=1.000000

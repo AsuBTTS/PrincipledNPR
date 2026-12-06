@@ -80,3 +80,9 @@ CPU 参考、原生 FP16/双线性采样参考和真实 HDR GPU 输出分别检�
 `NPRRimMaterialBuilder.cpp` 在编辑器复制原材质图和实例有效参数，在副本的原自发光后添加 `MF_RimLight`。传统 Material Attributes 使用 Get/Set Material Attributes 只覆盖自发光；直接 Substrate Toon、Slab、Shading Models 将贡献加到 BSDF 的 EmissiveColor。优先复用节点与现有函数，未新增 HLSL 或独立 Shader Pass。原 Normal 图不改动，Rim 继续使用顶点世界法线。
 
 新图仅在首次启用或着色模型切换时编译，保存后运行时绑定已生成材质。四项角度/颜色/强度修改只写 MID。复杂 Substrate 函数根与层组合暂时拒绝自动派生。Subsurface 是明确切换光照模型，不是新 Rim 公式；源图映射、兼容字段和本次检查见[槽位说明](/generated/source/Documentation/RimLight/EditorWorkflow.md.txt)与[检查记录](/generated/source/Documentation/RimLight/OriginalSurface-2026-10-26.md.txt)。
+
+## Eye 眼睛内外层
+
+Eye 派生兼容的源图，保留源资源以支持禁用与恢复。运行时按材质槽映射最外层设置、每眼区域、骨骼方向和外观数值。材质母图调用 MF_NPREyeAppearance，在像素阶段通过 MF_NPREyeOptics 取得虹膜和瞳孔的共享采样坐标。纹理资源、采样节点与材质合成围绕共享函数组织。规则的射线求交、高度场采样循环与过界防护使用自定义材质节点，便于在一个位置维护交点有效性。整个计算在现有表面阶段内运行。
+
+[Eye 操作与实现](../features/eye.md) · [参数和资源契约](eye-parameters.md) · [平面 UE GPU 原型](../reference/eye-optics.md)

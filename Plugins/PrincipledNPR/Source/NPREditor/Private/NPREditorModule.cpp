@@ -15,7 +15,7 @@ public:
         FNPROutlineEditorUI::Register();
         PreSave = FEditorDelegates::PreSaveWorldWithContext.AddRaw(this, &FNPREditorModule::BeforeSave);
         PostSave = FEditorDelegates::PostSaveWorldWithContext.AddRaw(this, &FNPREditorModule::AfterSave);
-        UE_LOG(LogNPREditor, Display, TEXT("NPR editor loaded. Window > NPR Modulation opens Outline, Rim Light, Toon Light and MatCap."));
+        UE_LOG(LogNPREditor, Display, TEXT("NPR editor loaded. Window > NPR Modulation opens the Principled NPR workspace."));
     }
     virtual void ShutdownModule() override
     {
@@ -27,16 +27,18 @@ public:
 private:
     void BeforeSave(UWorld* World, FObjectPreSaveContext Context)
     {
-        if (!World || Context.IsCooking()) return;
+        if (!World) return;
         auto& Bindings = ReapplyAfterSave.FindOrAdd(World);
         for (TActorIterator<AActor> It(World); It; ++It)
         {
             for (auto* Binding : TInlineComponentArray<UNPRStyleBindingComponent*>(*It))
             {
-                if (Binding->HasMatCapSettings() && Binding->HasTrackedMaterials())
+                const bool bNeedsSaveGuard = Binding->HasEyeSettings() ||
+                    (!Context.IsCooking() && Binding->HasMatCapSettings());
+                if (bNeedsSaveGuard && Binding->HasTrackedMaterials())
                 {
                     Bindings.Add(Binding);
-                    Binding->SuspendMatCapForSave();
+                    Binding->SuspendRuntimeMaterialsForSave();
                 }
             }
         }
@@ -47,7 +49,7 @@ private:
         TArray<TWeakObjectPtr<UNPRStyleBindingComponent>> Bindings;
         if (!ReapplyAfterSave.RemoveAndCopyValue(World, Bindings)) return;
         for (const auto& Weak : Bindings)
-            if (auto* Binding = Weak.Get()) Binding->ResumeMatCapAfterSave();
+            if (auto* Binding = Weak.Get()) Binding->ResumeRuntimeMaterialsAfterSave();
     }
 
     FDelegateHandle PreSave, PostSave;
