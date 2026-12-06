@@ -116,3 +116,7 @@ Undo / Redo 恢复当前槽的显示值并更新 MID。外部系统换掉材质�
 
 - 在原生窗口检查两组入口、General NPR 的三个既有编辑面板、MatCap 占位、Specialized NPR 的六个入口和 Face/Hair 页面切换。回到总览后，从已登记的材质槽点击“编辑描边”，进入 General NPR 的 Outline 面板，读出已有角色配置。
 - 使用编辑器脚本检查原有页面、Surface/Hull/Screen 筛选和 Rim/Toon/Outline 的材质槽编辑跳转。既有槽位预览参数、Rim Profile 绑定、Surface Composer 以及 Toon Adapter、保存和运行时绑定共六项自动化通过。Toon 保存和运行时绑定用例使用 Adapter 本轮生成的测试资产，测试产物不随本次变更交付。
+
+### Eye 眼部工作页
+
+在 Specialized NPR 中打开 **Eye · 眼睛**。通过现有槽位列表或预览拾取选中眼睛槽，使用 **近看**、侧视和预览灯比较虹膜内陷与外层光斑。每眼草稿保留在所选槽位，应用材质和保存关卡由使用者发起。[Eye 操作说明](../Eye/Implementation.md)

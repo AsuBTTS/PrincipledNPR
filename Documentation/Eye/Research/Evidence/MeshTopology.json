@@ -1,0 +1,397 @@
+[
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Qianyu_Skin",
+    "polygons": 1356
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Chen_Face_Inst",
+    "polygons": 152
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Qianyu_Cloth_01",
+    "polygons": 48272
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "WorldGridMaterial",
+    "polygons": 1361
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "WorldGridMaterial_4",
+    "polygons": 5046
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Eye_Shadow",
+    "polygons": 32,
+    "islands": [
+      {
+        "welded_vertices": 18,
+        "triangles": 16,
+        "boundary_edges": 18,
+        "uv0_bounds_in_blender": [
+          [
+            0.00209,
+            0.99792
+          ],
+          [
+            0.01007,
+            0.9862
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            2.3139,
+            6.2169
+          ],
+          [
+            -6.76908,
+            -5.42277
+          ],
+          [
+            151.06314,
+            152.32744
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "eyeLf03IrissdJoint": 3.61,
+          "eyeLf02Joint": 2.89,
+          "eyeLf05Joint": 2.65,
+          "eyeLf03Joint": 2.63,
+          "eyeLf04Joint": 2.08,
+          "eyeLf02IrissdJoint": 1.11,
+          "eyeLf01Joint": 1.1,
+          "eyeLf04IrissdJoint": 1.1,
+          "eyeLf06Joint": 0.84
+        }
+      },
+      {
+        "welded_vertices": 18,
+        "triangles": 16,
+        "boundary_edges": 18,
+        "uv0_bounds_in_blender": [
+          [
+            0.00209,
+            0.99792
+          ],
+          [
+            0.01007,
+            0.9862
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -6.2169,
+            -2.3139
+          ],
+          [
+            -6.76908,
+            -5.42277
+          ],
+          [
+            151.06314,
+            152.32744
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "eyeRt03IrissdJoint": 3.61,
+          "eyeRt02Joint": 2.89,
+          "eyeRt05Joint": 2.65,
+          "eyeRt03Joint": 2.63,
+          "eyeRt04Joint": 2.08,
+          "eyeRt02IrissdJoint": 1.11,
+          "eyeRt01Joint": 1.1,
+          "eyeRt04IrissdJoint": 1.1,
+          "eyeRt06Joint": 0.84
+        }
+      }
+    ]
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Chen_Face",
+    "polygons": 2800
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Eyebrow",
+    "polygons": 434
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Chen_Eye",
+    "polygons": 296,
+    "islands": [
+      {
+        "welded_vertices": 9,
+        "triangles": 8,
+        "boundary_edges": 8,
+        "uv0_bounds_in_blender": [
+          [
+            0.84522,
+            0.97494
+          ],
+          [
+            0.01935,
+            0.15
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -3.16563,
+            -2.94323
+          ],
+          [
+            -6.06056,
+            -6.00326
+          ],
+          [
+            150.43483,
+            150.64934
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "faceRtIrisJoint": 9.0
+        }
+      },
+      {
+        "welded_vertices": 9,
+        "triangles": 8,
+        "boundary_edges": 8,
+        "uv0_bounds_in_blender": [
+          [
+            0.84522,
+            0.97494
+          ],
+          [
+            0.01935,
+            0.15
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            4.62337,
+            4.84567
+          ],
+          [
+            -5.65065,
+            -5.65065
+          ],
+          [
+            150.43483,
+            150.64934
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "faceLfIrisJoint": 9.0
+        }
+      },
+      {
+        "welded_vertices": 9,
+        "triangles": 8,
+        "boundary_edges": 8,
+        "uv0_bounds_in_blender": [
+          [
+            0.0182,
+            0.19354
+          ],
+          [
+            0.01965,
+            0.13318
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -5.24013,
+            -4.62173
+          ],
+          [
+            -5.75736,
+            -5.51126
+          ],
+          [
+            150.36844,
+            150.78905
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "faceRtIrisJoint": 9.0
+        }
+      },
+      {
+        "welded_vertices": 9,
+        "triangles": 8,
+        "boundary_edges": 8,
+        "uv0_bounds_in_blender": [
+          [
+            0.0182,
+            0.19354
+          ],
+          [
+            0.01965,
+            0.13318
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            2.64747,
+            3.26587
+          ],
+          [
+            -6.19355,
+            -6.03706
+          ],
+          [
+            150.36844,
+            150.78905
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "faceLfIrisJoint": 9.0
+        }
+      },
+      {
+        "welded_vertices": 13,
+        "triangles": 12,
+        "boundary_edges": 12,
+        "uv0_bounds_in_blender": [
+          [
+            0.84042,
+            0.98553
+          ],
+          [
+            0.84425,
+            0.98936
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -3.89813,
+            -3.73933
+          ],
+          [
+            -6.06706,
+            -6.00376
+          ],
+          [
+            151.60573,
+            151.76454
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "faceRtIrisJoint": 13.0
+        }
+      },
+      {
+        "welded_vertices": 13,
+        "triangles": 12,
+        "boundary_edges": 12,
+        "uv0_bounds_in_blender": [
+          [
+            0.84042,
+            0.98553
+          ],
+          [
+            0.84425,
+            0.98936
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            3.80087,
+            3.95967
+          ],
+          [
+            -6.06705,
+            -6.00375
+          ],
+          [
+            151.60573,
+            151.76454
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "faceLfIrisJoint": 13.0
+        }
+      },
+      {
+        "welded_vertices": 73,
+        "triangles": 120,
+        "boundary_edges": 24,
+        "uv0_bounds_in_blender": [
+          [
+            0.00712,
+            0.9944
+          ],
+          [
+            0.00673,
+            0.99644
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -4.98633,
+            -2.82123
+          ],
+          [
+            -6.31236,
+            -5.56716
+          ],
+          [
+            149.75403,
+            152.17874
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "faceRtIrisJoint": 73.0
+        }
+      },
+      {
+        "welded_vertices": 73,
+        "triangles": 120,
+        "boundary_edges": 24,
+        "uv0_bounds_in_blender": [
+          [
+            0.00712,
+            0.9944
+          ],
+          [
+            0.00673,
+            0.99644
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            2.88277,
+            5.04787
+          ],
+          [
+            -6.31236,
+            -5.56715
+          ],
+          [
+            149.75403,
+            152.17874
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "faceLfIrisJoint": 73.0
+        }
+      }
+    ]
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Chen_Hair",
+    "polygons": 15576
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Hair_Shadow",
+    "polygons": 238
+  }
+]

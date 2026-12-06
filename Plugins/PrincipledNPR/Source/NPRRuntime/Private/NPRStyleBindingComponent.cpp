@@ -1,4 +1,5 @@
 #include "NPRStyleBindingComponent.h"
+#include "NPREyeMaterial.h"
 
 #include "Components/MeshComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -9,7 +10,9 @@
 
 UNPRStyleBindingComponent::UNPRStyleBindingComponent()
 {
-    PrimaryComponentTick.bCanEverTick = false;
+    PrimaryComponentTick.bCanEverTick = true;
+    PrimaryComponentTick.bStartWithTickEnabled = false;
+    PrimaryComponentTick.TickGroup = TG_PostUpdateWork;
 }
 
 bool FNPRRimSurfaceInputs::Validate(FString& OutError) const
@@ -206,6 +209,7 @@ void UNPRStyleBindingComponent::ApplySavedEffects()
 {
 #if WITH_EDITOR
     bHadMatCapConfiguration = HasMatCapSettings();
+    bHadEyeConfiguration = HasEyeSettings();
 #endif
     if(IsValid(ToonMesh)&&IsValid(ToonPackage))
     {
@@ -224,6 +228,11 @@ void UNPRStyleBindingComponent::ApplySavedEffects()
     FString MatCapError;
     if (!ApplyConfiguredMatCap(MatCapError))
         UE_LOG(LogTemp, Warning, TEXT("NPR MatCap binding on '%s' was not restored: %s"), *GetNameSafe(GetOwner()), *MatCapError);
+    FString EyeError;
+    if (!ApplyConfiguredEye(EyeError))
+    {
+        UE_LOG(LogTemp, Warning, TEXT("NPR Eye binding on '%s' was not restored: %s"), *GetNameSafe(GetOwner()), *EyeError);
+    }
 }
 
 void UNPRStyleBindingComponent::OnUnregister()
@@ -259,11 +268,30 @@ bool UNPRStyleBindingComponent::ApplyPackage(UMeshComponent* Mesh, const UNPRBac
     }
 
     TMap<int32, TObjectPtr<UMaterialInstanceDynamic>> NewMaterials;
+    TMap<int32, TObjectPtr<UMaterialInstanceDynamic>> RetainedEyeBases;
     for (const FNPRBackendMaterialSlot& Slot : Package->MaterialSlots)
     {
         const auto* MatCap = FindMatCap(Mesh, Slot.SlotIndex);
         const bool bMatchingMatCap = MatCap && MatCap->Source == Slot.Material;
         UMaterialInterface* Parent = bMatchingMatCap ? MatCap->Material.Get() : Slot.Material.Get();
+        if (const auto* EyeBase = PreEyeMaterials.Find(Slot.SlotIndex))
+        {
+            auto* EyeMID = GetOwnedMaterial(Mesh, Slot.SlotIndex);
+            const auto* Previous = EyeBase->Get();
+            const UMaterialInterface* Source = Previous ? Previous->Parent.Get() : GetSourceMaterial(Mesh, Slot.SlotIndex);
+            if (!EyeMID || (Parent != Source && Parent != EyeMID->Parent.Get()))
+            {
+                OutError = TEXT("新材质包与此槽已登记的 Eye 源材质不兼容。请从新的组合材质重新派生 Eye。");
+                return false;
+            }
+            if (MatCap && !MatCap->Parameters.CanApply(EyeMID, OutError))
+            {
+                return false;
+            }
+            RetainedEyeBases.Add(Slot.SlotIndex, *EyeBase);
+            NewMaterials.Add(Slot.SlotIndex, EyeMID);
+            continue;
+        }
         UMaterialInstanceDynamic* MID = UMaterialInstanceDynamic::Create(Parent, this);
         if (!IsValid(MID))
         {
@@ -285,6 +313,17 @@ bool UNPRStyleBindingComponent::ApplyPackage(UMeshComponent* Mesh, const UNPRBac
                 if (auto* Existing = GetOwnedMaterial(Mesh, Settings.Slot)) RetainedMatCaps.Add(Settings.Slot, Existing);
             }
         }
+        for (const auto& Eye : PreEyeMaterials)
+        {
+            if (auto* Existing = GetOwnedMaterial(Mesh, Eye.Key))
+            {
+                RetainedEyeBases.FindOrAdd(Eye.Key) = Eye.Value;
+                if (!NewMaterials.Contains(Eye.Key))
+                {
+                    RetainedMatCaps.FindOrAdd(Eye.Key) = Existing;
+                }
+            }
+        }
     }
 
     RestoreMaterials();
@@ -301,6 +340,8 @@ bool UNPRStyleBindingComponent::ApplyPackage(UMeshComponent* Mesh, const UNPRBac
         NewMaterials.Add(Entry.Key, Entry.Value);
     }
     ActiveMaterials = MoveTemp(NewMaterials);
+    PreEyeMaterials = MoveTemp(RetainedEyeBases);
+    SetComponentTickEnabled(!PreEyeMaterials.IsEmpty());
     return true;
 }
 
@@ -343,6 +384,11 @@ bool UNPRStyleBindingComponent::ApplyMatCapSlot(const FNPRMatCapSlot& Settings, 
     auto* Owned = GetOwnedMaterial(Mesh, Slot);
     // A later saved Toon or Rim graph can already contain the MatCap expressions.
     if (!bConfigure && Owned && FNPRMatCapParameters::IsSupported(Owned)) return Settings.Parameters.Apply(*Owned, OutError);
+    if (PreEyeMaterials.Contains(Slot) && (!Owned || Owned->Parent != Settings.Material))
+    {
+        OutError = TEXT("此槽正在使用 Eye。请先保存所需的 MatCap 配置，再从组合材质重新派生 Eye。");
+        return false;
+    }
     const auto* Previous = FindMatCap(Mesh, Slot);
     if ((!Owned && BoundMesh == Mesh && ActiveMaterials.Contains(Slot)) ||
         (bConfigure && !Owned && Mesh->GetMaterial(Slot) != Settings.Source) ||
@@ -518,6 +564,8 @@ void UNPRStyleBindingComponent::RestoreMaterials()
         }
     }
     ActiveMaterials.Reset();
+    PreEyeMaterials.Reset();
+    SetComponentTickEnabled(false);
     OriginalMaterials.Reset();
     BoundMesh = nullptr;
 #if WITH_EDITOR
@@ -532,9 +580,9 @@ void UNPRStyleBindingComponent::EndPlay(const EEndPlayReason::Type EndPlayReason
 }
 
 #if WITH_EDITOR
-void UNPRStyleBindingComponent::SuspendMatCapForSave()
+void UNPRStyleBindingComponent::SuspendRuntimeMaterialsForSave()
 {
-    if (!HasMatCapSettings() || !IsValid(BoundMesh)) return;
+    if ((!HasMatCapSettings() && !HasEyeSettings()) || !IsValid(BoundMesh)) return;
     for (const auto& Entry : OriginalMaterials)
     {
         if (GetOwnedMaterial(BoundMesh, Entry.Key))
@@ -545,7 +593,7 @@ void UNPRStyleBindingComponent::SuspendMatCapForSave()
     }
 }
 
-void UNPRStyleBindingComponent::ResumeMatCapAfterSave()
+void UNPRStyleBindingComponent::ResumeRuntimeMaterialsAfterSave()
 {
     if (IsValid(BoundMesh))
     {
@@ -560,7 +608,7 @@ void UNPRStyleBindingComponent::ResumeMatCapAfterSave()
 
 void UNPRStyleBindingComponent::PostEditUndo()
 {
-    if (!HasMatCapSettings() && !bHadMatCapConfiguration)
+    if (!HasMatCapSettings() && !bHadMatCapConfiguration && !HasEyeSettings() && !bHadEyeConfiguration)
     {
         Super::PostEditUndo();
         return;

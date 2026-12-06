@@ -447,22 +447,22 @@ UMaterialInstanceConstant* NPRMatCapMaterialBuilder::Build(UMaterialInterface* S
     return Instance;
 }
 
-UMaterialInstanceConstant* NPRMatCapMaterialBuilder::Bake(UMaterialInstanceConstant* Preview, const FString& Root, FString& Error)
+UMaterialInstanceConstant* NPRMatCapMaterialBuilder::Bake(UMaterialInstanceConstant* Preview, const FString& Root, FString& Error, const TCHAR* Kind)
 {
     Error.Reset();
     if (!IsValid(Preview) || !Root.StartsWith(TEXT("/Game/")) || !FPackageName::IsValidLongPackageName(Root))
     {
-        Error = TEXT("保存 MatCap 需要有效预览和 /Game 下的目录。");
+        Error = FString::Printf(TEXT("保存 %s 需要有效预览和 /Game 下的目录。"), Kind);
         return nullptr;
     }
     auto& AssetTools = FAssetToolsModule::GetModule().Get();
     FString Package, Name;
-    AssetTools.CreateUniqueAssetName(Root / TEXT("M_MatCap"), TEXT(""), Package, Name);
+    AssetTools.CreateUniqueAssetName(Root / FString::Printf(TEXT("M_%s"), Kind), TEXT(""), Package, Name);
     auto* Material = DuplicateObject<UMaterial>(Preview->GetMaterial(), CreatePackage(*Package), *Name);
     Material->ClearFlags(RF_Transient);
     Material->SetFlags(RF_Public | RF_Standalone);
     Material->PostEditChange();
-    AssetTools.CreateUniqueAssetName(Root / TEXT("MI_MatCap"), TEXT(""), Package, Name);
+    AssetTools.CreateUniqueAssetName(Root / FString::Printf(TEXT("MI_%s"), Kind), TEXT(""), Package, Name);
     auto* Instance = DuplicateObject<UMaterialInstanceConstant>(Preview, CreatePackage(*Package), *Name);
     Instance->ClearFlags(RF_Transient);
     Instance->SetFlags(RF_Public | RF_Standalone);
@@ -472,12 +472,12 @@ UMaterialInstanceConstant* NPRMatCapMaterialBuilder::Bake(UMaterialInstanceConst
     const FMaterialResource* Resource = Instance->GetMaterialResource(GMaxRHIShaderPlatform);
     if (!Resource || !Resource->GetCompileErrors().IsEmpty())
     {
-        Error = TEXT("已生成的 MatCap 材质无法编译。");
+        Error = FString::Printf(TEXT("已生成的 %s 材质无法编译。"), Kind);
         return nullptr;
     }
     if (!SaveDerivedSurfaceAsset(Material, Error) || !SaveDerivedSurfaceAsset(Instance, Error))
     {
-        Error = TEXT("无法保存生成的 MatCap 资产。");
+        Error = FString::Printf(TEXT("无法保存生成的 %s 资产。"), Kind);
         return nullptr;
     }
     FAssetRegistryModule::AssetCreated(Material);

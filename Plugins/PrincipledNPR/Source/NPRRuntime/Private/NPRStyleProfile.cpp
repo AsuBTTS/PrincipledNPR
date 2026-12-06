@@ -94,3 +94,14 @@ bool UNPRStyleProfile::ResolveRimParameters(ENPRMaterialKind Kind, FNPRRimParame
     OutParameters = Resolved;
     return true;
 }
+
+bool UNPRStyleProfile::ResolveEyeParameters(const FNPREyeOverride& Local, FNPREyeParameters& OutParameters,
+    FString& OutError) const
+{
+    if (SchemaVersion != 1)
+    {
+        OutError = TEXT("不支持此 Eye 风格版本。");
+        return false;
+    }
+    return Local.Resolve(Eye, OutParameters, OutError);
+}

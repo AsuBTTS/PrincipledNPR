@@ -8,7 +8,8 @@ enum class ENPRMaterialKind : uint8
 {
     Generic,
     Face,
-    Hair
+    Hair,
+    Eye
 };
 
 UENUM(BlueprintType)

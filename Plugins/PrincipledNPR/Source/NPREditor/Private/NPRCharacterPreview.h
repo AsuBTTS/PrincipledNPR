@@ -20,6 +20,10 @@ public:
     virtual void SetRimSolo(bool bSolo) = 0;
     virtual void SetEffectFilter(FName Effect) = 0;
     virtual bool Focus() = 0;
+    /** Optional eye authoring hooks operate in the shared preview worlds. */
+    virtual UMeshComponent* FindPreviewMesh(UMeshComponent* Source) const { return nullptr; }
+    virtual void AimNear(const FVector& Center, const FVector& Forward, float Distance) {}
+    virtual void SetPreviewLightDirection(const FRotator& Direction) {}
     virtual int32 MeshCount() const = 0;
     virtual bool Export(const FString& Directory) = 0;
     virtual UMaterialInterface* PreviewMaterial(bool bOriginal, UMeshComponent* Mesh, int32 SlotIndex) const = 0;

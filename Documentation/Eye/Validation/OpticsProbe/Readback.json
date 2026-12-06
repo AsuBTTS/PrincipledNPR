@@ -1,0 +1,465 @@
+{
+  "source_metadata": {
+    "engine": "5.8.3-58210709+++UE5+Release-5.8",
+    "captures": [
+      {
+        "image": "flat_+0.png",
+        "yaw": 0,
+        "mode": 1,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "zero_+0.png",
+        "yaw": 0,
+        "mode": 2,
+        "depth": 0.0,
+        "ior": 1.376
+      },
+      {
+        "image": "straight_+0.png",
+        "yaw": 0,
+        "mode": 2,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "ior_one_+0.png",
+        "yaw": 0,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.0
+      },
+      {
+        "image": "refracted_+0.png",
+        "yaw": 0,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "pom_+0.png",
+        "yaw": 0,
+        "mode": 4,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "flat_-40.png",
+        "yaw": -40,
+        "mode": 1,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "zero_-40.png",
+        "yaw": -40,
+        "mode": 2,
+        "depth": 0.0,
+        "ior": 1.376
+      },
+      {
+        "image": "straight_-40.png",
+        "yaw": -40,
+        "mode": 2,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "ior_one_-40.png",
+        "yaw": -40,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.0
+      },
+      {
+        "image": "refracted_-40.png",
+        "yaw": -40,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "pom_-40.png",
+        "yaw": -40,
+        "mode": 4,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "flat_+40.png",
+        "yaw": 40,
+        "mode": 1,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "zero_+40.png",
+        "yaw": 40,
+        "mode": 2,
+        "depth": 0.0,
+        "ior": 1.376
+      },
+      {
+        "image": "straight_+40.png",
+        "yaw": 40,
+        "mode": 2,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "ior_one_+40.png",
+        "yaw": 40,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.0
+      },
+      {
+        "image": "refracted_+40.png",
+        "yaw": 40,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "pom_+40.png",
+        "yaw": 40,
+        "mode": 4,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "flat_-60.png",
+        "yaw": -60,
+        "mode": 1,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "zero_-60.png",
+        "yaw": -60,
+        "mode": 2,
+        "depth": 0.0,
+        "ior": 1.376
+      },
+      {
+        "image": "straight_-60.png",
+        "yaw": -60,
+        "mode": 2,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "ior_one_-60.png",
+        "yaw": -60,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.0
+      },
+      {
+        "image": "refracted_-60.png",
+        "yaw": -60,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "pom_-60.png",
+        "yaw": -60,
+        "mode": 4,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "flat_+60.png",
+        "yaw": 60,
+        "mode": 1,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "zero_+60.png",
+        "yaw": 60,
+        "mode": 2,
+        "depth": 0.0,
+        "ior": 1.376
+      },
+      {
+        "image": "straight_+60.png",
+        "yaw": 60,
+        "mode": 2,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "ior_one_+60.png",
+        "yaw": 60,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.0
+      },
+      {
+        "image": "refracted_+60.png",
+        "yaw": 60,
+        "mode": 3,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "pom_+60.png",
+        "yaw": 60,
+        "mode": 4,
+        "depth": 0.3,
+        "ior": 1.376
+      },
+      {
+        "image": "straight_0.15_-40.png",
+        "yaw": -40,
+        "mode": 2,
+        "depth": 0.15,
+        "ior": 1.376
+      },
+      {
+        "image": "straight_0.45_-40.png",
+        "yaw": -40,
+        "mode": 2,
+        "depth": 0.45,
+        "ior": 1.376
+      },
+      {
+        "image": "straight_0.15_+40.png",
+        "yaw": 40,
+        "mode": 2,
+        "depth": 0.15,
+        "ior": 1.376
+      },
+      {
+        "image": "straight_0.45_+40.png",
+        "yaw": 40,
+        "mode": 2,
+        "depth": 0.45,
+        "ior": 1.376
+      }
+    ],
+    "status": "captured",
+    "pixel_instructions": 249
+  },
+  "markers": [
+    {
+      "mode": "flat",
+      "yaw": -40,
+      "pupil_px": [
+        241.053,
+        255.526
+      ],
+      "highlight_px": [
+        302.036,
+        212.056
+      ]
+    },
+    {
+      "mode": "zero",
+      "yaw": -40,
+      "pupil_px": [
+        241.043,
+        255.535
+      ],
+      "highlight_px": [
+        302.062,
+        212.015
+      ]
+    },
+    {
+      "mode": "straight",
+      "yaw": -40,
+      "pupil_px": [
+        276.514,
+        256.74
+      ],
+      "highlight_px": [
+        301.93,
+        211.263
+      ]
+    },
+    {
+      "mode": "ior_one",
+      "yaw": -40,
+      "pupil_px": [
+        276.538,
+        256.723
+      ],
+      "highlight_px": [
+        301.99,
+        211.219
+      ]
+    },
+    {
+      "mode": "refracted",
+      "yaw": -40,
+      "pupil_px": [
+        269.867,
+        256.702
+      ],
+      "highlight_px": [
+        302.458,
+        211.278
+      ]
+    },
+    {
+      "mode": "pom",
+      "yaw": -40,
+      "pupil_px": [
+        292.785,
+        256.078
+      ],
+      "highlight_px": [
+        302.029,
+        211.437
+      ]
+    },
+    {
+      "mode": "flat",
+      "yaw": 0,
+      "pupil_px": [
+        255.508,
+        255.488
+      ],
+      "highlight_px": [
+        313.479,
+        213.987
+      ]
+    },
+    {
+      "mode": "zero",
+      "yaw": 0,
+      "pupil_px": [
+        255.523,
+        255.494
+      ],
+      "highlight_px": [
+        313.477,
+        214.013
+      ]
+    },
+    {
+      "mode": "straight",
+      "yaw": 0,
+      "pupil_px": [
+        255.448,
+        255.504
+      ],
+      "highlight_px": [
+        313.52,
+        214.117
+      ]
+    },
+    {
+      "mode": "ior_one",
+      "yaw": 0,
+      "pupil_px": [
+        255.456,
+        255.507
+      ],
+      "highlight_px": [
+        313.508,
+        214.09
+      ]
+    },
+    {
+      "mode": "refracted",
+      "yaw": 0,
+      "pupil_px": [
+        255.468,
+        255.503
+      ],
+      "highlight_px": [
+        313.513,
+        214.032
+      ]
+    },
+    {
+      "mode": "pom",
+      "yaw": 0,
+      "pupil_px": [
+        255.477,
+        255.476
+      ],
+      "highlight_px": [
+        313.52,
+        214.102
+      ]
+    },
+    {
+      "mode": "flat",
+      "yaw": 40,
+      "pupil_px": [
+        269.899,
+        255.507
+      ],
+      "highlight_px": [
+        297.881,
+        215.841
+      ]
+    },
+    {
+      "mode": "zero",
+      "yaw": 40,
+      "pupil_px": [
+        269.88,
+        255.512
+      ],
+      "highlight_px": [
+        297.888,
+        215.764
+      ]
+    },
+    {
+      "mode": "straight",
+      "yaw": 40,
+      "pupil_px": [
+        233.495,
+        255.505
+      ],
+      "highlight_px": [
+        299.019,
+        215.569
+      ]
+    },
+    {
+      "mode": "ior_one",
+      "yaw": 40,
+      "pupil_px": [
+        233.462,
+        255.496
+      ],
+      "highlight_px": [
+        298.965,
+        215.506
+      ]
+    },
+    {
+      "mode": "refracted",
+      "yaw": 40,
+      "pupil_px": [
+        240.274,
+        255.51
+      ],
+      "highlight_px": [
+        297.865,
+        215.829
+      ]
+    },
+    {
+      "mode": "pom",
+      "yaw": 40,
+      "pupil_px": [
+        218.027,
+        255.474
+      ],
+      "highlight_px": [
+        298.981,
+        215.468
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 #include "NPRRimParameters.h"
 #include "NPRToonParameters.h"
 #include "NPRMatCapParameters.h"
+#include "NPREyeParameters.h"
 #include "NPRStyleProfile.generated.h"
 
 class UCurveFloat;
@@ -49,6 +50,13 @@ public:
     /** Typed MatCap settings. A sparse MatCapWeight override takes precedence over Weight here. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "MatCap")
     FNPRMatCapParameters MatCap;
+
+    /** Eye appearance, independent of model-specific UVs and skeleton data. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Eye")
+    FNPREyeParameters Eye;
+
+    UFUNCTION(BlueprintCallable, Category = "NPR|Eye")
+    bool ResolveEyeParameters(const FNPREyeOverride& Local, FNPREyeParameters& OutParameters, FString& OutError) const;
 
     UFUNCTION(BlueprintCallable, Category = "NPR|MatCap")
     bool ResolveMatCapParameters(ENPRMaterialKind Kind, FNPRMatCapParameters& OutParameters, FString& OutError) const;

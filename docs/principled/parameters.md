@@ -49,6 +49,81 @@
 | FNPROutlineSettings.bUseWidthMask | 使用贴图遮罩宽度 | bool | false | 见 Validate / 类型约束 | Method == ENPROutlineMethod::InvertedHull | 是否启用贴图来控制局部线宽。 |
 | FNPROutlineSettings.WidthMask | 线宽遮罩贴图 | TObjectPtr&lt;UTexture2D&gt; | nullptr（UObject 零初始化） | 见 Validate / 类型约束 | bUseWidthMask && Method == ENPROutlineMethod::InvertedHull | 启用线宽遮罩时读取的纹理资产。 |
 
+## Eye 强类型设置
+
+Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。表内范围来自声明，额外资源和后端约束见 [Eye 参数契约](../developer/eye-parameters.md)。
+
+| C++ 字段 | 中文名称 | 类型 | 声明默认值 | 声明范围 | 编辑依赖 | 中文用途 |
+| --- | --- | --- | --- | --- | --- | --- |
+| FNPREyeFrame.Bone | 眼球骨骼 | FName | NAME_None | 见 Validate / 类型约束 | — | 使用一根现有眼骨驱动空间；空值使用组件空间。 |
+| FNPREyeFrame.Center | 眼球中心 | FVector | FVector::ZeroVector | 见 Validate / 类型约束 | — | 记录眼球局部中心，支持世界空间瞄准和近景定位。 |
+| FNPREyeFrame.Forward | 朝外方向 | FVector | FVector::ForwardVector | 见 Validate / 类型约束 | — | 明确角膜朝外方向。 |
+| FNPREyeFrame.Up | 朝上方向 | FVector | FVector::UpVector | 见 Validate / 类型约束 | — | 明确眼部竖直方向，由朝外和朝上确定第三轴。 |
+| FNPREyeFrame.Radius | 虹膜半径 | float | 0.55f | [0.01, 1000] | — | 记录真实虹膜半径，厘米，用于建立角色尺度。 |
+| FNPREyeFrame.UVChannel | UV 通道 | int32 | 0 | [0, 7] | — | 选择与指定眼部区域对应的网格 UV。 |
+| FNPREyeFrame.RegionCenter | 眼部 UV 中心 | FVector2D | FVector2D(0.5, 0.5) | 见 Validate / 类型约束 | — | 在网格纹理中标记该眼区域的中心。 |
+| FNPREyeFrame.RegionExtent | 眼部 UV 半宽与半高 | FVector2D | FVector2D(0.5, 0.5) | 见 Validate / 类型约束 | — | 指定区域的半宽与半高，控制双眼分区域。 |
+| FNPREyeFrame.bMirrorU | 镜像眼部 U | bool | false | 见 Validate / 类型约束 | — | 翻转该眼的 U 方向及相应视线水平分量。 |
+| FNPREyeFrame.bPhysicalLayers | 模型已有真实分层 | bool | false | 见 Validate / 类型约束 | — | 标记模型已准备真实的内层虹膜和外层角膜，允许选择 Geometry。 |
+| FNPREyeParameters.bEnabled | 启用 Eye | bool | false | 见 Validate / 类型约束 | — | 开关 Eye 外观，关闭时恢复绑定前表面。 |
+| FNPREyeParameters.DepthMode | 深度模式 | ENPREyeDepthMode | ENPREyeDepthMode::Inherit | 见 Validate / 类型约束 | — | 选择继承、固定 UV、直线求交、近似折射、高度场或模型几何。 |
+| FNPREyeParameters.EyeMask | 眼部遮罩 | TObjectPtr&lt;UTexture2D&gt; | nullptr | 见 Validate / 类型约束 | — | 在区域内再乘指定纹理通道的遮罩。 |
+| FNPREyeParameters.MaskChannel | 遮罩通道 | ENPREyeMaskChannel | ENPREyeMaskChannel::Red | 见 Validate / 类型约束 | EyeMask != nullptr | 在眼部遮罩中选择 R、G、B 或 A。 |
+| FNPREyeParameters.IrisDepth | 虹膜内陷 | float | 0.30f | [0, 1] | — | 以虹膜半径为基准的内陷量，0 保持原采样坐标。 |
+| FNPREyeParameters.IrisConcavity | 虹膜凹面 | float | 0.f | [0, 0.5] | — | 让虹膜中心相对边缘进一步内陷。 |
+| FNPREyeParameters.CorneaCurvature | 角膜曲率 | float | 0.20f | [0, 1] | — | 以虹膜半径为基准的角膜拱高。 |
+| FNPREyeParameters.CorneaIOR | 角膜折射率 | float | 1.376f | [1, 1.6] | — | 改变折射方向，1 对应直线。 |
+| FNPREyeParameters.MaxOffset | 最大视差 UV | float | 0.22f | [0, 0.5] | — | 按虹膜直径限制采样偏移。 |
+| FNPREyeParameters.GrazingFade | 掠射角衰减宽度（视线余弦） | float | 0.24f | [0.01, 1] | — | 让近侧视采样逐渐回到有效范围。 |
+| FNPREyeParameters.DepthMap | 虹膜高度图（线性深度） | TObjectPtr&lt;UTexture2D&gt; | nullptr | 见 Validate / 类型约束 | — | 用选定通道描述 POM 向内的相对深度。 |
+| FNPREyeParameters.DepthMapChannel | 高度图通道 | ENPREyeMaskChannel | ENPREyeMaskChannel::Red | 见 Validate / 类型约束 | DepthMode == ENPREyeDepthMode::ParallaxOcclusion | 选择打包高度图的 R、G、B 或 A 通道，默认 R。 |
+| FNPREyeParameters.POMMinSteps | POM 最少步数 | int32 | 8 | [4, 48] | — | 指定朝向镜头时深度场搜索的最少步数。 |
+| FNPREyeParameters.POMMaxSteps | POM 最多步数 | int32 | 24 | [4, 48] | — | 指定侧视深度场搜索的最多步数。 |
+| FNPREyeParameters.IrisTexture | 虹膜贴图 | TObjectPtr&lt;UTexture2D&gt; | nullptr | 见 Validate / 类型约束 | — | 在内层交点读取的虹膜颜色。 |
+| FNPREyeParameters.IrisMask | 虹膜遮罩 | TObjectPtr&lt;UTexture2D&gt; | nullptr | 见 Validate / 类型约束 | — | 在同一交点读取的虹膜覆盖率。 |
+| FNPREyeParameters.IrisCenter | 虹膜贴图中心 | FVector2D | FVector2D(0.5, 0.5) | 见 Validate / 类型约束 | — | 指定虹膜在颜色与数据纹理图集中的中心。 |
+| FNPREyeParameters.IrisExtent | 虹膜贴图半宽与半高 | FVector2D | FVector2D(0.5, 0.5) | 见 Validate / 类型约束 | — | 指定图集的半宽和半高。 |
+| FNPREyeParameters.IrisScale | 虹膜大小 | float | 1.f | [0.25, 2] | — | 调节虹膜覆盖范围。 |
+| FNPREyeParameters.IrisTint | 虹膜染色 | FLinearColor | FLinearColor::White | 见 Validate / 类型约束 | — | 在场景线性空间乘以虹膜颜色。 |
+| FNPREyeParameters.IrisBrightness | 虹膜亮度 | float | 1.f | [0, 4] | — | 统一缩放虹膜的输出亮度。 |
+| FNPREyeParameters.IrisContrast | 虹膜对比 | float | 1.f | [0, 4] | — | 围绕中值改变虹膜纹理的对比。 |
+| FNPREyeParameters.GradientColor | 渐变颜色 | FLinearColor | FLinearColor::White | 见 Validate / 类型约束 | — | 定义虹膜纵向渐变的目标色。 |
+| FNPREyeParameters.GradientStrength | 渐变强度 | float | 0.f | [0, 1] | — | 控制纵向渐变贡献。 |
+| FNPREyeParameters.LimbusColor | 虹膜外缘颜色 | FLinearColor | FLinearColor::Black | 见 Validate / 类型约束 | — | 指定虹膜外缘环的颜色。 |
+| FNPREyeParameters.LimbusWidth | 虹膜外缘宽度 | float | 0.f | [0, 0.5] | — | 控制虹膜外缘环的宽度。 |
+| FNPREyeParameters.LimbusSoftness | 虹膜外缘柔和度 | float | 0.03f | [0, 0.5] | — | 控制外缘环的柔和过渡。 |
+| FNPREyeParameters.PupilMode | 瞳孔种类 | ENPREyePupilMode | ENPREyePupilMode::Baked | 见 Validate / 类型约束 | — | 选择烘焙瞳孔、程序椭圆和自定义遮罩。 |
+| FNPREyeParameters.PupilMask | 瞳孔遮罩 | TObjectPtr&lt;UTexture2D&gt; | nullptr | 见 Validate / 类型约束 | PupilMode == ENPREyePupilMode::Texture | 用独立纹理定义瞳孔形状。 |
+| FNPREyeParameters.PupilRadius | 瞳孔半径 | float | 0.32f | [0, 1] | — | 按虹膜半径控制程序瞳孔的大小。 |
+| FNPREyeParameters.PupilAspect | 瞳孔宽高比 | float | 1.f | [0.15, 6] | — | 改变椭圆瞳孔的宽高比。 |
+| FNPREyeParameters.PupilColor | 瞳孔颜色 | FLinearColor | FLinearColor::Black | 见 Validate / 类型约束 | — | 给可分离的瞳孔着色。 |
+| FNPREyeParameters.PupilSoftness | 瞳孔边缘柔和度 | float | 0.025f | [0, 0.2] | — | 控制程序瞳孔边缘的柔度。 |
+| FNPREyeParameters.CorneaRoughness | 角膜粗糙度 | float | 0.12f | [0, 1] | — | 改变受光角膜的镜面光斑宽度。 |
+| FNPREyeParameters.CorneaSpecular | 角膜镜面 | float | 0.32f | [0, 1] | — | 控制受光角膜的镜面贡献。 |
+| FNPREyeParameters.CorneaNormal | 角膜独立法线 | TObjectPtr&lt;UTexture2D&gt; | nullptr | 见 Validate / 类型约束 | — | 提供独立角膜法线纹理。 |
+| FNPREyeParameters.bHighlightEnabled | 启用艺术高光 | bool | true | 见 Validate / 类型约束 | — | 开关艺术高光的贡献。 |
+| FNPREyeParameters.HighlightMode | 高光模式 | ENPREyeHighlightMode | ENPREyeHighlightMode::Fixed | 见 Validate / 类型约束 | — | 指定固定、随视角或场景受光的光斑路径。 |
+| FNPREyeParameters.HighlightTexture | 高光贴图 | TObjectPtr&lt;UTexture2D&gt; | nullptr | 见 Validate / 类型约束 | — | 为光斑提供纹理颜色。 |
+| FNPREyeParameters.HighlightMask | 高光遮罩 | TObjectPtr&lt;UTexture2D&gt; | nullptr | 见 Validate / 类型约束 | — | 限制光斑纹理的形状。 |
+| FNPREyeParameters.HighlightColor | 高光颜色 | FLinearColor | FLinearColor::White | 见 Validate / 类型约束 | — | 独立调整光斑的线性 RGB。 |
+| FNPREyeParameters.HighlightStrength | 高光强度 | float | 1.f | [0, 8] | — | 控制主光斑的强度。 |
+| FNPREyeParameters.HighlightPosition | 高光位置（眼部 UV） | FVector2D | FVector2D(0.35, 0.30) | 见 Validate / 类型约束 | — | 指定光斑在外层眼部 UV 的位置。 |
+| FNPREyeParameters.HighlightSize | 高光半宽与半高（眼部 UV） | FVector2D | FVector2D(0.08, 0.06) | 见 Validate / 类型约束 | — | 用 UV 半宽及半高指定光斑大小。 |
+| FNPREyeParameters.HighlightRotation | 高光旋转 | float | 0.f | [-180, 180] | — | 在外层眼部 UV 上旋转光斑。 |
+| FNPREyeParameters.HighlightSoftness | 高光边缘柔和度 | float | 0.25f | [0, 1] | — | 控制程序光斑边缘的软硬。 |
+| FNPREyeParameters.HighlightDepthOffset | 高光深度差 | float | 0.f | [-0.5, 0.5] | — | 增加独立的艺术化视差。 |
+| FNPREyeParameters.AdditionalHighlight | 第二光斑强度 | float | 0.f | [0, 8] | — | 控制第二个光斑的贡献。 |
+| FNPREyeParameters.ScleraTint | 眼白颜色 | FLinearColor | FLinearColor::White | 见 Validate / 类型约束 | — | 给虹膜外的眼白染色。 |
+| FNPREyeParameters.ScleraShade | 眼白明暗 | float | 0.f | [0, 1] | — | 独立乘暗眼白。 |
+| FNPREyeParameters.LidMask | 眼睑阴影遮罩 | TObjectPtr&lt;UTexture2D&gt; | nullptr | 见 Validate / 类型约束 | — | 提供眼睑附近的覆盖纹理。 |
+| FNPREyeParameters.LidColor | 眼睑阴影颜色 | FLinearColor | FLinearColor(0.25f, 0.17f, 0.15f) | 见 Validate / 类型约束 | — | 指定眼睑阴影的暗化乘色。 |
+| FNPREyeParameters.LidStrength | 眼睑阴影强度 | float | 0.f | [0, 1] | — | 控制眼睑阴影覆盖混合权重。 |
+| FNPREyeParameters.LidSoftness | 眼睑阴影柔和度 | float | 0.15f | [0, 1] | — | 控制程序眼睑覆盖边缘的过渡。 |
+| FNPREyeParameters.LidOffset | 眼睑阴影位置 | float | 0.f | [-1, 1] | — | 偏移程序眼睑阴影覆盖位置。 |
+| FNPREyeParameters.LightingInfluence | 原表面光照影响 | float | 1.f | [0, 1] | — | 改变受光表面颜色与独立发光颜色的分配。 |
+| FNPREyeParameters.EmissionColor | 虹膜附加发光 | FLinearColor | FLinearColor::White | 见 Validate / 类型约束 | — | 指定虹膜额外发光颜色。 |
+| FNPREyeParameters.EmissionStrength | 虹膜附加发光强度 | float | 0.f | [0, 8] | — | 在场景线性空间缩放虹膜额外发光。 |
+
 ## S58 候选映射
 
 实现与验证按参数分别记录。Toon Light 已接入五个 Generic 参数，其他专用能力仍保留原状态，见 [Toon Light](../features/toon-shading.md)。`Exact` 只用于列出的条件和范围，`Approximate` 表示近似对应，`Unsupported` 表示当前接口不支持；`Partial` 仅表示限定条件已验证。原始条件保留在最后一列供开发核对。
@@ -79,6 +154,17 @@
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPROutlinePreset.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPROutlinePreset.h.txt) | 8eca18cdc745d69bf8eed81427b64c2dd5a0b17c27cc29e615c56e0d9ff14ae0 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlinePreset.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlinePreset.cpp.txt) | 255a84115036d5c324c7642d6ad7d698750906a82366d4f398618a19203aca0a |
 | [Tools/create_outline_backend_assets.py](/generated/source/Tools/create_outline_backend_assets.py.txt) | 86f5dafd678f755c7c33afd67d2d1ef4456a48d4708259973d177f891819f698 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPREyeParameters.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPREyeParameters.h.txt) | 98ce6a204c9876c4098873040d4998e73f7e592ab32bc86f8f27303d10dedbdb |
+| [Documentation/Eye/EyeParameters.v1.md](/generated/source/Documentation/Eye/EyeParameters.v1.md.txt) | 1f7194e5296c3c1e3d2d950a303a832f82bce3273ee95a84325fb36f38e88daf |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeParameters.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeParameters.cpp.txt) | fa801020c3957a9ea65c6786516900e07030ddb9825ecdbbd920a802373c646e |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeBinding.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeBinding.cpp.txt) | 6dbcc52e59aa5d37a176aab8e5dd7f16e5865c7094c9a81b7b18ccd5cb5b15ab |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeMaterial.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeMaterial.cpp.txt) | f1e87d0115ec978473f6e0dc781c64059ddf7b284d40644af63a8de515c8524f |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingEye.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingEye.cpp.txt) | 9d29e4dd2493cf13b98c4b49ee8d49e787018348ac2c3c03cd037fa688a1cf76 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeMaterialBuilder.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeMaterialBuilder.cpp.txt) | a41eb895af03de030c00c9516652a9450c410ac30efb175d8e21f2c639b96383 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp.txt) | 69fbc5a8ab42a70f3daa17e755ba1ffcc914b04e630c45d2086be6d2d91903ee |
+| [Tools/Eye/EyeOptics.hlsl](/generated/source/Tools/Eye/EyeOptics.hlsl.txt) | 95ff9b1a18b6dd986be70a0847c0e4a478bc40a6d5f2fe496c4d6fe214cbbd61 |
+| [Tools/Eye/create_eye_appearance.py](/generated/source/Tools/Eye/create_eye_appearance.py.txt) | d46ce245cf6ed53cf26d87ded045520d64dcca5bc24419f385846db8f53f4391 |
+| [Tools/Eye/verify_eye_optics.py](/generated/source/Tools/Eye/verify_eye_optics.py.txt) | 60d49f95baeb723ac0b582a358165f82c5d835112562d12f6fc192678e1312b6 |
 | [Documentation/ToonLight/ToonBackendContract.v1.json](/generated/source/Documentation/ToonLight/ToonBackendContract.v1.json) | 35156a8f055c7d4d423efb53cec4ea010b6e1f7274d2b303c8dc5ff36b5a65a9 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRToonParameters.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRToonParameters.h.txt) | 695c5e9f5e36872028ae651d8c15e2e5de8f4ec2f844aaf0fbcaf6cebed42e1d |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRToonParameters.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRToonParameters.cpp.txt) | 1474b42af0e753e732ec9840d6cac9c3deb8443ba3d19a03a8e26efc84435260 |
@@ -105,7 +191,7 @@
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRRimParameters.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRRimParameters.h.txt) | 3cd8651d209d257651f1c1e5200d739bfb4078da8f7e807821af727c8a2159da |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRRimParameters.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRRimParameters.cpp.txt) | 93fc05aafe2d781cb4c163efc2d1d9819475b76c19389abd69f45fb845c1ea3d |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimContractTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimContractTests.cpp.txt) | 693d08e582f799523a7a51ce70c20d2d3608e595f937274c3fce012960816ae1 |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleBindingComponent.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleBindingComponent.h.txt) | 49448ddc2d90c3b659f8e6c0d8ec27a9af35407c41f4e64fbc223c9d5a57a614 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleBindingComponent.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleBindingComponent.h.txt) | 36725e0ef3e340cdc7c80d82e671af3450ea9f32c0cc54ce7b25f2b703a8ec23 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimBindingTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimBindingTests.cpp.txt) | 29c5a95e36810795e5bef578e157620717905ee7e7c74b13759df3c1ac09223b |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimRenderTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimRenderTests.cpp.txt) | 84b37db7ae88575ec7f29365f41e9f3376a382c92674d66bc4618a9f26dab6db |
 | [Tools/rim_light_contract.py](/generated/source/Tools/rim_light_contract.py.txt) | 02b1129071b3649c3e9deef375be7a76acf061ba0b33f676832592f761210f0d |
@@ -118,26 +204,26 @@
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPROutlineActorComponent.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPROutlineActorComponent.h.txt) | 548af0e13cde8d71ec9df9f3699e85a7e167d1e90edfd331aeb1050466dbff4d |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlineActorComponent.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlineActorComponent.cpp.txt) | f58a6d19bd69581f0ca7dceddba2205e5b64436c3c89777d064c2e943ea26ba5 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlineComponent.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlineComponent.cpp.txt) | b75428432a5a2d5446d4791ab958f5e87415b49de6929b4076051c8af42ca721 |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRSemanticTypes.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRSemanticTypes.h.txt) | cdb7a49ad461b36d43ac8c0c0e4e683dfdb562dbd4f428853b71ed63437bfb42 |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleProfile.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleProfile.h.txt) | a6fd531cbc75bd447c3f38147eda9c98d0284e65b70f99df4d0e31ea67fc5ed6 |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleProfile.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleProfile.cpp.txt) | 9b6c696ea64054ffbbeb09e94707331cffc15d5fa56a330d5d1fc5ba57e06128 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRSemanticTypes.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRSemanticTypes.h.txt) | 6483b2893a6112d9cfd3fabd4973aa87a04ca7184853eb3fb00792a3aa5e50d1 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleProfile.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleProfile.h.txt) | 192112f14728834cf7944f418fdd274a169babff4e8dcedd287c35c3d3ceafcf |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleProfile.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleProfile.cpp.txt) | c76913eddcfb74f6093a76541f29aa9d818a4de7fb93378c2a0fe29ce06b7e4d |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRStyleProfileTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRStyleProfileTests.cpp.txt) | 198e45275cd6bd493fa4bc6954d4a82719cb2b3346ab7109d7dc33a10dce082a |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimProfileBindingTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimProfileBindingTests.cpp.txt) | 1083b43321c3e22e82ddd09a7b06b76810ddc09c254faa89a8b17f4d1d1bb6fd |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorOptions.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorOptions.h.txt) | e7292904efb4d8e4be8f8bcddf6cb1a99ceab78a994888d990f7abdfc0bbc641 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorUI.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorUI.h.txt) | 93def84c8cfc5b5aaffe1848c72a7b72f300c40b68a8b58ed193c959511efa04 |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.h.txt) | a2ccf65f6d5dc1cf7f56ff1a2aff2395253cddab416463644fcbdd4e807f967e |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.cpp.txt) | 96328cc3ce0b706c017898ed1cef5d015981be852859629910de1cd4f1017831 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.h.txt) | 84b57ec115d49a2b738252403cedc976ba186b04edd4e4f5659d2a253c75ae81 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.cpp.txt) | 49cd7ceb9efb91f670705bd36c653779e31843f8793eff612f68e0688dd3eef2 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimOriginalMaterialTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimOriginalMaterialTests.cpp.txt) | c6069fa428413d5178c2e4c71c5e7b8114191e97afece4861f434305005ae945 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorUI.cpp.txt) | 674c9f074256f7915cbb91e66e1b3c48082ff3f79eb462b3f69be8f0a24de074 |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRCharacterPreview.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRCharacterPreview.h.txt) | 68f97925d5ad3244899aceaa77413c625c95a01facd1d56633d0d844dee0e5e4 |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRModulationEditorLibrary.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRModulationEditorLibrary.cpp.txt) | b7c93a0e340ad87939aaf875399f67ed398c29ccf9cdaf2db0093f55dd4f533c |
-| [Plugins/PrincipledNPR/Source/NPREditor/Public/NPRModulationEditorLibrary.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Public/NPRModulationEditorLibrary.h.txt) | 680e9716c728f8f5d5067f51face875b90fe6bc7abf0eeb898a4d4aa7d76319a |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRCharacterPreview.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRCharacterPreview.h.txt) | 38c626531c6aa3843f2103369cbf406cf823c6a3620bcdea43d071d870d359a9 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRModulationEditorLibrary.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRModulationEditorLibrary.cpp.txt) | 908456e4c1b3d42355d7e3ac38a1b8107bb66ddc35bb6b2e7ab73f554d317d31 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Public/NPRModulationEditorLibrary.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Public/NPRModulationEditorLibrary.h.txt) | 830f9ed12849b0f82a66cf22c797778f66728b22180bfc143d1419e2bb1ac832 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimPreviewRenderTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimPreviewRenderTests.cpp.txt) | 04297992750969ed65bb9a4cd9db2ef63611bc3f705fe738d76e2a5d7194c3c9 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.h.txt) | f2d5378ab22edd7c085ff7be14a96d3b158e6fd22500de28cfefe68f0b6788d2 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRMaterialProfile.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRMaterialProfile.h.txt) | 4511f38960172db868d685c820f2609297fd4af98663c290b12d8add82e81f8b |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRBackendStylePackage.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRBackendStylePackage.h.txt) | 75d5858d802fa4aa0e89cc7155f393bb6363c5a6811ddadec51a5376fee73da3 |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingComponent.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingComponent.cpp.txt) | dd9fda7799da82e2a52f2c75b11e889f6723d5d2b35e7ded0b8f78314bb6a81e |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.cpp.txt) | b919e3821d36e639a1e54b7b4c53e9fc8d6a1ee35161b59c56f52bed23eb2832 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingComponent.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingComponent.cpp.txt) | 7312dac40e185953d781600e6fe25afc7af84efdecc0d88d83092112364a7827 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.cpp.txt) | 3e42d83e44888a75df6f52125fd4ece3a3cdd1ebe5459bf0523309ba8b735097 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorLibrary.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorLibrary.cpp.txt) | 191f98e0982b155495ce803c6454bab26f8b7aa8442961f4482c184027a5624f |
 
 ## Surface Backend 输入

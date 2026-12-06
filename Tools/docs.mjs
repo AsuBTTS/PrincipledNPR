@@ -12,10 +12,21 @@ const esc = v => String(v ?? '未声明').replaceAll('|','&#124;').replaceAll('<
 const code = v => '`' + esc(v) + '`'
 const contractPath = 'Documentation/Schemas/NPRParameterContract.v1.json'
 const headerPath = 'Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPROutlinePreset.h'
+const eyeHeaderPath = 'Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPREyeParameters.h'
 const cppPath = 'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlinePreset.cpp'
 const builderPath = 'Tools/create_outline_backend_assets.py'
 const contract = json(contractPath)
-const sourcePaths = [contractPath, headerPath, cppPath, builderPath,
+const sourcePaths = [contractPath, headerPath, cppPath, builderPath, eyeHeaderPath,
+  'Documentation/Eye/EyeParameters.v1.md',
+  'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeParameters.cpp',
+  'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeBinding.cpp',
+  'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeMaterial.cpp',
+  'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingEye.cpp',
+  'Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeMaterialBuilder.cpp',
+  'Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp',
+  'Tools/Eye/EyeOptics.hlsl',
+  'Tools/Eye/create_eye_appearance.py',
+  'Tools/Eye/verify_eye_optics.py',
   'Documentation/ToonLight/ToonBackendContract.v1.json',
   'Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRToonParameters.h',
   'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRToonParameters.cpp',
@@ -163,6 +174,93 @@ const outline=outlineRows()
 if(outline.length!==Object.keys(outlineNotes).length || outline.some(row=>!outlineNotes[row[0].split('.').at(-1)])) throw Error('Chinese Outline annotations must cover every Outline field')
 generated += '\n## Outline 强类型设置\n\n这些字段已接入独立模块；不是 JSON 语义 ID 的自动 Resolver。范围列来自 UPROPERTY，实际组合约束见 [Outline](../features/outline.md)。\n\n| C++ 字段 | 中文名称 | 类型 | 声明默认值 | 声明范围 | 编辑依赖 | 中文用途 |\n| --- | --- | --- | --- | --- | --- | --- |\n'
 for(const row of outline) { const note=outlineNotes[row[0].split('.').at(-1)]; generated+='| '+[row[0],note[0],...row.slice(1),note[1]].map(esc).join(' | ')+' |\n' }
+const eyePurposes = {
+  Bone: '使用一根现有眼骨驱动空间；空值使用组件空间。',
+  Center: '记录眼球局部中心，支持世界空间瞄准和近景定位。',
+  Forward: '明确角膜朝外方向。',
+  Up: '明确眼部竖直方向，由朝外和朝上确定第三轴。',
+  Radius: '记录真实虹膜半径，厘米，用于建立角色尺度。',
+  UVChannel: '选择与指定眼部区域对应的网格 UV。',
+  RegionCenter: '在网格纹理中标记该眼区域的中心。',
+  RegionExtent: '指定区域的半宽与半高，控制双眼分区域。',
+  bMirrorU: '翻转该眼的 U 方向及相应视线水平分量。',
+  bPhysicalLayers: '标记模型已准备真实的内层虹膜和外层角膜，允许选择 Geometry。',
+  bEnabled: '开关 Eye 外观，关闭时恢复绑定前表面。',
+  DepthMode: '选择继承、固定 UV、直线求交、近似折射、高度场或模型几何。',
+  EyeMask: '在区域内再乘指定纹理通道的遮罩。',
+  MaskChannel: '在眼部遮罩中选择 R、G、B 或 A。',
+  IrisDepth: '以虹膜半径为基准的内陷量，0 保持原采样坐标。',
+  IrisConcavity: '让虹膜中心相对边缘进一步内陷。',
+  CorneaCurvature: '以虹膜半径为基准的角膜拱高。',
+  CorneaIOR: '改变折射方向，1 对应直线。',
+  MaxOffset: '按虹膜直径限制采样偏移。',
+  GrazingFade: '让近侧视采样逐渐回到有效范围。',
+  DepthMap: '用选定通道描述 POM 向内的相对深度。',
+  DepthMapChannel: '选择打包高度图的 R、G、B 或 A 通道，默认 R。',
+  POMMinSteps: '指定朝向镜头时深度场搜索的最少步数。',
+  POMMaxSteps: '指定侧视深度场搜索的最多步数。',
+  IrisTexture: '在内层交点读取的虹膜颜色。',
+  IrisMask: '在同一交点读取的虹膜覆盖率。',
+  IrisCenter: '指定虹膜在颜色与数据纹理图集中的中心。',
+  IrisExtent: '指定图集的半宽和半高。',
+  IrisScale: '调节虹膜覆盖范围。',
+  IrisTint: '在场景线性空间乘以虹膜颜色。',
+  IrisBrightness: '统一缩放虹膜的输出亮度。',
+  IrisContrast: '围绕中值改变虹膜纹理的对比。',
+  GradientColor: '定义虹膜纵向渐变的目标色。',
+  GradientStrength: '控制纵向渐变贡献。',
+  LimbusColor: '指定虹膜外缘环的颜色。',
+  LimbusWidth: '控制虹膜外缘环的宽度。',
+  LimbusSoftness: '控制外缘环的柔和过渡。',
+  PupilMode: '选择烘焙瞳孔、程序椭圆和自定义遮罩。',
+  PupilMask: '用独立纹理定义瞳孔形状。',
+  PupilRadius: '按虹膜半径控制程序瞳孔的大小。',
+  PupilAspect: '改变椭圆瞳孔的宽高比。',
+  PupilColor: '给可分离的瞳孔着色。',
+  PupilSoftness: '控制程序瞳孔边缘的柔度。',
+  CorneaRoughness: '改变受光角膜的镜面光斑宽度。',
+  CorneaSpecular: '控制受光角膜的镜面贡献。',
+  CorneaNormal: '提供独立角膜法线纹理。',
+  bHighlightEnabled: '开关艺术高光的贡献。',
+  HighlightMode: '指定固定、随视角或场景受光的光斑路径。',
+  HighlightTexture: '为光斑提供纹理颜色。',
+  HighlightMask: '限制光斑纹理的形状。',
+  HighlightColor: '独立调整光斑的线性 RGB。',
+  HighlightStrength: '控制主光斑的强度。',
+  HighlightPosition: '指定光斑在外层眼部 UV 的位置。',
+  HighlightSize: '用 UV 半宽及半高指定光斑大小。',
+  HighlightRotation: '在外层眼部 UV 上旋转光斑。',
+  HighlightSoftness: '控制程序光斑边缘的软硬。',
+  HighlightDepthOffset: '增加独立的艺术化视差。',
+  AdditionalHighlight: '控制第二个光斑的贡献。',
+  ScleraTint: '给虹膜外的眼白染色。',
+  ScleraShade: '独立乘暗眼白。',
+  LidMask: '提供眼睑附近的覆盖纹理。',
+  LidColor: '指定眼睑阴影的暗化乘色。',
+  LidStrength: '控制眼睑阴影覆盖混合权重。',
+  LidSoftness: '控制程序眼睑覆盖边缘的过渡。',
+  LidOffset: '偏移程序眼睑阴影覆盖位置。',
+  LightingInfluence: '改变受光表面颜色与独立发光颜色的分配。',
+  EmissionColor: '指定虹膜额外发光颜色。',
+  EmissionStrength: '在场景线性空间缩放虹膜额外发光。',
+}
+const eyeStructs = [...read(eyeHeaderPath).matchAll(/struct NPRRUNTIME_API (FNPREyeFrame|FNPREyeParameters)\s*\{([\s\S]*?)\n\};/g)]
+if (eyeStructs.length !== 2) throw Error('Eye struct parser needs review')
+const parsedEyeFields = new Set()
+generated += '\n## Eye 强类型设置\n\nEye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。表内范围来自声明，额外资源和后端约束见 [Eye 参数契约](../developer/eye-parameters.md)。\n\n| C++ 字段 | 中文名称 | 类型 | 声明默认值 | 声明范围 | 编辑依赖 | 中文用途 |\n| --- | --- | --- | --- | --- | --- | --- |\n'
+for (const [,structName,body] of eyeStructs) {
+  const declarations = [...body.matchAll(/UPROPERTY\(([\s\S]*?)\)\s*([\w:<>]+)\s+(\w+)\s*=\s*([^;]+);/g)]
+  if (declarations.length !== (body.match(/UPROPERTY\(/g)||[]).length) throw Error('Unparsed Eye UPROPERTY: '+structName)
+  for (const [,meta,type,field,initial] of declarations) {
+    const value = key => meta.match(new RegExp(key+'\\s*=\\s*"([^"]*)"'))?.[1]
+    if (!value('DisplayName') || !eyePurposes[field]) throw Error('Missing Eye parameter annotation: '+field)
+    parsedEyeFields.add(field)
+    const declaredRange = [value('ClampMin'),value('ClampMax')].some(Boolean)
+      ? '['+(value('ClampMin')??'未声明')+', '+(value('ClampMax')??'未声明')+']' : '见 Validate / 类型约束'
+    generated += '| '+[structName+'.'+field,value('DisplayName'),type,initial.trim(),declaredRange,value('EditCondition')??'—',eyePurposes[field]].map(esc).join(' | ')+' |\n'
+  }
+}
+if (parsedEyeFields.size !== Object.keys(eyePurposes).length) throw Error('Stale Eye parameter annotation')
 generated+='\n## S58 候选映射\n\n实现与验证按参数分别记录。Toon Light 已接入五个 Generic 参数，其他专用能力仍保留原状态，见 [Toon Light](../features/toon-shading.md)。`Exact` 只用于列出的条件和范围，`Approximate` 表示近似对应，`Unsupported` 表示当前接口不支持；`Partial` 仅表示限定条件已验证。原始条件保留在最后一列供开发核对。\n\n| 语义 ID | 中文说明 | 目标 | 对应程度 / 范围 | 实现 / 验证 | 原始条件 |\n| --- | --- | --- | --- | --- | --- |\n'
 if(Object.keys(mappingNotes).length!==contract.backends.S58.mappingEntries.length || contract.backends.S58.mappingEntries.some(m=>!mappingNotes[m.semanticId])) throw Error('Chinese mapping annotations must cover every S58 mapping entry')
 for(const m of contract.backends.S58.mappingEntries) {
@@ -192,7 +290,12 @@ const documentationPages = [
  ['Documentation/MatCap/使用说明与实现.md', 'docs/features/matcap.md'],
  ['Documentation/MatCap/Validation.md', 'docs/reference/matcap-validation.md'],
  ['Documentation/MatCap/Research/Phase1.md', 'docs/research/matcap-phase1.md'],
- ['Documentation/MatCap/MaterialFunction.md', 'docs/features/matcap-material-function.md']
+ ['Documentation/MatCap/MaterialFunction.md', 'docs/features/matcap-material-function.md'],
+ ['Documentation/Eye/Implementation.md', 'docs/features/eye.md'],
+ ['Documentation/Eye/EyeParameters.v1.md', 'docs/developer/eye-parameters.md'],
+ ['Documentation/Eye/Validation/OpticsProbe.md', 'docs/reference/eye-optics.md'],
+ ['Documentation/Eye/Validation/Demo.md', 'docs/reference/eye-demo.md'],
+ ['Documentation/Eye/Validation/Integration.md', 'docs/reference/eye-integration.md']
 ]
 const toPosix = p => p.split(path.sep).join('/')
 const localLinks = /\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g
@@ -204,7 +307,7 @@ function websiteLink(url, source, page) {
  if (!fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) throw Error(`${source}: Missing local file ${url}`)
  const view = documentationPages.find(([original]) => original === projectPath)
  if (view) return toPosix(path.relative(path.dirname(path.join(root,page)),path.join(root,view[1])))+suffix
- if (projectPath.startsWith('Documentation/')) return '/generated/source/'+assetPath(projectPath)+suffix
+ if (projectPath.startsWith('Documentation/') || sourcePaths.includes(projectPath)) return '/generated/source/'+assetPath(projectPath)+suffix
  if (projectPath.startsWith('docs/public/')) return '/'+projectPath.slice('docs/public/'.length)+suffix
  if (projectPath.startsWith('docs/')) return toPosix(path.relative(path.dirname(path.join(root,page)),absolute))+suffix
  throw Error(`${source}: Website link needs an explicit offline source mapping: ${url}`)
@@ -228,6 +331,12 @@ else if(!fs.existsSync(path.join(root,target)) || read(target)!==generated) thro
 
 // Recreate a small set of original evidence/source files for offline static hosting.
 const resources=[...sourcePaths,
+ 'Documentation/Eye/Validation/OpticsProbe/Readback.json',
+ 'Documentation/Eye/Validation/OpticsProbe/Comparison.png',
+ 'Documentation/Eye/Validation/Demo/EyeDemoReadback.json',
+ 'Documentation/Eye/Validation/Demo/GeometryComparison.png',
+ 'Documentation/Eye/Validation/Integration/Automation.json',
+ 'Documentation/Eye/Validation/Integration/Workspace.png',
  ...files(path.join(root,'Documentation/ToonLight')).map(p=>toPosix(path.relative(root,p))),
  ...files(path.join(root,'Documentation/MatCap')).map(p=>toPosix(path.relative(root,p))),
  ...files(path.join(root,'Documentation/Research')).map(p=>toPosix(path.relative(root,p))),
