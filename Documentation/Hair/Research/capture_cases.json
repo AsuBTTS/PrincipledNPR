@@ -1,0 +1,184 @@
+[
+  {
+    "name": "Base"
+  },
+  {
+    "name": "YawMinus45",
+    "yaw": -45
+  },
+  {
+    "name": "YawPlus45",
+    "yaw": 45
+  },
+  {
+    "name": "YawPlus120",
+    "yaw": 120
+  },
+  {
+    "name": "Elevated",
+    "pitch": 25
+  },
+  {
+    "name": "LightSide",
+    "light_yaw_delta": 90
+  },
+  {
+    "name": "LightBack",
+    "light_yaw_delta": 180
+  },
+  {
+    "name": "LightLow",
+    "light_pitch": -5
+  },
+  {
+    "name": "KKOff",
+    "hair": {
+      "KK_Strengh": 0
+    }
+  },
+  {
+    "name": "KKOffBack",
+    "light_yaw_delta": 180,
+    "hair": {
+      "KK_Strengh": 0
+    }
+  },
+  {
+    "name": "MatCapOff",
+    "hair": {
+      "Matcap_Color": {
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "MatCapOffYaw",
+    "yaw": 45,
+    "hair": {
+      "Matcap_Color": {
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "TextureNormalStrengthZero",
+    "hair": {
+      "TexNormal_Strengh": 0
+    }
+  },
+  {
+    "name": "CameraNormalOff",
+    "hair": {
+      "CameraNormal_Strengh": 0
+    }
+  },
+  {
+    "name": "HNFlat",
+    "hair": {
+      "T_Normal_HN": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "name": "PFlat",
+    "hair": {
+      "T_Hair_P": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  {
+    "name": "DFlat",
+    "hair": {
+      "T_Base_Color": [
+        0.5,
+        0.5,
+        0.5,
+        1
+      ]
+    }
+  },
+  {
+    "name": "AOColorNeutral",
+    "hair": {
+      "AO_Color": {
+        "rgba": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "name": "ShiftFlat",
+    "hair": {
+      "ShiftTex": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  {
+    "name": "ShadowOff",
+    "shadow": {
+      "Opacity": 0,
+      "OpacityEm": 0
+    }
+  },
+  {
+    "name": "EngineDirectOff",
+    "flags_off": [
+      "DirectLighting"
+    ]
+  },
+  {
+    "name": "EmissiveScaleZero",
+    "hair": {
+      "MSRE": {
+        "rgba": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "DefaultLitGeometry",
+    "replace": "/Engine/EngineMaterials/DefaultMaterial"
+  },
+  {
+    "name": "ChildSameGeometry",
+    "replace": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair_Inst"
+  },
+  {
+    "name": "ChildYaw45",
+    "yaw": 45,
+    "replace": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair_Inst"
+  },
+  {
+    "name": "BaseRepeat"
+  }
+]

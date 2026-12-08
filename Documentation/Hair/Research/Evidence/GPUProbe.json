@@ -1,0 +1,230 @@
+{
+  "renderer": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+  "opengl": "3.3.0 - Build 32.0.101.7088",
+  "resolution": [
+    272,
+    224
+  ],
+  "cases": {
+    "Base": {
+      "uniforms": {
+        "geometry": 0,
+        "uv_mode": 0,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "17c701c183816d802fc3dc8e710c873f756717ead9c6dc88b1fc22045bae2360"
+    },
+    "View45": {
+      "uniforms": {
+        "geometry": 0,
+        "uv_mode": 0,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 45,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "0429c3746a573605324abf7339c3f6f6ef2902978ca8c442b11a6900d3f99017"
+    },
+    "Light70": {
+      "uniforms": {
+        "geometry": 0,
+        "uv_mode": 0,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 70,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "5cb980c6af9be1974fc7b5354207cd03e59a61208038cd0f02e8f0dca9761edf"
+    },
+    "BackLight": {
+      "uniforms": {
+        "geometry": 0,
+        "uv_mode": 0,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 160,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "e4a26b01ee15a737e5e30e2d446d33bf49705177c1e210a043de050d20df104a"
+    },
+    "BackNoTransmission": {
+      "uniforms": {
+        "geometry": 0,
+        "uv_mode": 0,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 0,
+        "view_angle": 0,
+        "light_angle": 160,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "aa869773db4ec2730c2008c68b5fce731210af8781d687642df83a63571f4dcf"
+    },
+    "ArtOnly": {
+      "uniforms": {
+        "geometry": 0,
+        "uv_mode": 0,
+        "layers": 0,
+        "art": 1,
+        "matcap": 0,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "d6ed0be396f6030d3958825f7ca813c9998014b4a3c1821cf7cf83dab3f31ade"
+    },
+    "MatCapOnly": {
+      "uniforms": {
+        "geometry": 0,
+        "uv_mode": 0,
+        "layers": 0,
+        "art": 0,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "9189222f436e3e60e2fc904c3b9d5fd720453241e7ebef56e06fad7fcb6e993c"
+    },
+    "OneLayer": {
+      "uniforms": {
+        "geometry": 0,
+        "uv_mode": 0,
+        "layers": 1,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "b4f61112b1e75d2489f60f991c67eb2f8fe9a4598eec3492904d36e935e8758f"
+    },
+    "TwoLayers": {
+      "uniforms": {
+        "geometry": 0,
+        "uv_mode": 0,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "2fd2b2217186badb1b420f41c883977b00532be2da8595448ea3a8201c096aa0"
+    },
+    "RibbonBase": {
+      "uniforms": {
+        "geometry": 1,
+        "uv_mode": 0,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "a940ffdb4391182daa494b3f5c7b97091d2a1f997bc2d2f4c9bece7c827efa25"
+    },
+    "RibbonUV70": {
+      "uniforms": {
+        "geometry": 1,
+        "uv_mode": 1,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "cb196b812d857fdfd4ed860dab0819754ae99ec3205b12632054fa94f87b14a7"
+    },
+    "RibbonFlow70": {
+      "uniforms": {
+        "geometry": 1,
+        "uv_mode": 2,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "53c23cf0305282e35875a0eb0110a0d4902a3d398cd23702780bebfa0dca583a"
+    },
+    "RibbonMirroredFlow": {
+      "uniforms": {
+        "geometry": 1,
+        "uv_mode": 3,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "240ee7eeb7cecc4ff8c42b8be3dbe96dd050a64027012cf7197285df03f740f4"
+    },
+    "RibbonBack": {
+      "uniforms": {
+        "geometry": 1,
+        "uv_mode": 0,
+        "layers": 2,
+        "art": 1,
+        "matcap": 1,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 160,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "64d11839ea2bd6116a2c7b70cefeea08c954f5ce99d6e2c07c57f3c611997a4a"
+    },
+    "RibbonNoMatCap": {
+      "uniforms": {
+        "geometry": 1,
+        "uv_mode": 0,
+        "layers": 2,
+        "art": 1,
+        "matcap": 0,
+        "transmission": 1,
+        "view_angle": 0,
+        "light_angle": 0,
+        "rotation": 70
+      },
+      "rgb_sha256_bottom_up": "4094b2e73a91f955495d2bad439825bb30e6e88d1741fb3e049e72b2f1cba3e4"
+    }
+  },
+  "rgb_mean_absolute_delta_8bit": {
+    "Base/View45": 5.41646,
+    "Base/Light70": 12.04314,
+    "BackLight/BackNoTransmission": 6.68075,
+    "OneLayer/TwoLayers": 2.76491,
+    "RibbonBase/RibbonUV70": 10.9366,
+    "RibbonBase/RibbonFlow70": 0.02926,
+    "RibbonBase/RibbonMirroredFlow": 0.02302,
+    "RibbonBase/RibbonNoMatCap": 3.77404
+  }
+}

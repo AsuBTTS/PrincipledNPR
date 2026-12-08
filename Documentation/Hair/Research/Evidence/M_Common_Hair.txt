@@ -1,0 +1,1207 @@
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair CLASS Material
+  ShadingModels=(ShadingModelField=1)
+  OpacityMaskClipValue=0.001000
+  bTangentSpaceNormal=True
+  ROOT_OUTPUT 33 -> /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialAttributeLayers_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialAttributeLayers_0 CLASS MaterialExpressionMaterialAttributeLayers
+  DefaultLayers=(EditorOnly=(LayerStates=(True),LayerNames=(NSLOCTEXT("MaterialExpression", "Background", "Background")),RestrictToLayerRelatives=(False),LayerGuids=(00000002000000000000000000000000),LayerLinkStates=(NotFromParent)),Layers=(None))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialAttributeLayers_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSetMaterialAttributes_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSetMaterialAttributes_0 CLASS MaterialExpressionSetMaterialAttributes
+  AttributeSetTypes=(69B8D33616ED4D499AA497292F050F7A,57C3A1617F064296B00B24A5A496F34C,9FDAB39925564CC98CD2D572C12C8FED,D1DD967C4CAD47D39E6346FB08ECF210,B769B54DD08D4440ABC21BA6CD27D0E2,0FA2821A200F4A4AB719B789C1259C64,F905F895D5814314916D24348C40CE9E)
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSetMaterialAttributes_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSetMaterialAttributes_0.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_0[1]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSetMaterialAttributes_0.3 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_0[2]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSetMaterialAttributes_0.4 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_0[3]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSetMaterialAttributes_0.5 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_12[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSetMaterialAttributes_0.6 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSetMaterialAttributes_0.7 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_1 CLASS MaterialExpressionTextureSampleParameter2D
+  ParameterName=T_Base_Color
+  Group=1.BaseColor
+  ConstMipValue=-1
+  Texture=/Script/Engine.Texture2D'/InterchangeAssets/gltf/Textures/T_White_Linear.T_White_Linear'
+  SamplerType=SAMPLERTYPE_LinearColor
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_1 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_1'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_3'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_1 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=1.000000)
+  ParameterName=BaseColor
+  Group=1.BaseColor
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_0 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_1'",InputName="In")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap CLASS MaterialFunction
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionFunctionOutput_0 CLASS MaterialExpressionFunctionOutput
+  OutputName=Result
+  A=(Expression="/Script/Engine.MaterialExpressionCustom'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionCustom_1'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionFunctionOutput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionCustom_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=In
+  InputType=FunctionInput_Vector3
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionCustom_0 CLASS MaterialExpressionCustom
+  Code=return 1;
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionMultiply_0 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionCustom'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionCustom_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionFunctionInput_0'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionMultiply_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionCustom_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionMultiply_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionFunctionInput_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionCustom_1 CLASS MaterialExpressionCustom
+  Code=return FilmToneMapInverse(Input);
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionCustom_1.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.MF_Tonemap:MaterialExpressionMultiply_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_0 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_0'")
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_0.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_0 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=TonemapInverse
+  Group=1.BaseColor
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_0 CLASS MaterialExpressionReroute
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_4 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=BaseColor_Power
+  Group=1.BaseColor
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_0 CLASS MaterialExpressionPower
+  ConstExponent=2.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_2 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_1 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_1'",OutputIndex=4,InputName="Mask_Input",Mask=1,MaskA=1)),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_1'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_2'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(OutputIndex=-1,InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_1[4]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_1.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_2[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped CLASS MaterialFunction
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionOutput_0 CLASS MaterialExpressionFunctionOutput
+  OutputName=Result
+  A=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionOutput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=Mask_Input
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_0 CLASS MaterialExpressionConstant
+  R=1.000000
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0 CLASS MaterialExpressionDivide
+  A=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1'")
+  ConstA=1.000000
+  ConstB=2.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1 CLASS MaterialExpressionFunctionInput
+  InputName=Smooth
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2 CLASS MaterialExpressionFunctionInput
+  InputName=Offset
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_1 CLASS MaterialExpressionConstant
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0 CLASS MaterialExpressionSubtract
+  A=(Expression="/Script/Engine.MaterialExpressionDivide'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2'")
+  ConstA=1.000000
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_3 CLASS MaterialExpressionFunctionInput
+  InputName=Strengh
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_3.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_2[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_2 CLASS MaterialExpressionConstant
+  R=1.000000
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5 CLASS MaterialExpressionLinearInterpolate
+  A=()
+  B=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0'")
+  ConstA=1.000000
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5.2 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_1 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=BaseOpacity_Smooth
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_2 CLASS MaterialExpressionScalarParameter
+  ParameterName=BaseOpacity_Offset
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_0 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=BaseOpacity
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_0 CLASS MaterialExpressionCameraVectorWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSkyAtmosphereLightDirection_0 CLASS MaterialExpressionSkyAtmosphereLightDirection
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_0 CLASS MaterialExpressionTransform
+  TransformSourceType=TRANSFORMSOURCE_World
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_2 CLASS MaterialExpressionTransform
+  TransformSourceType=TRANSFORMSOURCE_World
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSkyAtmosphereLightDirection_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_2 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals'
+  FunctionInputs=((ExpressionInputId=471965E548C55D27E606D3832C490AD3,Input=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_4'",InputName="BaseNormal")),(ExpressionInputId=7E2E487F49DE5A67E3A1EFA3FD83D041,Input=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_5'",InputName="AdditionalNormal")))
+  FunctionOutputs=((ExpressionOutputId=E2F3EA0E41E2637BBAA2A4A0FEF38E6A,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_4[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_2.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_5[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals CLASS MaterialFunction
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionFunctionOutput_1 CLASS MaterialExpressionFunctionOutput
+  OutputName=Result
+  A=(Expression="/Script/Engine.MaterialExpressionNormalize'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionNormalize_0'")
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionFunctionOutput_1.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionNormalize_0[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=BaseNormal
+  InputType=FunctionInput_Vector3
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionFunctionInput_2 CLASS MaterialExpressionFunctionInput
+  InputName=AdditionalNormal
+  InputType=FunctionInput_Vector3
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_6 CLASS MaterialExpressionComponentMask
+  R=True
+  G=True
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_6.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionFunctionInput_0[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_7 CLASS MaterialExpressionComponentMask
+  B=True
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_7.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionFunctionInput_0[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_8 CLASS MaterialExpressionComponentMask
+  R=True
+  G=True
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_8.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionFunctionInput_2[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_9 CLASS MaterialExpressionComponentMask
+  B=True
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_9.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionFunctionInput_2[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAdd_4 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionComponentMask'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_7'")
+  B=()
+  ConstB=1.000000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAdd_4.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_7[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_2 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionComponentMask'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_6'")
+  B=(Expression="/Script/Engine.MaterialExpressionAdd'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAdd_4'")
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_2.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_6[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_2.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAdd_4[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionDotProduct_1 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_2'")
+  B=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_3'")
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionDotProduct_1.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_2[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionDotProduct_1.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_3[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_3 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionComponentMask'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_9'")
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_3.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_0[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_3.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_9[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_0 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionComponentMask'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_8'")
+  B=()
+  ConstB=-1.000000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_0.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionComponentMask_8[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_1 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionAdd'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAdd_4'")
+  B=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_3'")
+  ConstB=1.000000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_1.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAdd_4[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_1.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_3[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_2 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_2'")
+  B=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionDotProduct_1'")
+  ConstB=1.000000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_2.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionAppendVector_2[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_2.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionDotProduct_1[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionSubtract_1 CLASS MaterialExpressionSubtract
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_2'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_1'")
+  ConstA=1.000000
+  ConstB=1.000000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionSubtract_1.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_2[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionSubtract_1.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionMultiply_1[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionNormalize_0 CLASS MaterialExpressionNormalize
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionNormalize_0.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals:MaterialExpressionSubtract_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_3 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals.BlendAngleCorrectedNormals'
+  FunctionInputs=((ExpressionInputId=471965E548C55D27E606D3832C490AD3,Input=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_6'",InputName="BaseNormal")),(ExpressionInputId=7E2E487F49DE5A67E3A1EFA3FD83D041,Input=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_2'",InputName="AdditionalNormal")))
+  FunctionOutputs=((ExpressionOutputId=E2F3EA0E41E2637BBAA2A4A0FEF38E6A,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_6[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_3.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_3 CLASS MaterialExpressionScalarParameter
+  ParameterName=CameraNormal_Strengh
+  Group=2.Normal
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_4 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal'
+  FunctionInputs=((ExpressionInputId=28AAF19044840619BEBDFC824A64C7A0,Input=(Expression="/Script/Engine.MaterialExpressionTransform'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_0'",InputName="Normal")),(ExpressionInputId=03CE862F4BD8BFCC0550048115A40E71,Input=(Expression="/Script/Engine.MaterialExpressionOneMinus'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_0'",InputName="Flatness")))
+  FunctionOutputs=((ExpressionOutputId=CF2DF7CD446736F3FF50B0A17088C5A7,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_4.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_0[0]
+/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal CLASS MaterialFunction
+/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionFunctionOutput_0 CLASS MaterialExpressionFunctionOutput
+  OutputName=Result
+  A=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionLinearInterpolate_0'")
+  INPUT /Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionFunctionOutput_0.0 <- /Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionLinearInterpolate_0[0]
+/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionFunctionInput_2 CLASS MaterialExpressionFunctionInput
+  InputName=Normal
+  InputType=FunctionInput_Vector3
+  PreviewValue=(X=0.000000,Y=0.000000,Z=1.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionLinearInterpolate_0 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionFunctionInput_2'")
+  B=(Expression="/Script/Engine.MaterialExpressionConstant3Vector'/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionConstant3Vector_0'")
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionLinearInterpolate_0.0 <- /Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionFunctionInput_2[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionLinearInterpolate_0.1 <- /Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionConstant3Vector_0[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionLinearInterpolate_0.2 <- /Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionFunctionInput_3[0]
+/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionConstant3Vector_0 CLASS MaterialExpressionConstant3Vector
+  Constant=(R=0.000000,G=0.000000,B=1.000000,A=0.000000)
+/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal:MaterialExpressionFunctionInput_3 CLASS MaterialExpressionFunctionInput
+  InputName=Flatness
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_0 CLASS MaterialExpressionOneMinus
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_5 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal'
+  FunctionInputs=((ExpressionInputId=28AAF19044840619BEBDFC824A64C7A0,Input=(Expression="/Script/Engine.MaterialExpressionTransform'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_2'",InputName="Normal")),(ExpressionInputId=03CE862F4BD8BFCC0550048115A40E71,Input=(Expression="/Script/Engine.MaterialExpressionOneMinus'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_1'",InputName="Flatness")))
+  FunctionOutputs=((ExpressionOutputId=CF2DF7CD446736F3FF50B0A17088C5A7,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_5.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_5.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_5 CLASS MaterialExpressionScalarParameter
+  ParameterName=LightNormal_Strengh
+  Group=2.Normal
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_1 CLASS MaterialExpressionOneMinus
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_1 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=Normal
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_2 CLASS MaterialExpressionTextureSampleParameter2D
+  ParameterName=T_Normal_HN
+  Group=2.Normal
+  ConstMipValue=-1
+  Texture=/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_cloth_01_N.T_actor_chen_cloth_01_N'
+  SamplerType=SAMPLERTYPE_LinearColor
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDeriveNormalZ_0 CLASS MaterialExpressionDeriveNormalZ
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDeriveNormalZ_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_4 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_2'",OutputIndex=3,Mask=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_6'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_2[3]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_4.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_6[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_6 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_2'",OutputIndex=4,Mask=1,MaskA=1)
+  B=()
+  ConstB=-1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_6.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_2[4]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_6 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=TexNormal_Strengh
+  Group=2.Normal
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_2 CLASS MaterialExpressionOneMinus
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_6[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_6 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal.FlattenNormal'
+  FunctionInputs=((ExpressionInputId=28AAF19044840619BEBDFC824A64C7A0,Input=(Expression="/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_2'",InputName="Normal")),(ExpressionInputId=03CE862F4BD8BFCC0550048115A40E71,Input=(Expression="/Script/Engine.MaterialExpressionOneMinus'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_2'",InputName="Flatness")))
+  FunctionOutputs=((ExpressionOutputId=CF2DF7CD446736F3FF50B0A17088C5A7,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_6.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_6.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_2 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=NormalMap_Base
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDeriveNormalZ_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_0 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_1'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_3 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=BaseColor
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_0 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=0.000000,G=1.000000,B=1.000000,A=1.000000)
+  ParameterName=MSRE
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_1 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_3'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_0 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionReroute'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_2'")
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_0'",OutputIndex=4,Mask=1,MaskA=1)
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_0[4]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDeriveNormalZ_1 CLASS MaterialExpressionDeriveNormalZ
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDeriveNormalZ_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_0 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionReroute'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_2'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_2 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_2'",OutputIndex=2,Mask=1,MaskG=1)
+  B=()
+  ConstB=-1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_2[2]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_4 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=NormalMap_HighLight
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDeriveNormalZ_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_1 CLASS MaterialExpressionReroute
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_2[1]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_0 CLASS MaterialExpressionTextureSampleParameter2D
+  ParameterName=T_Hair_P
+  ConstMipValue=-1
+  Texture=/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_P.T_actor_chen_hair_01_P'
+  SamplerType=SAMPLERTYPE_LinearColor
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_5 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=Font_Mask
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_5.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_6 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=AO_Mask
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_6.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_7[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_7 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_0'",OutputIndex=3,InputName="Mask_Input",Mask=1,MaskB=1)),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_7'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_8'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(OutputIndex=-1,InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_7.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_0[3]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_7.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_7[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_7.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_8[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_7 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=AO_Smooth
+  Group=3.Shadow
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_8 CLASS MaterialExpressionScalarParameter
+  ParameterName=AO_Offset
+  Group=3.Shadow
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_2 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_6'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_1 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_3'")
+  B=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_2'")
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_1.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_3 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_2'")
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_2'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_3.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_2 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)
+  ParameterName=AO_Color
+  Group=3.Shadow
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_3 CLASS MaterialExpressionOneMinus
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_0[1]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_7 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=HighLight_Mask
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_7.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_8[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_8 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_0'",OutputIndex=2,InputName="Mask_Input",Mask=1,MaskG=1)),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_9'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_10'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(OutputIndex=-1,InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_8.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_0[2]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_8.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_9[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_8.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_10[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_9 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=HighLight_Smooth
+  Group=4.Highlight
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_10 CLASS MaterialExpressionScalarParameter
+  ParameterName=HighLight_Offset
+  Group=4.Highlight
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSkyAtmosphereLightDirection_1 CLASS MaterialExpressionSkyAtmosphereLightDirection
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_0 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionSkyAtmosphereLightDirection'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSkyAtmosphereLightDirection_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_2'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSkyAtmosphereLightDirection_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPixelNormalWS_0 CLASS MaterialExpressionPixelNormalWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_9 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_0'",InputName="Mask_Input")),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_11'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_12'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(OutputIndex=-1,InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_9.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_9.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_11[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_9.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_12[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_11 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Lam_Smooth
+  Group=3.Shadow
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_12 CLASS MaterialExpressionScalarParameter
+  ParameterName=Lam_Offset
+  Group=3.Shadow
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_8 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=Lam_Mask
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_8.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_9[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_3 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_8'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_4 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_2'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_1 CLASS MaterialExpressionTransform
+  TransformSourceType=TRANSFORMSOURCE_World
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_13 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Lam_NormalMap_Strengh
+  Group=3.Shadow
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_2 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionPixelNormalWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPixelNormalWS_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionTransform'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_1'")
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPixelNormalWS_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_2.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_2.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_13[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_5 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_8'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_3 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_3'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_1'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_3.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_3.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_3 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=1.000000)
+  ParameterName=ShadowColor
+  Group=1.BaseColor
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraPositionWS_0 CLASS MaterialExpressionCameraPositionWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSubtract_1 CLASS MaterialExpressionSubtract
+  A=(Expression="/Script/Engine.MaterialExpressionCameraPositionWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraPositionWS_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionWorldPosition'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionWorldPosition_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  ConstA=1.000000
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSubtract_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraPositionWS_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSubtract_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionWorldPosition_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionWorldPosition_0 CLASS MaterialExpressionWorldPosition
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_0 CLASS MaterialExpressionNormalize
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSubtract_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionConstant3Vector_3 CLASS MaterialExpressionConstant3Vector
+  Constant=(R=0.000000,G=0.000000,B=1.000000,A=0.000000)
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_1 CLASS MaterialExpressionCrossProduct
+  A=(Expression="/Script/Engine.MaterialExpressionNormalize'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionConstant3Vector'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionConstant3Vector_3'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionConstant3Vector_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_1 CLASS MaterialExpressionNormalize
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_2 CLASS MaterialExpressionCrossProduct
+  A=(Expression="/Script/Engine.MaterialExpressionNormalize'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionNormalize'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_1'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_2.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_2 CLASS MaterialExpressionNormalize
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_3 CLASS MaterialExpressionVertexNormalWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_3 CLASS MaterialExpressionNormalize
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_3 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionNormalize'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionNormalize'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_3'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_3.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_4 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionNormalize'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_3'")
+  B=(Expression="/Script/Engine.MaterialExpressionNormalize'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_2'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_4.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_2 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_3'")
+  B=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_4'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_2.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_7 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_2'")
+  B=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_3'")
+  ConstB=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_7.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_7.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_1 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_7'")
+  B=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_5'")
+  ConstB=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_7[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_12 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=MatcapUV
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_12.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_4 CLASS MaterialExpressionTextureSampleParameter2D
+  ParameterName=Matcap_Color
+  Group=7.Matcap
+  ConstMipValue=-1
+  Texture=/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Common/Tex/MatCap/hair_s.hair_s'
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_22[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_22 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_12'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_8 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_4'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_8'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_8.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_4[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_8.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_8[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_8 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)
+  ParameterName=Matcap_Color
+  Group=7.Matcap
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_13 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=MatcapColor
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_13.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_16[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_7 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_2'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_6 CLASS MaterialExpressionTransform
+  TransformType=TRANSFORM_World
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_6.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_11[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_28 CLASS MaterialExpressionScalarParameter
+  ParameterName=MatcaoNormalMode
+  Group=7.Matcap
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_5 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionVertexNormalWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_3'")
+  B=(Expression="/Script/Engine.MaterialExpressionTransform'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_6'")
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_5.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_5.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_6[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_5.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_28[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_9 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=0.500000,G=0.500000,B=0.500000,A=0.500000)
+  ParameterName=MatcapTransorm
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_3 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_9'",OutputIndex=1,Mask=1,MaskR=1)
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_9'",OutputIndex=2,Mask=1,MaskG=1)
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_9[1]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_3.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_9[2]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_5 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_9'",OutputIndex=3,Mask=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_9'",OutputIndex=4,Mask=1,MaskA=1)
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_5.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_9[3]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_5.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_9[4]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_10 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_0'",OutputIndex=4,InputName="Mask_Input",Mask=1,MaskA=1)),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_14'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_16'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(OutputIndex=-1,InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_10.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_0[4]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_10.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_14[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_10.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_16[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_14 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Spe_Smooth
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_16 CLASS MaterialExpressionScalarParameter
+  ParameterName=Spe_Offset
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_14 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=Spe_Mask
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_14.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_10[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_9 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_14'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_10 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_5'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_11 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionNamedRerouteUsage'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_9'")
+  B=(Expression="/Script/Engine.MaterialExpressionNamedRerouteUsage'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_10'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_11.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_9[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_11.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_10[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_15 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_8'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_11'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_15.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_8[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_15.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_11[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_11 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_4'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_12 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_7'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_2 CLASS MaterialExpressionPower
+  ConstExponent=2.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_12[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_2.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_18[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_0 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_18 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Matcap_Mask_Power
+  Group=7.Matcap
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_16 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_15'")
+  B=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_0'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_16.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_15[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_16.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_13 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_3'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_14 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_13'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_0 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionNamedRerouteUsage'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_13'")
+  B=(Expression="/Script/Engine.MaterialExpressionNamedRerouteUsage'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_14'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_13[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_14[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_2 CLASS MaterialExpressionReroute
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_13[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_3 CLASS MaterialExpressionCrossProduct
+  A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_10'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_10[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_3.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_7 CLASS MaterialExpressionTransform
+  TransformSourceType=TRANSFORMSOURCE_World
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_7.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_5 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionTransform'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_8'")
+  B=(Expression="/Script/Engine.MaterialExpressionNormalize'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_4'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_5.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_8[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_5.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_2 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionCrossProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_3'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_18'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_2.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_18[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_18 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_28'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_18.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_18.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_28[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_8 CLASS MaterialExpressionTransform
+  TransformType=TRANSFORM_World
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_8.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_3 CLASS MaterialExpressionCameraVectorWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_3 CLASS MaterialExpressionPower
+  ConstExponent=2.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSquareRoot_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_3.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_19[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_19 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_5'")
+  B=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_5'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_19.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_5[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_19.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_5 CLASS MaterialExpressionOneMinus
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_5.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_19[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSquareRoot_1 CLASS MaterialExpressionSquareRoot
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSquareRoot_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_19 CLASS MaterialExpressionScalarParameter
+  DefaultValue=200.000000
+  ParameterName=KK_Spe_power
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_16 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=KK Specular
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_16.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_27[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSmoothStep_0 CLASS MaterialExpressionSmoothStep
+  ConstMin=0.010000
+  ConstMax=0.050000
+  Desc=上部截断
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSmoothStep_0.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_6[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_6 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionTransform'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_9'")
+  B=(Expression="/Script/Engine.MaterialExpressionCameraVectorWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_4'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_6.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_9[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_6.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_9 CLASS MaterialExpressionTransform
+  TransformType=TRANSFORM_World
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_9.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_4 CLASS MaterialExpressionCameraVectorWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_3 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionCrossProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_3'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_23'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCrossProduct_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_3.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_23[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_23 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_23'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_23.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_23.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_23[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_10 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_10.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_27 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_25'")
+  B=(Expression="/Script/Engine.MaterialExpressionReroute'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_3'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_27.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_25[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_27.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_23 CLASS MaterialExpressionScalarParameter
+  DefaultValue=0.500000
+  ParameterName=KK_Spe_Upper_Limit
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_1 CLASS MaterialExpressionVertexNormalWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_24 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_16'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_25 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_10'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_35'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_25.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_10[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_25.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_35[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_26 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_5'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_27 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_7'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_26 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionNamedRerouteUsage'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_26'")
+  B=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_1'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_26.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_26[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_26.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_4 CLASS MaterialExpressionPower
+  ConstExponent=2.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_27[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_4.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_25[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_25 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=KK_Spe_Mask_Power
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_1 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionPower_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_5 CLASS MaterialExpressionCameraVectorWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_7 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionCameraVectorWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_5'")
+  B=(Expression="/Script/Engine.MaterialExpressionVertexNormalWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_2'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_7.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_5[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_7.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_2 CLASS MaterialExpressionVertexNormalWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_28 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_4'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_27 CLASS MaterialExpressionScalarParameter
+  ParameterName=KK_Spe_Normal_Mode
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_11 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_7'",InputName="Mask_Input")),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_29'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_30'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_11.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_7[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_11.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_29[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_11.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_30[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_29 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Shift_RimSmooth
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_30 CLASS MaterialExpressionScalarParameter
+  ParameterName=Shift_RimOffset
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_28 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionTextureSampleParameter2D'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_3'",OutputIndex=1,Mask=1,MaskR=1)
+  B=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_11'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_28.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_3[1]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_28.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_11[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_4 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionCameraVectorWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_3'")
+  B=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_4'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_4.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_4 CLASS MaterialExpressionNormalize
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNormalize_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_7 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)
+  ParameterName=KK_Spe_Camera_Offset
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureCoordinate_0 CLASS MaterialExpressionTextureCoordinate
+  UTiling=1.000000
+  VTiling=1.000000
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_30 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureCoordinate_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_34'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_30.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureCoordinate_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_30.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_34[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_34 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=KK_Shift_UV
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_10 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=1.000000,G=0.000000,B=0.000000,A=1.000000)
+  ParameterName=KK_Dirction
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSkyAtmosphereLightDirection_3 CLASS MaterialExpressionSkyAtmosphereLightDirection
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_7 CLASS MaterialExpressionCameraVectorWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_9 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionCameraVectorWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_7'")
+  B=(Expression="/Script/Engine.MaterialExpressionVertexNormalWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_5'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_9.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_7[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_9.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_5 CLASS MaterialExpressionVertexNormalWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_14 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_9'",InputName="Mask_Input")),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_42'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_43'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_14.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_9[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_14.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_42[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_14.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_43[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_42 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=KK_NormalMode_RimSmooth
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_43 CLASS MaterialExpressionScalarParameter
+  ParameterName=KK_NormalMode_RimOffset
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionNamedRerouteUsage'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_28'")
+  B=(Expression="/Script/Engine.MaterialExpressionTransform'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_7'")
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_28[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTransform_7[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_6.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_14[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_29 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_14'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_34 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_26'")
+  B=(Expression="/Script/Engine.MaterialExpressionNamedRerouteUsage'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_29'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_34.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_26[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_34.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_29[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_8 CLASS MaterialExpressionCameraVectorWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_10 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionCameraVectorWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_8'")
+  B=(Expression="/Script/Engine.MaterialExpressionVertexNormalWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_6'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_10.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_8[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_10.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_6[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_6 CLASS MaterialExpressionVertexNormalWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_15 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_10'",InputName="Mask_Input")),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_44'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_45'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_15.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_10[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_15.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_44[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_15.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_45[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_44 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=KK_Strengh_RimSmooth
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_45 CLASS MaterialExpressionScalarParameter
+  ParameterName=KK_Stengh_RimOffset
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_35 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_34'")
+  B=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_15'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_35.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_34[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_35.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_15[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_10 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_19'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_36'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_10.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_19[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_10.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_36[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCurveAtlasRowParameter_0 CLASS MaterialExpressionCurveAtlasRowParameter
+  Curve=/Script/Engine.CurveLinearColor'/Game/EndfieldRender/Character/Common/Materials/MaterialTools/CB_KK_Spe_Ramp.CB_KK_Spe_Ramp'
+  Atlas=/Script/Engine.CurveLinearColorAtlas'/Game/EndfieldRender/Character/Common/Materials/MaterialTools/CL_Render.CL_Render'
+  DefaultValue=1.000000
+  ParameterName=KK_Ramp
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCurveAtlasRowParameter_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_24[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_36 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionCurveAtlasRowParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCurveAtlasRowParameter_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_46'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_36.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCurveAtlasRowParameter_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_36.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_46[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_46 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=KK_Strengh
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_9 CLASS MaterialExpressionCameraVectorWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_11 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionCameraVectorWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_9'")
+  B=(Expression="/Script/Engine.MaterialExpressionVertexNormalWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_7'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_11.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_9[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_11.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_7[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_7 CLASS MaterialExpressionVertexNormalWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_16 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_11'",InputName="Mask_Input")),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_47'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_48'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_16.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_11[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_16.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_47[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_16.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_48[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_47 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Rim_Shadow_Smooth
+  Group=9.Rim
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_48 CLASS MaterialExpressionScalarParameter
+  ParameterName=Rim_Shadow_Offset
+  Group=9.Rim
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_17 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend'
+  FunctionInputs=((ExpressionInputId=83C07716423EC043BBA97CBACF3134BB,Input=(Expression="/Script/Engine.MaterialExpressionAdd'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_10'",InputName="Color Input")),(ExpressionInputId=B23143DB47EB49594231DD917B0F973F,Input=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_11'",InputName="Blend Color",Mask=1,MaskR=1,MaskG=1,MaskB=1)),(ExpressionInputId=826DF3144FD030D6D15F47A02EAC98B7,Input=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_11'",OutputIndex=4,InputName="BlendAlpha",Mask=1,MaskA=1)),(ExpressionInputId=FA3C45F7431DFDC1314EE29564C07521,Input=(Expression="/Script/Engine.MaterialExpressionOneMinus'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_7'",InputName="Alpha")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_17.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_10[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_17.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_11[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_17.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_11[4]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_17.3 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_7[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend CLASS MaterialFunction
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionOutput_0 CLASS MaterialExpressionFunctionOutput
+  OutputName=Result
+  A=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_3'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionOutput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_3[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_3 CLASS MaterialExpressionFunctionInput
+  InputName=Color Input
+  InputType=FunctionInput_Vector3
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_4 CLASS MaterialExpressionFunctionInput
+  InputName=Blend Color
+  InputType=FunctionInput_Vector3
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_4.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionConstant_2[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionConstant_2 CLASS MaterialExpressionConstant
+  R=1.000000
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_5 CLASS MaterialExpressionFunctionInput
+  InputName=BlendAlpha
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_5.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionConstant_3[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionConstant_3 CLASS MaterialExpressionConstant
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionMultiply_2 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionReroute'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionReroute'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_0'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionMultiply_2.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionMultiply_2.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_2 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionMultiply_2'")
+  B=(Expression="/Script/Engine.MaterialExpressionReroute'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_0'")
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_2.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionMultiply_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_2.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_2.2 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_5[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_3 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionReroute'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_2'")
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_3.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_3.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionLinearInterpolate_3.2 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_6[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_0 CLASS MaterialExpressionReroute
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_4[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_1 CLASS MaterialExpressionReroute
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionReroute_1.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_3[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_6 CLASS MaterialExpressionFunctionInput
+  InputName=Alpha
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionFunctionInput_6.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionConstant_4[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend:MaterialExpressionConstant_4 CLASS MaterialExpressionConstant
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_11 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)
+  ParameterName=Rim_Shadow_Color
+  Group=9.Rim
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_7 CLASS MaterialExpressionOneMinus
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_7.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_16[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_11 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_7'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionSkyAtmosphereLightDirection'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSkyAtmosphereLightDirection_3'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_11.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_7[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_11.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSkyAtmosphereLightDirection_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCollectionParameter_0 CLASS MaterialExpressionCollectionParameter
+  ParameterName=PointLight_Location
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSphereMask_0 CLASS MaterialExpressionSphereMask
+  A=(Expression="/Script/Engine.MaterialExpressionWorldPosition'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionWorldPosition_1'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionComponentMask'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionComponentMask_0'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSphereMask_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionWorldPosition_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSphereMask_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionComponentMask_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSphereMask_0.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_50[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSphereMask_0.3 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_37[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionWorldPosition_1 CLASS MaterialExpressionWorldPosition
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionComponentMask_0 CLASS MaterialExpressionComponentMask
+  R=True
+  G=True
+  B=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionComponentMask_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCollectionParameter_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_50 CLASS MaterialExpressionScalarParameter
+  DefaultValue=50.000000
+  ParameterName=PL_Radius
+  Group=10.PointLight
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_51 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=PL_Hardness
+  Group=10.PointLight
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_37 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_51'")
+  B=()
+  ConstB=100.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_37.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_51[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_30 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_6'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_38 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionSphereMask'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSphereMask_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionNamedRerouteUsage'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_30'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_38.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSphereMask_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_38.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_30[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_12 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=0.000000,G=0.000000,B=0.000000,A=1.000000)
+  ParameterName=PL_Color
+  Group=10.PointLight
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_39 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_12'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_18'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_39.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_12[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_39.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_18[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_12 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_39'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_12.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_12.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_39[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_18 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_38'",InputName="Mask_Input")),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_52'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_53'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(OutputIndex=-1,InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_18.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_38[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_18.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_52[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_18.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_53[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_52 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=PL_Smooth
+  Group=10.PointLight
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_53 CLASS MaterialExpressionScalarParameter
+  ParameterName=PL_Offset
+  Group=10.PointLight
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_1 CLASS MaterialExpressionCameraVectorWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_1 CLASS MaterialExpressionDotProduct
+  A=(Expression="/Script/Engine.MaterialExpressionCameraVectorWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionVertexNormalWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_0'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraVectorWS_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVertexNormalWS_0 CLASS MaterialExpressionVertexNormalWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_12 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionDotProduct'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_1'",InputName="Mask_Input")),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_15'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_17'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_12.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionDotProduct_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_12.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_15[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_12.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_17[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_15 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Rim_HighLight_Smooth
+  Group=9.Rim
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_17 CLASS MaterialExpressionScalarParameter
+  ParameterName=Rim_HighLight_Offset
+  Group=9.Rim
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_4 CLASS MaterialExpressionOneMinus
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_12[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_13 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend'
+  FunctionInputs=((ExpressionInputId=83C07716423EC043BBA97CBACF3134BB,Input=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_17'",InputName="Color Input")),(ExpressionInputId=B23143DB47EB49594231DD917B0F973F,Input=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_4'",InputName="Blend Color",Mask=1,MaskR=1,MaskG=1,MaskB=1)),(ExpressionInputId=826DF3144FD030D6D15F47A02EAC98B7,Input=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_4'",OutputIndex=4,InputName="BlendAlpha",Mask=1,MaskA=1)),(ExpressionInputId=FA3C45F7431DFDC1314EE29564C07521,Input=(Expression="/Script/Engine.MaterialExpressionOneMinus'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_4'",InputName="Alpha")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_13.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_17[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_13.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_4[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_13.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_4[4]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_13.3 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionOneMinus_4[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_4 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=0.000000)
+  ParameterName=Rim_HL_Color
+  Group=9.Rim
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSample_1 CLASS MaterialExpressionTextureSample
+  ConstMipValue=-1
+  Texture=/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Common/Tex/T_actor_common_hairline_03_M.T_actor_common_hairline_03_M'
+  SamplerType=SAMPLERTYPE_LinearColor
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSample_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureCoordinate_1 CLASS MaterialExpressionTextureCoordinate
+  UTiling=1.000000
+  VTiling=1.000000
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_4 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionTextureCoordinate'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureCoordinate_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_1'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureCoordinate_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_4.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_5 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_4'")
+  B=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_6'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_5.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_4[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_5.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_6[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_3 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSaturate_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_5 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=1.000000,G=1.000000,B=0.000000,A=0.000000)
+  ParameterName=HairLine_UV
+  Group=11.Hairline
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_1 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_5'",OutputIndex=1,Mask=1,MaskR=1)
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_5'",OutputIndex=2,Mask=1,MaskG=1)
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_5[1]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_5[2]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_6 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_5'",OutputIndex=3,Mask=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_5'",OutputIndex=4,Mask=1,MaskA=1)
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_6.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_5[3]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAppendVector_6.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_5[4]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_9 CLASS MaterialExpressionNamedRerouteDeclaration
+  Name=HairLine_Mask
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_9.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSample_1[1]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_6 CLASS MaterialExpressionNamedRerouteUsage
+  Declaration=/Script/Engine.MaterialExpressionNamedRerouteDeclaration'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteDeclaration_9'
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_19 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.MF_Color_Blend'
+  FunctionInputs=((ExpressionInputId=83C07716423EC043BBA97CBACF3134BB,Input=(Expression="/Script/Engine.MaterialExpressionAdd'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_0'",InputName="Color Input")),(ExpressionInputId=B23143DB47EB49594231DD917B0F973F,Input=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_6'",InputName="Blend Color",Mask=1,MaskR=1,MaskG=1,MaskB=1)),(ExpressionInputId=826DF3144FD030D6D15F47A02EAC98B7,Input=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_6'",OutputIndex=4,InputName="BlendAlpha",Mask=1,MaskA=1)),(ExpressionInputId=FA3C45F7431DFDC1314EE29564C07521,Input=(Expression="/Script/Engine.MaterialExpressionNamedRerouteUsage'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_6'",InputName="Alpha")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_19.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_19.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_6[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_19.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_6[4]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMaterialFunctionCall_19.3 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionNamedRerouteUsage_6[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_6 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=1.000000)
+  ParameterName=Hairline_Color
+  Group=11.Hairline
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_3 CLASS MaterialExpressionReroute
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionReroute_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSmoothStep_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_5 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionSubtract'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSubtract_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_20'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_5.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSubtract_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_5.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_20[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionWorldPosition_2 CLASS MaterialExpressionWorldPosition
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraPositionWS_1 CLASS MaterialExpressionCameraPositionWS
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSubtract_0 CLASS MaterialExpressionSubtract
+  A=(Expression="/Script/Engine.MaterialExpressionCameraPositionWS'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraPositionWS_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionWorldPosition'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionWorldPosition_2'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  ConstA=1.000000
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSubtract_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionCameraPositionWS_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionSubtract_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionWorldPosition_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_20 CLASS MaterialExpressionScalarParameter
+  ParameterName=Offset
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_4 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_7'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  B=(Expression="/Script/Engine.MaterialExpressionAdd'/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_11'")
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionVectorParameter_7[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_4.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionAdd_11[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionLinearInterpolate_4.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_21[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionScalarParameter_21 CLASS MaterialExpressionScalarParameter
+  ParameterName=KK_Spe_Direction
+  Group=8.Spe
+/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_3 CLASS MaterialExpressionTextureSampleParameter2D
+  ParameterName=ShiftTex
+  Group=8.Spe
+  ConstMipValue=-1
+  Texture=/Script/Engine.Texture2D'/Game/EndfieldRender/Character/Common/Tex/T_actor_common_hairst_01_ST.T_actor_common_hairst_01_ST'
+  SamplerType=SAMPLERTYPE_LinearColor
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionTextureSampleParameter2D_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair:MaterialExpressionMultiply_30[0]

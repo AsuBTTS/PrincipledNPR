@@ -1,0 +1,2200 @@
+[
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Qianyu_Skin",
+    "polygons": 1356
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Chen_Face_Inst",
+    "polygons": 152
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Qianyu_Cloth_01",
+    "polygons": 48272
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "WorldGridMaterial",
+    "polygons": 1361
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "WorldGridMaterial_4",
+    "polygons": 5046
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Eye_Shadow",
+    "polygons": 32
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Chen_Face",
+    "polygons": 2800
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Eyebrow",
+    "polygons": 434
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Chen_Eye",
+    "polygons": 296
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Chen_Hair",
+    "polygons": 15576,
+    "islands": [
+      {
+        "welded_vertices": 30,
+        "triangles": 55,
+        "boundary_edges": 3,
+        "uv0_bounds_in_blender": [
+          [
+            0.06336,
+            0.06911
+          ],
+          [
+            0.30194,
+            0.38304
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.7605,
+            8.3554
+          ],
+          [
+            -6.33564,
+            -5.49384
+          ],
+          [
+            146.72104,
+            155.01404
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_L_b_03_jnt_L": 45.05,
+          "hair_cefa_L_b_02_jnt_L": 15.56,
+          "hair_cefa_L_b_01_jnt_L": 2.38
+        }
+      },
+      {
+        "welded_vertices": 186,
+        "triangles": 360,
+        "boundary_edges": 10,
+        "uv0_bounds_in_blender": [
+          [
+            0.34837,
+            0.589
+          ],
+          [
+            0.00692,
+            0.99414
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -3.7542,
+            3.8333
+          ],
+          [
+            -10.88514,
+            -6.11485
+          ],
+          [
+            151.33,
+            164.61455
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_liuhai_L_b_03_jnt_L": 120.14,
+          "hair_liuhai_L_b_02_jnt_L": 62.85,
+          "Bip001_Head": 49.71,
+          "hair_liuhai_L_b_01_jnt_L": 39.3
+        }
+      },
+      {
+        "welded_vertices": 190,
+        "triangles": 373,
+        "boundary_edges": 5,
+        "uv0_bounds_in_blender": [
+          [
+            0.42368,
+            0.6892
+          ],
+          [
+            0.01053,
+            0.99414
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -3.7479,
+            2.5363
+          ],
+          [
+            -11.73625,
+            -6.32395
+          ],
+          [
+            153.22261,
+            165.12173
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 123.88,
+          "hair_liuhai_L_b_02_jnt_L": 76.65,
+          "hair_liuhai_L_b_01_jnt_L": 55.75,
+          "hair_liuhai_L_b_03_jnt_L": 42.72
+        }
+      },
+      {
+        "welded_vertices": 184,
+        "triangles": 335,
+        "boundary_edges": 31,
+        "uv0_bounds_in_blender": [
+          [
+            0.00586,
+            0.51611
+          ],
+          [
+            0.21149,
+            0.99414
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -13.1878,
+            0.8444
+          ],
+          [
+            -6.84195,
+            2.65876
+          ],
+          [
+            153.34293,
+            166.81845
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_R_a_02_jnt_R": 76.98,
+          "Bip001_Head": 61.66,
+          "hair_cefa_R_a_01_jnt_R": 52.32,
+          "hair_cefa_R_a_03_jnt_R": 52.04,
+          "hair_cefa_R_b_01_jnt_R": 6.91,
+          "hair_cefa_R_b_02_jnt_R": 0.09
+        }
+      },
+      {
+        "welded_vertices": 294,
+        "triangles": 578,
+        "boundary_edges": 10,
+        "uv0_bounds_in_blender": [
+          [
+            0.52461,
+            0.79296
+          ],
+          [
+            0.33954,
+            0.99328
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.729,
+            13.8907
+          ],
+          [
+            9.94376,
+            32.1837
+          ],
+          [
+            97.45994,
+            156.02092
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_06_jnt_L": 93.3,
+          "hair_mawei_L_a_08_jnt_L": 85.45,
+          "hair_mawei_L_a_05_jnt_L": 58.06,
+          "hair_mawei_L_a_07_jnt_L": 51.51,
+          "hair_mawei_L_a_01_jnt_L": 49.36,
+          "hair_mawei_L_a_04_jnt_L": 37.4,
+          "hair_mawei_L_a_03_jnt_L": 35.17,
+          "hair_mawei_L_a_02_jnt_L": 27.43,
+          "hair_mawei_L_a_09_jnt_L": 15.31
+        }
+      },
+      {
+        "welded_vertices": 294,
+        "triangles": 578,
+        "boundary_edges": 10,
+        "uv0_bounds_in_blender": [
+          [
+            0.52461,
+            0.79296
+          ],
+          [
+            0.33954,
+            0.99328
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -13.8907,
+            -5.729
+          ],
+          [
+            9.94376,
+            32.18369
+          ],
+          [
+            97.45993,
+            156.02094
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_06_jnt_R": 93.3,
+          "hair_mawei_R_a_08_jnt_R": 85.45,
+          "hair_mawei_R_a_05_jnt_R": 58.06,
+          "hair_mawei_R_a_07_jnt_R": 51.51,
+          "hair_mawei_R_a_01_jnt_R": 49.36,
+          "hair_mawei_R_a_04_jnt_R": 37.4,
+          "hair_mawei_R_a_03_jnt_R": 35.17,
+          "hair_mawei_R_a_02_jnt_R": 27.43,
+          "hair_mawei_R_a_09_jnt_R": 15.31
+        }
+      },
+      {
+        "welded_vertices": 303,
+        "triangles": 579,
+        "boundary_edges": 25,
+        "uv0_bounds_in_blender": [
+          [
+            0.00452,
+            0.72922
+          ],
+          [
+            0.00663,
+            0.63516
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -0.8889,
+            9.2906
+          ],
+          [
+            -8.25914,
+            -4.38004
+          ],
+          [
+            147.33652,
+            166.06915
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_L_b_03_jnt_L": 162.67,
+          "hair_cefa_L_b_02_jnt_L": 121.85,
+          "Bip001_Head": 107.6,
+          "hair_cefa_L_b_01_jnt_L": 63.88
+        }
+      },
+      {
+        "welded_vertices": 122,
+        "triangles": 240,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.88027,
+            0.91123
+          ],
+          [
+            0.10897,
+            0.9933
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -18.7771,
+            -5.2197
+          ],
+          [
+            11.12256,
+            36.13469
+          ],
+          [
+            96.92403,
+            153.90123
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_08_jnt_R": 47.69,
+          "hair_mawei_R_a_01_jnt_R": 25.18,
+          "hair_mawei_R_a_06_jnt_R": 23.21,
+          "hair_mawei_R_a_07_jnt_R": 22.47,
+          "hair_mawei_R_a_03_jnt_R": 18.08,
+          "hair_mawei_R_a_04_jnt_R": 17.75,
+          "hair_mawei_R_a_02_jnt_R": 16.12,
+          "hair_mawei_R_a_05_jnt_R": 15.45,
+          "hair_mawei_R_a_09_jnt_R": 12.06
+        }
+      },
+      {
+        "welded_vertices": 235,
+        "triangles": 466,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.63041,
+            0.74169
+          ],
+          [
+            0.13452,
+            0.99381
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -19.2814,
+            -6.0031
+          ],
+          [
+            9.82646,
+            31.63258
+          ],
+          [
+            93.46382,
+            155.25104
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_01_jnt_R": 78.98,
+          "hair_mawei_R_a_09_jnt_R": 50.38,
+          "hair_mawei_R_a_08_jnt_R": 33.48,
+          "hair_mawei_R_a_03_jnt_R": 31.22,
+          "hair_mawei_R_a_02_jnt_R": 30.86,
+          "hair_mawei_R_a_06_jnt_R": 28.98,
+          "hair_mawei_R_a_04_jnt_R": 27.1,
+          "hair_mawei_R_a_05_jnt_R": 22.47,
+          "hair_mawei_R_a_07_jnt_R": 21.53
+        }
+      },
+      {
+        "welded_vertices": 122,
+        "triangles": 240,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.88027,
+            0.91123
+          ],
+          [
+            0.10897,
+            0.9933
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.2197,
+            18.7771
+          ],
+          [
+            11.12257,
+            36.13469
+          ],
+          [
+            96.92403,
+            153.90121
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_08_jnt_L": 47.69,
+          "hair_mawei_L_a_01_jnt_L": 25.18,
+          "hair_mawei_L_a_06_jnt_L": 23.21,
+          "hair_mawei_L_a_07_jnt_L": 22.47,
+          "hair_mawei_L_a_03_jnt_L": 18.08,
+          "hair_mawei_L_a_04_jnt_L": 17.75,
+          "hair_mawei_L_a_02_jnt_L": 16.12,
+          "hair_mawei_L_a_05_jnt_L": 15.45,
+          "hair_mawei_L_a_09_jnt_L": 12.06
+        }
+      },
+      {
+        "welded_vertices": 235,
+        "triangles": 466,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.63041,
+            0.74169
+          ],
+          [
+            0.13452,
+            0.99381
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            6.0031,
+            19.2814
+          ],
+          [
+            9.82646,
+            31.63259
+          ],
+          [
+            93.46384,
+            155.25101
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_01_jnt_L": 78.98,
+          "hair_mawei_L_a_09_jnt_L": 50.38,
+          "hair_mawei_L_a_08_jnt_L": 33.48,
+          "hair_mawei_L_a_03_jnt_L": 31.22,
+          "hair_mawei_L_a_02_jnt_L": 30.86,
+          "hair_mawei_L_a_06_jnt_L": 28.98,
+          "hair_mawei_L_a_04_jnt_L": 27.1,
+          "hair_mawei_L_a_05_jnt_L": 22.47,
+          "hair_mawei_L_a_07_jnt_L": 21.53
+        }
+      },
+      {
+        "welded_vertices": 50,
+        "triangles": 96,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.2276,
+            0.23678
+          ],
+          [
+            0.62067,
+            0.77135
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -8.0364,
+            -5.1208
+          ],
+          [
+            -0.05964,
+            3.55736
+          ],
+          [
+            144.83963,
+            153.33334
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 43.64,
+          "hair_bingfa_R_a_02_jnt_R": 17.28,
+          "hair_bingfa_R_a_03_jnt_R": 14.94,
+          "hair_bingfa_R_a_01_jnt_R": 3.14
+        }
+      },
+      {
+        "welded_vertices": 50,
+        "triangles": 96,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.2276,
+            0.23678
+          ],
+          [
+            0.62067,
+            0.77135
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.1208,
+            8.0364
+          ],
+          [
+            -0.05965,
+            3.55736
+          ],
+          [
+            144.83963,
+            153.33334
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 28.35,
+          "hair_bingfa_L_a_02_jnt_L": 17.37,
+          "Head_Bone02": 15.27,
+          "hair_bingfa_L_a_03_jnt_L": 14.82,
+          "hair_bingfa_L_a_01_jnt_L": 3.17,
+          "Head_Bone01": 0.03
+        }
+      },
+      {
+        "welded_vertices": 250,
+        "triangles": 487,
+        "boundary_edges": 13,
+        "uv0_bounds_in_blender": [
+          [
+            0.21556,
+            0.46674
+          ],
+          [
+            0.2107,
+            0.79274
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -0.7931,
+            14.17
+          ],
+          [
+            -7.62445,
+            2.59646
+          ],
+          [
+            152.76283,
+            167.23674
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 168.42,
+          "hair_cefa_L_a_02_jnt_L": 65.35,
+          "hair_cefa_L_a_01_jnt_L": 61.82,
+          "hair_cefa_L_a_03_jnt_L": 53.65,
+          "hair_cefa_L_a_04_jnt_L": 16.75
+        }
+      },
+      {
+        "welded_vertices": 149,
+        "triangles": 293,
+        "boundary_edges": 5,
+        "uv0_bounds_in_blender": [
+          [
+            0.31682,
+            0.46674
+          ],
+          [
+            0.35688,
+            0.9942
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -6.17911,
+            0.4834
+          ],
+          [
+            -10.20955,
+            -6.63815
+          ],
+          [
+            151.46042,
+            165.25304
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_liuhai_R_a_03_jnt_R": 81.52,
+          "hair_liuhai_R_a_02_jnt_R": 60.34,
+          "Bip001_Head": 55.23,
+          "hair_liuhai_R_a_01_jnt_R": 45.91
+        }
+      },
+      {
+        "welded_vertices": 297,
+        "triangles": 567,
+        "boundary_edges": 21,
+        "uv0_bounds_in_blender": [
+          [
+            0.22621,
+            0.87223
+          ],
+          [
+            0.00754,
+            0.99414
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -11.4278,
+            1.8184
+          ],
+          [
+            -9.88434,
+            -3.09185
+          ],
+          [
+            148.24254,
+            166.16275
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_R_b_02_jnt_R": 124.75,
+          "hair_cefa_R_b_01_jnt_R": 93.53,
+          "Bip001_Head": 79.03,
+          "hair_liuhai_R_a_03_jnt_R": 49.13,
+          "hair_cefa_R_b_03_jnt_R": 47.52,
+          "hair_liuhai_R_a_02_jnt_R": 34.71,
+          "hair_liuhai_R_a_01_jnt_R": 20.31
+        }
+      },
+      {
+        "welded_vertices": 191,
+        "triangles": 353,
+        "boundary_edges": 27,
+        "uv0_bounds_in_blender": [
+          [
+            0.13539,
+            0.76262
+          ],
+          [
+            0.01,
+            0.99414
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -11.5748,
+            -0.1783
+          ],
+          [
+            -9.36724,
+            0.64045
+          ],
+          [
+            147.62054,
+            166.00854
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_R_b_03_jnt_R": 103.11,
+          "hair_cefa_R_b_02_jnt_R": 82.44,
+          "hair_cefa_R_b_01_jnt_R": 38.0,
+          "Bip001_Head": 36.49,
+          "hair_cefa_R_a_02_jnt_R": 7.85,
+          "hair_cefa_R_a_01_jnt_R": 1.11
+        }
+      },
+      {
+        "welded_vertices": 47,
+        "triangles": 87,
+        "boundary_edges": 5,
+        "uv0_bounds_in_blender": [
+          [
+            0.09707,
+            0.90817
+          ],
+          [
+            0.00908,
+            0.48027
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -8.857,
+            -5.5126
+          ],
+          [
+            -6.30805,
+            -2.14315
+          ],
+          [
+            147.86682,
+            155.61794
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_R_b_02_jnt_R": 47.46,
+          "hair_cefa_R_b_03_jnt_R": 28.35,
+          "hair_cefa_R_b_01_jnt_R": 5.19
+        }
+      },
+      {
+        "welded_vertices": 45,
+        "triangles": 84,
+        "boundary_edges": 4,
+        "uv0_bounds_in_blender": [
+          [
+            0.27029,
+            0.29873
+          ],
+          [
+            0.46594,
+            0.63038
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.4942,
+            8.2183
+          ],
+          [
+            0.92356,
+            3.61276
+          ],
+          [
+            143.66412,
+            152.78574
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Head_Bone02": 22.48,
+          "hair_bingfa_L_a_03_jnt_L": 20.25,
+          "hair_bingfa_L_a_02_jnt_L": 18.16,
+          "Bip001_Head": 15.42,
+          "hair_bingfa_L_a_01_jnt_L": 3.62,
+          "Head_Bone01": 0.06
+        }
+      },
+      {
+        "welded_vertices": 106,
+        "triangles": 204,
+        "boundary_edges": 6,
+        "uv0_bounds_in_blender": [
+          [
+            0.30673,
+            0.51817
+          ],
+          [
+            0.53714,
+            0.73918
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            3.1358,
+            7.4459
+          ],
+          [
+            -0.55574,
+            3.07716
+          ],
+          [
+            142.80302,
+            152.66234
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_bingfa_L_a_03_jnt_L": 67.82,
+          "hair_bingfa_L_a_02_jnt_L": 46.29,
+          "Head_Bone02": 44.6,
+          "Bip001_Head": 38.17,
+          "hair_bingfa_L_a_01_jnt_L": 8.0,
+          "Head_Bone01": 0.13
+        }
+      },
+      {
+        "welded_vertices": 45,
+        "triangles": 84,
+        "boundary_edges": 4,
+        "uv0_bounds_in_blender": [
+          [
+            0.27029,
+            0.29873
+          ],
+          [
+            0.46594,
+            0.63038
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -8.2183,
+            -5.4942
+          ],
+          [
+            0.92356,
+            3.61276
+          ],
+          [
+            143.66412,
+            152.78574
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 38.03,
+          "hair_bingfa_R_a_03_jnt_R": 20.25,
+          "hair_bingfa_R_a_02_jnt_R": 18.11,
+          "hair_bingfa_R_a_01_jnt_R": 3.6
+        }
+      },
+      {
+        "welded_vertices": 106,
+        "triangles": 204,
+        "boundary_edges": 6,
+        "uv0_bounds_in_blender": [
+          [
+            0.30673,
+            0.51817
+          ],
+          [
+            0.53714,
+            0.73918
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -7.4459,
+            -3.1358
+          ],
+          [
+            -0.55574,
+            3.07716
+          ],
+          [
+            142.80302,
+            152.66234
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 82.92,
+          "hair_bingfa_R_a_03_jnt_R": 67.9,
+          "hair_bingfa_R_a_02_jnt_R": 46.21,
+          "hair_bingfa_R_a_01_jnt_R": 7.97
+        }
+      },
+      {
+        "welded_vertices": 98,
+        "triangles": 189,
+        "boundary_edges": 3,
+        "uv0_bounds_in_blender": [
+          [
+            0.64333,
+            0.85603
+          ],
+          [
+            0.29772,
+            0.98028
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            7.0174,
+            23.5917
+          ],
+          [
+            8.73907,
+            29.34109
+          ],
+          [
+            103.77893,
+            154.97801
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_06_jnt_L": 34.34,
+          "hair_mawei_L_a_01_jnt_L": 32.04,
+          "hair_mawei_L_a_04_jnt_L": 21.56,
+          "hair_mawei_L_a_07_jnt_L": 21.13,
+          "hair_mawei_L_a_05_jnt_L": 20.48,
+          "hair_mawei_L_a_03_jnt_L": 20.32,
+          "hair_mawei_L_a_02_jnt_L": 15.42,
+          "hair_mawei_L_a_08_jnt_L": 9.43,
+          "hair_mawei_L_a_09_jnt_L": 0.28
+        }
+      },
+      {
+        "welded_vertices": 89,
+        "triangles": 174,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.74827,
+            0.76103
+          ],
+          [
+            0.22352,
+            0.99363
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            7.147,
+            18.8021
+          ],
+          [
+            9.87027,
+            29.85859
+          ],
+          [
+            100.61484,
+            155.24831
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_01_jnt_L": 48.01,
+          "hair_mawei_L_a_06_jnt_L": 20.67,
+          "hair_mawei_L_a_08_jnt_L": 20.56,
+          "hair_mawei_L_a_03_jnt_L": 19.05,
+          "hair_mawei_L_a_02_jnt_L": 18.42,
+          "hair_mawei_L_a_04_jnt_L": 17.76,
+          "hair_mawei_L_a_07_jnt_L": 16.62,
+          "hair_mawei_L_a_05_jnt_L": 16.27,
+          "hair_mawei_L_a_09_jnt_L": 2.66
+        }
+      },
+      {
+        "welded_vertices": 378,
+        "triangles": 754,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.47439,
+            0.99439
+          ],
+          [
+            0.02761,
+            0.99335
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.0231,
+            15.91649
+          ],
+          [
+            9.80456,
+            36.25099
+          ],
+          [
+            95.40294,
+            155.36072
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_08_jnt_L": 123.44,
+          "hair_mawei_L_a_09_jnt_L": 82.95,
+          "hair_mawei_L_a_06_jnt_L": 79.38,
+          "hair_mawei_L_a_07_jnt_L": 66.03,
+          "hair_mawei_L_a_05_jnt_L": 48.1,
+          "hair_mawei_L_a_04_jnt_L": 38.34,
+          "hair_mawei_L_a_01_jnt_L": 36.0,
+          "hair_mawei_L_a_03_jnt_L": 28.15,
+          "hair_mawei_L_a_02_jnt_L": 19.61
+        }
+      },
+      {
+        "welded_vertices": 121,
+        "triangles": 238,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.82979,
+            0.87223
+          ],
+          [
+            0.2234,
+            0.99365
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.1052,
+            22.3968
+          ],
+          [
+            9.89046,
+            31.40709
+          ],
+          [
+            102.05823,
+            155.21962
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_01_jnt_L": 51.08,
+          "hair_mawei_L_a_06_jnt_L": 37.35,
+          "hair_mawei_L_a_07_jnt_L": 33.88,
+          "hair_mawei_L_a_08_jnt_L": 28.65,
+          "hair_mawei_L_a_03_jnt_L": 24.56,
+          "hair_mawei_L_a_04_jnt_L": 24.11,
+          "hair_mawei_L_a_02_jnt_L": 21.39,
+          "hair_mawei_L_a_05_jnt_L": 21.16,
+          "hair_mawei_L_a_09_jnt_L": 1.83
+        }
+      },
+      {
+        "welded_vertices": 283,
+        "triangles": 557,
+        "boundary_edges": 5,
+        "uv0_bounds_in_blender": [
+          [
+            0.52512,
+            0.8219
+          ],
+          [
+            0.24333,
+            0.99276
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            6.8306,
+            21.7311
+          ],
+          [
+            9.94176,
+            27.31369
+          ],
+          [
+            106.41673,
+            155.16042
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_06_jnt_L": 108.99,
+          "hair_mawei_L_a_01_jnt_L": 57.41,
+          "hair_mawei_L_a_05_jnt_L": 53.9,
+          "hair_mawei_L_a_07_jnt_L": 53.14,
+          "hair_mawei_L_a_03_jnt_L": 38.02,
+          "hair_mawei_L_a_04_jnt_L": 36.41,
+          "hair_mawei_L_a_02_jnt_L": 29.13,
+          "hair_mawei_L_a_08_jnt_L": 15.01
+        }
+      },
+      {
+        "welded_vertices": 98,
+        "triangles": 189,
+        "boundary_edges": 3,
+        "uv0_bounds_in_blender": [
+          [
+            0.64333,
+            0.85603
+          ],
+          [
+            0.29772,
+            0.98028
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -23.5917,
+            -7.0174
+          ],
+          [
+            8.73906,
+            29.34108
+          ],
+          [
+            103.77893,
+            154.97804
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_06_jnt_R": 34.34,
+          "hair_mawei_R_a_01_jnt_R": 32.04,
+          "hair_mawei_R_a_04_jnt_R": 21.56,
+          "hair_mawei_R_a_07_jnt_R": 21.13,
+          "hair_mawei_R_a_05_jnt_R": 20.48,
+          "hair_mawei_R_a_03_jnt_R": 20.32,
+          "hair_mawei_R_a_02_jnt_R": 15.42,
+          "hair_mawei_R_a_08_jnt_R": 9.43,
+          "hair_mawei_R_a_09_jnt_R": 0.28
+        }
+      },
+      {
+        "welded_vertices": 89,
+        "triangles": 174,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.74827,
+            0.76103
+          ],
+          [
+            0.22352,
+            0.99363
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -18.8021,
+            -7.147
+          ],
+          [
+            9.87026,
+            29.85859
+          ],
+          [
+            100.61483,
+            155.24834
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_01_jnt_R": 48.01,
+          "hair_mawei_R_a_06_jnt_R": 20.67,
+          "hair_mawei_R_a_08_jnt_R": 20.56,
+          "hair_mawei_R_a_03_jnt_R": 19.05,
+          "hair_mawei_R_a_02_jnt_R": 18.42,
+          "hair_mawei_R_a_04_jnt_R": 17.76,
+          "hair_mawei_R_a_07_jnt_R": 16.62,
+          "hair_mawei_R_a_05_jnt_R": 16.27,
+          "hair_mawei_R_a_09_jnt_R": 2.66
+        }
+      },
+      {
+        "welded_vertices": 378,
+        "triangles": 754,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.47439,
+            0.99439
+          ],
+          [
+            0.02761,
+            0.99335
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -15.9165,
+            -5.0231
+          ],
+          [
+            9.80456,
+            36.25099
+          ],
+          [
+            95.40292,
+            155.36073
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_08_jnt_R": 123.44,
+          "hair_mawei_R_a_09_jnt_R": 82.95,
+          "hair_mawei_R_a_06_jnt_R": 79.38,
+          "hair_mawei_R_a_07_jnt_R": 66.03,
+          "hair_mawei_R_a_05_jnt_R": 48.1,
+          "hair_mawei_R_a_04_jnt_R": 38.34,
+          "hair_mawei_R_a_01_jnt_R": 36.0,
+          "hair_mawei_R_a_03_jnt_R": 28.15,
+          "hair_mawei_R_a_02_jnt_R": 19.61
+        }
+      },
+      {
+        "welded_vertices": 121,
+        "triangles": 238,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.82979,
+            0.87223
+          ],
+          [
+            0.2234,
+            0.99365
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -22.3968,
+            -5.1052
+          ],
+          [
+            9.89046,
+            31.40708
+          ],
+          [
+            102.05823,
+            155.21964
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_01_jnt_R": 51.08,
+          "hair_mawei_R_a_06_jnt_R": 37.35,
+          "hair_mawei_R_a_07_jnt_R": 33.88,
+          "hair_mawei_R_a_08_jnt_R": 28.65,
+          "hair_mawei_R_a_03_jnt_R": 24.56,
+          "hair_mawei_R_a_04_jnt_R": 24.11,
+          "hair_mawei_R_a_02_jnt_R": 21.39,
+          "hair_mawei_R_a_05_jnt_R": 21.16,
+          "hair_mawei_R_a_09_jnt_R": 1.83
+        }
+      },
+      {
+        "welded_vertices": 283,
+        "triangles": 557,
+        "boundary_edges": 5,
+        "uv0_bounds_in_blender": [
+          [
+            0.52512,
+            0.8219
+          ],
+          [
+            0.24333,
+            0.99276
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -21.7311,
+            -6.8306
+          ],
+          [
+            9.94176,
+            27.31368
+          ],
+          [
+            106.41673,
+            155.16045
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_06_jnt_R": 108.99,
+          "hair_mawei_R_a_01_jnt_R": 57.41,
+          "hair_mawei_R_a_05_jnt_R": 53.9,
+          "hair_mawei_R_a_07_jnt_R": 53.14,
+          "hair_mawei_R_a_03_jnt_R": 38.02,
+          "hair_mawei_R_a_04_jnt_R": 36.41,
+          "hair_mawei_R_a_02_jnt_R": 29.13,
+          "hair_mawei_R_a_08_jnt_R": 15.01
+        }
+      },
+      {
+        "welded_vertices": 132,
+        "triangles": 246,
+        "boundary_edges": 14,
+        "uv0_bounds_in_blender": [
+          [
+            0.00586,
+            0.51617
+          ],
+          [
+            0.03342,
+            0.99182
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -1.388,
+            8.0139
+          ],
+          [
+            -9.22674,
+            -3.03394
+          ],
+          [
+            148.86974,
+            165.58624
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 122.36,
+          "hair_cefa_L_b_02_jnt_L": 33.62,
+          "hair_cefa_L_b_01_jnt_L": 30.71,
+          "hair_cefa_L_b_03_jnt_L": 25.31
+        }
+      },
+      {
+        "welded_vertices": 26,
+        "triangles": 48,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.01828,
+            0.02311
+          ],
+          [
+            0.11208,
+            0.22956
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            7.5353,
+            11.525
+          ],
+          [
+            -3.36505,
+            -1.20974
+          ],
+          [
+            153.78993,
+            162.51593
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_L_a_02_jnt_L": 23.55,
+          "hair_cefa_L_a_03_jnt_L": 15.32,
+          "hair_cefa_L_a_01_jnt_L": 12.21,
+          "hair_cefa_L_a_04_jnt_L": 1.47,
+          "Bip001_Head": 1.45
+        }
+      },
+      {
+        "welded_vertices": 58,
+        "triangles": 111,
+        "boundary_edges": 3,
+        "uv0_bounds_in_blender": [
+          [
+            0.06742,
+            0.37173
+          ],
+          [
+            0.34564,
+            0.71808
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -6.2448,
+            0.3434
+          ],
+          [
+            -9.24354,
+            -5.27835
+          ],
+          [
+            161.43843,
+            167.94745
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 63.45,
+          "hair_liuhai_R_a_01_jnt_R": 28.02,
+          "hair_liuhai_R_a_02_jnt_R": 21.55,
+          "hair_liuhai_R_a_03_jnt_R": 3.98
+        }
+      },
+      {
+        "welded_vertices": 165,
+        "triangles": 304,
+        "boundary_edges": 26,
+        "uv0_bounds_in_blender": [
+          [
+            0.0699,
+            0.51588
+          ],
+          [
+            0.29965,
+            0.99414
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -16.1666,
+            -5.2995
+          ],
+          [
+            -7.24865,
+            1.50935
+          ],
+          [
+            150.64323,
+            162.77164
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_R_a_02_jnt_R": 64.94,
+          "hair_cefa_R_a_03_jnt_R": 53.38,
+          "hair_cefa_R_b_03_jnt_R": 41.78,
+          "hair_cefa_R_b_02_jnt_R": 34.97,
+          "hair_cefa_R_a_01_jnt_R": 17.34,
+          "hair_cefa_R_b_01_jnt_R": 13.1,
+          "Bip001_Head": 0.49
+        }
+      },
+      {
+        "welded_vertices": 23,
+        "triangles": 42,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.08014,
+            0.08425
+          ],
+          [
+            0.58629,
+            0.71653
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            1.0557,
+            2.7291
+          ],
+          [
+            -9.90044,
+            -9.05814
+          ],
+          [
+            151.30081,
+            160.40834
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_liuhai_L_b_03_jnt_L": 13.29,
+          "hair_liuhai_L_b_02_jnt_L": 11.06,
+          "Bip001_Head": 9.02,
+          "hair_liuhai_L_b_01_jnt_L": 5.63
+        }
+      },
+      {
+        "welded_vertices": 29,
+        "triangles": 54,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.31641,
+            0.31958
+          ],
+          [
+            0.74511,
+            0.8192
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -1.9105,
+            0.8428
+          ],
+          [
+            -11.72184,
+            -11.13515
+          ],
+          [
+            153.62192,
+            159.40802
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_liuhai_L_b_02_jnt_L": 20.66,
+          "hair_liuhai_L_b_03_jnt_L": 10.56,
+          "Bip001_Head": 9.09,
+          "hair_liuhai_L_b_01_jnt_L": 8.7
+        }
+      },
+      {
+        "welded_vertices": 91,
+        "triangles": 176,
+        "boundary_edges": 4,
+        "uv0_bounds_in_blender": [
+          [
+            0.36443,
+            0.62302
+          ],
+          [
+            0.00805,
+            0.77831
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            4.2899,
+            11.1465
+          ],
+          [
+            -7.31104,
+            -2.18834
+          ],
+          [
+            146.95822,
+            162.74045
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 59.94,
+          "hair_cefa_L_b_03_jnt_L": 45.3,
+          "hair_cefa_L_b_02_jnt_L": 15.74,
+          "hair_cefa_L_b_01_jnt_L": 13.02
+        }
+      },
+      {
+        "welded_vertices": 20,
+        "triangles": 36,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.39528,
+            0.39914
+          ],
+          [
+            0.6384,
+            0.72895
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -12.4643,
+            -9.2795
+          ],
+          [
+            -3.23885,
+            2.07396
+          ],
+          [
+            154.59001,
+            159.09483
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_R_a_02_jnt_R": 17.85,
+          "hair_cefa_R_a_03_jnt_R": 11.02,
+          "hair_cefa_R_a_01_jnt_R": 5.13
+        }
+      },
+      {
+        "welded_vertices": 23,
+        "triangles": 42,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.37536,
+            0.38067
+          ],
+          [
+            0.00638,
+            0.05377
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            6.8655,
+            9.7096
+          ],
+          [
+            5.96466,
+            10.39636
+          ],
+          [
+            154.95314,
+            159.63884
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 39.0
+        }
+      },
+      {
+        "welded_vertices": 20,
+        "triangles": 36,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.35887,
+            0.36758
+          ],
+          [
+            0.00638,
+            0.05377
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            6.8648,
+            10.1454
+          ],
+          [
+            6.27366,
+            9.47776
+          ],
+          [
+            155.11305,
+            159.61044
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 34.0
+        }
+      },
+      {
+        "welded_vertices": 62,
+        "triangles": 120,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.29116,
+            0.35012
+          ],
+          [
+            0.00638,
+            0.06413
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            6.8626,
+            9.8379
+          ],
+          [
+            5.96466,
+            10.07026
+          ],
+          [
+            154.95164,
+            159.63884
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 93.0
+        }
+      },
+      {
+        "welded_vertices": 23,
+        "triangles": 42,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.37536,
+            0.38067
+          ],
+          [
+            0.00638,
+            0.05377
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -9.7298,
+            -6.8712
+          ],
+          [
+            6.68886,
+            10.73026
+          ],
+          [
+            154.95314,
+            159.62964
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 39.0
+        }
+      },
+      {
+        "welded_vertices": 20,
+        "triangles": 36,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.35887,
+            0.36758
+          ],
+          [
+            0.00638,
+            0.05377
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -10.1454,
+            -6.8648
+          ],
+          [
+            6.27366,
+            9.47776
+          ],
+          [
+            155.11305,
+            159.61044
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 34.0
+        }
+      },
+      {
+        "welded_vertices": 62,
+        "triangles": 120,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.29116,
+            0.35012
+          ],
+          [
+            0.00638,
+            0.06413
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -9.8379,
+            -6.8626
+          ],
+          [
+            5.96466,
+            10.07026
+          ],
+          [
+            154.95164,
+            159.63884
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 93.0
+        }
+      },
+      {
+        "welded_vertices": 1138,
+        "triangles": 2197,
+        "boundary_edges": 81,
+        "uv0_bounds_in_blender": [
+          [
+            0.00915,
+            0.58839
+          ],
+          [
+            0.00684,
+            0.3561
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -10.6597,
+            10.6597
+          ],
+          [
+            -8.28725,
+            12.22876
+          ],
+          [
+            145.67725,
+            167.96324
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 1357.0
+        }
+      },
+      {
+        "welded_vertices": 65,
+        "triangles": 124,
+        "boundary_edges": 4,
+        "uv0_bounds_in_blender": [
+          [
+            0.13566,
+            0.3571
+          ],
+          [
+            0.34667,
+            0.63516
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.6,
+            14.05829
+          ],
+          [
+            -5.91195,
+            1.28726
+          ],
+          [
+            149.76802,
+            161.73453
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_L_a_03_jnt_L": 28.78,
+          "hair_cefa_L_a_04_jnt_L": 23.91,
+          "hair_cefa_L_a_02_jnt_L": 19.28,
+          "Bip001_Head": 13.92,
+          "hair_cefa_L_a_01_jnt_L": 12.11
+        }
+      },
+      {
+        "welded_vertices": 59,
+        "triangles": 112,
+        "boundary_edges": 4,
+        "uv0_bounds_in_blender": [
+          [
+            0.09021,
+            0.80761
+          ],
+          [
+            0.01137,
+            0.75172
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            3.3582,
+            10.8381
+          ],
+          [
+            -7.09615,
+            1.04456
+          ],
+          [
+            149.32573,
+            162.91664
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "Bip001_Head": 47.85,
+          "hair_cefa_L_a_03_jnt_L": 14.04,
+          "hair_cefa_L_a_02_jnt_L": 12.24,
+          "hair_cefa_L_a_01_jnt_L": 10.35,
+          "hair_cefa_L_a_04_jnt_L": 5.53
+        }
+      },
+      {
+        "welded_vertices": 114,
+        "triangles": 217,
+        "boundary_edges": 9,
+        "uv0_bounds_in_blender": [
+          [
+            0.17242,
+            0.60523
+          ],
+          [
+            0.21626,
+            0.6433
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            7.2179,
+            16.06409
+          ],
+          [
+            -4.26475,
+            1.98916
+          ],
+          [
+            150.56424,
+            162.52612
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_L_a_04_jnt_L": 76.48,
+          "hair_cefa_L_a_03_jnt_L": 51.0,
+          "hair_cefa_L_a_02_jnt_L": 26.33,
+          "hair_cefa_L_a_01_jnt_L": 11.79,
+          "Bip001_Head": 1.41
+        }
+      },
+      {
+        "welded_vertices": 94,
+        "triangles": 184,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.53799,
+            0.55242
+          ],
+          [
+            0.35662,
+            0.9899
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -17.41561,
+            -5.4431
+          ],
+          [
+            15.03106,
+            37.00789
+          ],
+          [
+            99.00353,
+            137.48824
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_08_jnt_R": 35.02,
+          "hair_mawei_R_a_07_jnt_R": 26.95,
+          "hair_mawei_R_a_06_jnt_R": 26.22,
+          "hair_mawei_R_a_04_jnt_R": 17.08,
+          "hair_mawei_R_a_05_jnt_R": 15.62,
+          "hair_mawei_R_a_03_jnt_R": 13.48,
+          "hair_mawei_R_a_09_jnt_R": 3.78,
+          "hair_mawei_R_a_02_jnt_R": 3.54,
+          "hair_mawei_R_a_01_jnt_R": 0.3
+        }
+      },
+      {
+        "welded_vertices": 126,
+        "triangles": 248,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.61221,
+            0.62302
+          ],
+          [
+            0.21587,
+            0.9915
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -16.1383,
+            -5.9458
+          ],
+          [
+            12.20136,
+            28.63679
+          ],
+          [
+            95.16612,
+            150.90524
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_R_a_09_jnt_R": 38.2,
+          "hair_mawei_R_a_08_jnt_R": 25.4,
+          "hair_mawei_R_a_06_jnt_R": 25.21,
+          "hair_mawei_R_a_03_jnt_R": 18.75,
+          "hair_mawei_R_a_07_jnt_R": 18.51,
+          "hair_mawei_R_a_04_jnt_R": 17.9,
+          "hair_mawei_R_a_05_jnt_R": 16.82,
+          "hair_mawei_R_a_02_jnt_R": 15.82,
+          "hair_mawei_R_a_01_jnt_R": 13.4
+        }
+      },
+      {
+        "welded_vertices": 94,
+        "triangles": 184,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.53799,
+            0.55242
+          ],
+          [
+            0.35662,
+            0.9899
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.4431,
+            17.4156
+          ],
+          [
+            15.03107,
+            37.0079
+          ],
+          [
+            99.00354,
+            137.48822
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_08_jnt_L": 35.02,
+          "hair_mawei_L_a_07_jnt_L": 26.95,
+          "hair_mawei_L_a_06_jnt_L": 26.22,
+          "hair_mawei_L_a_04_jnt_L": 17.08,
+          "hair_mawei_L_a_05_jnt_L": 15.62,
+          "hair_mawei_L_a_03_jnt_L": 13.48,
+          "hair_mawei_L_a_09_jnt_L": 3.78,
+          "hair_mawei_L_a_02_jnt_L": 3.54,
+          "hair_mawei_L_a_01_jnt_L": 0.3
+        }
+      },
+      {
+        "welded_vertices": 126,
+        "triangles": 248,
+        "boundary_edges": 0,
+        "uv0_bounds_in_blender": [
+          [
+            0.61221,
+            0.62302
+          ],
+          [
+            0.21587,
+            0.9915
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.9458,
+            16.1383
+          ],
+          [
+            12.20137,
+            28.63679
+          ],
+          [
+            95.16613,
+            150.90521
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_mawei_L_a_09_jnt_L": 38.2,
+          "hair_mawei_L_a_08_jnt_L": 25.4,
+          "hair_mawei_L_a_06_jnt_L": 25.21,
+          "hair_mawei_L_a_03_jnt_L": 18.75,
+          "hair_mawei_L_a_07_jnt_L": 18.51,
+          "hair_mawei_L_a_04_jnt_L": 17.9,
+          "hair_mawei_L_a_05_jnt_L": 16.82,
+          "hair_mawei_L_a_02_jnt_L": 15.82,
+          "hair_mawei_L_a_01_jnt_L": 13.4
+        }
+      }
+    ]
+  },
+  {
+    "object": "SKM_Chen.001",
+    "slot": "MI_Hair_Shadow",
+    "polygons": 238,
+    "islands": [
+      {
+        "welded_vertices": 116,
+        "triangles": 115,
+        "boundary_edges": 115,
+        "uv0_bounds_in_blender": [
+          [
+            0.07508,
+            0.79883
+          ],
+          [
+            0.30866,
+            0.91731
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -11.3736,
+            7.8989
+          ],
+          [
+            -10.00894,
+            -2.62274
+          ],
+          [
+            148.02763,
+            161.81712
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_liuhai_L_b_03_jnt_L": 39.14,
+          "hair_cefa_R_b_02_jnt_R": 20.33,
+          "Bip001_Head": 17.79,
+          "hair_cefa_R_b_03_jnt_R": 11.7,
+          "hair_cefa_R_b_01_jnt_R": 9.82,
+          "hair_liuhai_L_b_02_jnt_L": 7.83,
+          "hair_cefa_L_b_02_jnt_L": 4.11,
+          "hair_cefa_L_b_03_jnt_L": 3.23,
+          "hair_cefa_L_b_01_jnt_L": 1.49,
+          "hair_liuhai_L_b_01_jnt_L": 0.31,
+          "hair_cefa_L_a_01_jnt_L": 0.22,
+          "hair_cefa_L_a_02_jnt_L": 0.01
+        }
+      },
+      {
+        "welded_vertices": 17,
+        "triangles": 15,
+        "boundary_edges": 17,
+        "uv0_bounds_in_blender": [
+          [
+            0.69013,
+            0.74404
+          ],
+          [
+            0.34484,
+            0.67835
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.0467,
+            6.4676
+          ],
+          [
+            -8.24194,
+            -6.36264
+          ],
+          [
+            148.81412,
+            156.36223
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_L_b_03_jnt_L": 6.69,
+          "hair_cefa_L_b_02_jnt_L": 5.98,
+          "Bip001_Head": 3.03,
+          "hair_cefa_L_b_01_jnt_L": 1.3
+        }
+      },
+      {
+        "welded_vertices": 72,
+        "triangles": 71,
+        "boundary_edges": 71,
+        "uv0_bounds_in_blender": [
+          [
+            0.70285,
+            0.99896
+          ],
+          [
+            0.02756,
+            0.8957
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            5.389,
+            12.4822
+          ],
+          [
+            -7.60094,
+            1.75716
+          ],
+          [
+            146.71494,
+            156.66133
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_L_b_03_jnt_L": 39.63,
+          "Bip001_Head": 14.07,
+          "hair_cefa_L_b_02_jnt_L": 6.51,
+          "hair_cefa_L_a_04_jnt_L": 5.57,
+          "hair_cefa_L_a_03_jnt_L": 4.49,
+          "hair_cefa_L_b_01_jnt_L": 1.02,
+          "hair_cefa_L_a_02_jnt_L": 0.69,
+          "hair_cefa_L_a_01_jnt_L": 0.03
+        }
+      },
+      {
+        "welded_vertices": 39,
+        "triangles": 37,
+        "boundary_edges": 39,
+        "uv0_bounds_in_blender": [
+          [
+            0.01223,
+            0.16396
+          ],
+          [
+            0.00571,
+            0.74854
+          ]
+        ],
+        "fbx_object_local_xyz_bounds": [
+          [
+            -14.226,
+            -8.2869
+          ],
+          [
+            -5.03684,
+            1.12566
+          ],
+          [
+            147.54123,
+            154.95174
+          ]
+        ],
+        "vertex_group_total_weights": {
+          "hair_cefa_R_b_03_jnt_R": 24.1,
+          "hair_cefa_R_b_02_jnt_R": 6.54,
+          "hair_cefa_R_a_03_jnt_R": 5.25,
+          "hair_cefa_R_a_02_jnt_R": 1.69,
+          "Bip001_Head": 1.35,
+          "hair_cefa_R_b_01_jnt_R": 0.07
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,301 @@
+/Engine/Transient.HairLayerAuditCarrier CLASS Material
+  ShadingModel=MSM_DefaultLit
+  ShadingModels=(ShadingModelField=2)
+  OpacityMaskClipValue=0.333300
+  bTangentSpaceNormal=True
+/Engine/Transient.HairLayerAuditCarrier:MaterialExpressionMaterialFunctionCall_0 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunctionMaterialLayer'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None'
+  FunctionInputs=((ExpressionInputId=C51E60324C9265A2D79830BE08F85E40,Input=(OutputIndex=-1,InputName="Material Attributes")))
+  FunctionOutputs=((ExpressionOutputId=8022438F4FA2C1E75B972A912D39FF50,Output=(OutputName="Material Attributes")))
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None CLASS MaterialFunctionMaterialLayer
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionMaterialLayerOutput_0 CLASS MaterialExpressionMaterialLayerOutput
+  OutputName=Material Attributes
+  A=(Expression="/Script/Engine.MaterialExpressionSetMaterialAttributes'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionSetMaterialAttributes_0'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionMaterialLayerOutput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionSetMaterialAttributes_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=Material Attributes
+  InputType=FunctionInput_MaterialAttributes
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionSetMaterialAttributes_0 CLASS MaterialExpressionSetMaterialAttributes
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionSetMaterialAttributes_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionFunctionInput_0[0]
+/Engine/Transient.HairLayerAuditCarrier:MaterialExpressionMaterialFunctionCall_1 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunctionMaterialLayer'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask'
+  FunctionInputs=((ExpressionInputId=1C38A40B476BB551476E8F84BEC0692C,Input=(OutputIndex=-1,InputName="Material Attributes")))
+  FunctionOutputs=((ExpressionOutputId=85A99CD948683C0B3FD5A185CDFC710A,Output=(OutputName="Material Attributes")))
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask CLASS MaterialFunctionMaterialLayer
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialLayerOutput_0 CLASS MaterialExpressionMaterialLayerOutput
+  OutputName=Material Attributes
+  A=(Expression="/Script/Engine.MaterialExpressionSetMaterialAttributes'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSetMaterialAttributes_0'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialLayerOutput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSetMaterialAttributes_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=Material Attributes
+  InputType=FunctionInput_MaterialAttributes
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSetMaterialAttributes_0 CLASS MaterialExpressionSetMaterialAttributes
+  AttributeSetTypes=(679FFB172BB5422CAD520483166E0C75)
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSetMaterialAttributes_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionFunctionInput_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSetMaterialAttributes_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionVertexColor_0 CLASS MaterialExpressionVertexColor
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_0 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Random
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSceneTexture_0 CLASS MaterialExpressionSceneTexture
+  SceneTextureId=PPI_SceneDepth
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionComponentMask_0 CLASS MaterialExpressionComponentMask
+  R=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionComponentMask_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSceneTexture_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSubtract_0 CLASS MaterialExpressionSubtract
+  A=(Expression="/Script/Engine.MaterialExpressionAdd'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionAdd_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionPixelDepth'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionPixelDepth_0'",Mask=1,MaskR=1)
+  ConstA=1.000000
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSubtract_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionAdd_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSubtract_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionPixelDepth_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionPixelDepth_0 CLASS MaterialExpressionPixelDepth
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionDivide_0 CLASS MaterialExpressionDivide
+  A=(Expression="/Script/Engine.MaterialExpressionSubtract'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSubtract_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_1'")
+  ConstA=1.000000
+  ConstB=2.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionDivide_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSubtract_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionDivide_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_1 CLASS MaterialExpressionScalarParameter
+  DefaultValue=0.100000
+  ParameterName=OpacityWidth
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionAdd_0 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionDivide'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionDivide_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_2'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionAdd_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionDivide_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionAdd_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_2[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_2 CLASS MaterialExpressionScalarParameter
+  ParameterName=Strengh
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSaturate_0 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSaturate_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionAdd_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMultiply_1 CLASS MaterialExpressionMultiply
+  A=()
+  B=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSaturate_0'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMultiply_1.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionSaturate_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionAdd_1 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionComponentMask'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionComponentMask_0'")
+  B=()
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionAdd_1.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionComponentMask_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_1 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA'
+  FunctionInputs=((ExpressionInputId=982BCAE7401F814CDC0AE2955DEE46F3,Input=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_2'",InputName="Alpha Threshold")),(ExpressionInputId=E8A932AF4299B0D6C16EDB8B1E912796,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_0'",InputName="Random")))
+  FunctionOutputs=((ExpressionOutputId=9BC32B084665F3D2D59A90AA45CA8A9F,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_1.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_2[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_1.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_0[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA CLASS MaterialFunction
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionFunctionOutput_0 CLASS MaterialExpressionFunctionOutput
+  OutputName=Result
+  A=(Expression="/Script/Engine.MaterialExpressionAdd'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_6'")
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionFunctionOutput_0.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_6[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_2 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionScreenPosition'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionScreenPosition_3'",OutputIndex=1)
+  B=(Expression="/Script/Engine.MaterialExpressionAppendVector'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAppendVector_0'")
+  ConstB=1.000000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_2.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionScreenPosition_3[1]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_2.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAppendVector_0[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionConstant2Vector_3 CLASS MaterialExpressionConstant2Vector
+  R=64.000000
+  G=64.000000
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMaterialFunctionCall_24 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs'
+  FunctionInputs=((ExpressionInputId=FE3F43CA4BAB40996D1DA48E4876C403,Input=(Expression="/Script/Engine.MaterialExpressionConstant2Vector'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionConstant2Vector_3'",InputName="TextureResolution")))
+  FunctionOutputs=((ExpressionOutputId=0B62F82A4407238F0BA4FE86805D8B50,Output=(OutputName="Result")))
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMaterialFunctionCall_24.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionConstant2Vector_3[0]
+/Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs CLASS MaterialFunction
+/Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionFunctionOutput_21 CLASS MaterialExpressionFunctionOutput
+  OutputName=Result
+  A=(Expression="/Script/Engine.MaterialExpressionDivide'/Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionDivide_2'")
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionFunctionOutput_21.0 <- /Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionDivide_2[0]
+/Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionDivide_2 CLASS MaterialExpressionDivide
+  A=(Expression="/Script/Engine.MaterialExpressionScreenPosition'/Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionScreenPosition_3'",OutputIndex=1)
+  B=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionFunctionInput_18'")
+  ConstA=1.000000
+  ConstB=2.000000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionDivide_2.0 <- /Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionScreenPosition_3[1]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionDivide_2.1 <- /Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionFunctionInput_18[0]
+/Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionFunctionInput_18 CLASS MaterialExpressionFunctionInput
+  InputName=TextureResolution
+  InputType=FunctionInput_Vector2
+  PreviewValue=(X=128.000000,Y=128.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+/Engine/Functions/Engine_MaterialFunctions02/Texturing/ScreenAlignedPixelToPixelUVs.ScreenAlignedPixelToPixelUVs:MaterialExpressionScreenPosition_3 CLASS MaterialExpressionScreenPosition
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionTextureSample_1 CLASS MaterialExpressionTextureSample
+  ConstMipValue=-1
+  Texture=/Script/Engine.Texture2D'/Engine/EngineMaterials/Good64x64TilingNoiseHighFreq.Good64x64TilingNoiseHighFreq'
+  SamplerType=SAMPLERTYPE_LinearGrayscale
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionTextureSample_1.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMaterialFunctionCall_24[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_3 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionCustom'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionCustom_3'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMultiply_1'")
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_3.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionCustom_3[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_3.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMultiply_1[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionCustom_3 CLASS MaterialExpressionCustom
+  Code=Mod( ((uint)(p.x) + 2 * (uint)(p.y)) , 5 )
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionCustom_3.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_2[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=Alpha Threshold
+  PreviewValue=(X=0.500000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_6 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionAdd'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_7'")
+  B=()
+  ConstB=-0.500000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_6.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_7[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_7 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionFunctionInput_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMultiply_0'")
+  ConstB=0.500000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_7.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionFunctionInput_0[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_7.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMultiply_0[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionFunctionInput_2 CLASS MaterialExpressionFunctionInput
+  InputName=Random
+  PreviewValue=(X=1.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMultiply_1 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionTextureSample'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionTextureSample_1'",OutputIndex=1,Mask=1,MaskR=1)
+  B=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionFunctionInput_2'")
+  ConstB=1.000000
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMultiply_1.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionTextureSample_1[1]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMultiply_1.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionFunctionInput_2[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionViewProperty_0 CLASS MaterialExpressionViewProperty
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAppendVector_0 CLASS MaterialExpressionAppendVector
+  A=(Expression="/Script/Engine.MaterialExpressionViewProperty'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionViewProperty_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionViewProperty'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionViewProperty_0'")
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAppendVector_0.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionViewProperty_0[0]
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAppendVector_0.1 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionViewProperty_0[0]
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionScreenPosition_3 CLASS MaterialExpressionScreenPosition
+/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMultiply_0 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionAdd'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_3'")
+  B=()
+  ConstB=0.166650
+  Desc=Divide by 6 avoiding a precision problem where an Alpha Threshold of 0 still leaves some remaining pixels.
+  INPUT /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionMultiply_0.0 <- /Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA:MaterialExpressionAdd_3[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_2 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionVertexColor'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionVertexColor_0'",OutputIndex=3,InputName="Mask_Input",Mask=1,MaskB=1)),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_3'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_4'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(OutputIndex=-1,InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_2.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionVertexColor_0[3]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_2.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionMaterialFunctionCall_2.2 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_4[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped CLASS MaterialFunction
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionOutput_0 CLASS MaterialExpressionFunctionOutput
+  OutputName=Result
+  A=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionOutput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=Mask_Input
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_0 CLASS MaterialExpressionConstant
+  R=1.000000
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0 CLASS MaterialExpressionDivide
+  A=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1'")
+  ConstA=1.000000
+  ConstB=2.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1 CLASS MaterialExpressionFunctionInput
+  InputName=Smooth
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2 CLASS MaterialExpressionFunctionInput
+  InputName=Offset
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_1 CLASS MaterialExpressionConstant
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0 CLASS MaterialExpressionSubtract
+  A=(Expression="/Script/Engine.MaterialExpressionDivide'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2'")
+  ConstA=1.000000
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_3 CLASS MaterialExpressionFunctionInput
+  InputName=Strengh
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_3.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_2[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_2 CLASS MaterialExpressionConstant
+  R=1.000000
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5 CLASS MaterialExpressionLinearInterpolate
+  A=()
+  B=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0'")
+  ConstA=1.000000
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5.2 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_3[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_3 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Smooth
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.ML_VertexMask:MaterialExpressionScalarParameter_4 CLASS MaterialExpressionScalarParameter
+  ParameterName=Offset
+/Engine/Transient.HairLayerAuditCarrier:MaterialExpressionMaterialFunctionCall_2 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunctionMaterialLayer'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask'
+  FunctionInputs=((ExpressionInputId=70FFE1A64E8E71A0F3B2B68B498965E8,Input=(OutputIndex=-1,InputName="Material Attributes")))
+  FunctionOutputs=((ExpressionOutputId=FDBA52EC46972B083CD66092CE802BA0,Output=(OutputName="Material Attributes")))
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask CLASS MaterialFunctionMaterialLayer
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialLayerOutput_0 CLASS MaterialExpressionMaterialLayerOutput
+  OutputName=Material Attributes
+  A=(Expression="/Script/Engine.MaterialExpressionSetMaterialAttributes'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionSetMaterialAttributes_0'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialLayerOutput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionSetMaterialAttributes_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=Material Attributes
+  InputType=FunctionInput_MaterialAttributes
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionSetMaterialAttributes_0 CLASS MaterialExpressionSetMaterialAttributes
+  AttributeSetTypes=(679FFB172BB5422CAD520483166E0C75)
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionSetMaterialAttributes_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionFunctionInput_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionSetMaterialAttributes_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionSubtract_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionWorldPosition_0 CLASS MaterialExpressionWorldPosition
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_6 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionDivide'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionDivide_3'",InputName="Mask_Input")),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_4'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_5'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(OutputIndex=-1,InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_6.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionDivide_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_6.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_4[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_6.2 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_5[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionDivide_3 CLASS MaterialExpressionDivide
+  A=(Expression="/Script/Engine.MaterialExpressionWorldPosition'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionWorldPosition_0'",OutputIndex=2,Mask=1,MaskB=1)
+  B=()
+  ConstA=1.000000
+  ConstB=100.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionDivide_3.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionWorldPosition_0[2]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_4 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Mask_Smooth
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_5 CLASS MaterialExpressionScalarParameter
+  ParameterName=Mask_Offset
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_0 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Engine/Functions/Engine_MaterialFunctions02/Utility/DitherTemporalAA.DitherTemporalAA'
+  FunctionInputs=((ExpressionInputId=982BCAE7401F814CDC0AE2955DEE46F3,Input=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_6'",InputName="Alpha Threshold")),(ExpressionInputId=E8A932AF4299B0D6C16EDB8B1E912796,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_0'",InputName="Random")))
+  FunctionOutputs=((ExpressionOutputId=9BC32B084665F3D2D59A90AA45CA8A9F,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_6[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_0 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Random
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionSubtract_0 CLASS MaterialExpressionSubtract
+  A=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_1'")
+  ConstA=1.000000
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionSubtract_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionMaterialFunctionCall_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionSubtract_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.ML_Mask:MaterialExpressionScalarParameter_1 CLASS MaterialExpressionScalarParameter
+  ParameterName=Sub

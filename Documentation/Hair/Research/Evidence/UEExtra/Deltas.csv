@@ -1,0 +1,12 @@
+case,reference,hair_rgb_mae,hair_pixels_ge4_pct,upper_face_rgb_mae,upper_face_pixels_ge4_pct
+Base,Base,0.0,0.0,0.0,0.0
+LightBack,Base,6.898,50.506,8.3218,43.85
+KKLightDrive,Base,1.2247,5.315,0.4972,0.528
+KKLightDriveSide,Base,5.2922,37.834,5.7937,36.459
+KKLightDriveSideOff,KKLightDriveSide,1.454,5.291,0.4858,0.409
+KKLightDriveBack,LightBack,1.1677,3.863,0.5058,0.559
+ShiftZero,Base,0.4823,0.321,0.496,0.506
+ShiftCharacter,Base,0.4831,0.366,0.4899,0.441
+TemporalBase,Base,0.0047,0.059,0.0019,0.009
+TemporalChild,TemporalBase,0.8525,3.709,1.3699,8.856
+BaseRepeat,Base,0.4856,0.363,0.4942,0.487

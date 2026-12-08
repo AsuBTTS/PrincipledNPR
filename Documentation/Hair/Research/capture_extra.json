@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Base"
+  },
+  {
+    "name": "LightBack",
+    "light_yaw_delta": 180
+  },
+  {
+    "name": "KKLightDrive",
+    "hair": {
+      "KK_Spe_Direction": 1
+    }
+  },
+  {
+    "name": "KKLightDriveSide",
+    "light_yaw_delta": 90,
+    "hair": {
+      "KK_Spe_Direction": 1
+    }
+  },
+  {
+    "name": "KKLightDriveSideOff",
+    "light_yaw_delta": 90,
+    "hair": {
+      "KK_Spe_Direction": 1,
+      "KK_Strengh": 0
+    }
+  },
+  {
+    "name": "KKLightDriveBack",
+    "light_yaw_delta": 180,
+    "hair": {
+      "KK_Spe_Direction": 1
+    }
+  },
+  {
+    "name": "ShiftZero",
+    "hair": {
+      "ShiftTex": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "name": "ShiftCharacter",
+    "hair": {
+      "ShiftTex": "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_ST"
+    }
+  },
+  {
+    "name": "TemporalBase",
+    "temporal": true
+  },
+  {
+    "name": "TemporalChild",
+    "temporal": true,
+    "replace": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair_Inst"
+  },
+  {
+    "name": "BaseRepeat"
+  }
+]

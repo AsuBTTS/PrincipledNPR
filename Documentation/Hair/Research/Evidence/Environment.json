@@ -1,0 +1,30 @@
+{
+  "local_date": "2026-12-08",
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "engine_relative_sha256": {
+    "Shaders/Private/HairBsdf.ush": "9846b74d3d51263c42b1d0a988682700c3a0fe0343fd020a8f268677202c11e3",
+    "Shaders/Private/ShadingModels.ush": "5799c07496ed764997b48e656b4efec35e18a5428cb5ef67ed73dc5a2b4fa7a3",
+    "Shaders/Private/Substrate/SubstrateEvaluation.ush": "3a114cc1521cffb6653a31ffc0c9f867ac8c3d011867d1010984abcd0d3dc825",
+    "Source/Runtime/Engine/Private/Materials/MaterialAttributeDefinitionMap.cpp": "29517c81e702d9d571f8e907e9a2a9e921233b24c28ffcc6dbf8077bd69dc27f",
+    "Source/Runtime/Engine/Public/SceneTypes.h": "38894ac5c6f2cec16013b8376065cee01c18ccc4a7fdb74b248b3ce9ad891301"
+  },
+  "lilToon_commit": "e698a2f791bd28dd1aabf227c74f14bedeca3587",
+  "Content/EndfieldRender/Character/Qianyu/SKM_Chen.uasset_sha256": "a6d1fd82e79cbe6d67508b617627c48646a9970682c1fa2cf6c3dac795313df1",
+  "source_fbx_sha256": "006df56cbe55b6e16e3738855d0c539eaff2736e58f50168dbf60c888f20a74f",
+  "D3D12_adapter_log": {
+    "UE": [
+      "[2026.12.08-13.00.38:704][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 4060 Laptop GPU (VendorId: 10de, DeviceId: 28e0, SubSysId: 3e4517aa, Revision: 00a1",
+      "[2026.12.08-13.00.38:704][  0]LogD3D12RHI:   Driver Version: 621.47 (internal:32.0.16.2147, unified:621.47)",
+      "[2026.12.08-13.00.38:717][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0",
+      "[2026.12.08-13.00.38:718][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.",
+      "[2026.12.08-13.00.38:894][  0]LogRHI:   Driver Version: 621.47 (internal:32.0.16.2147, unified:621.47)"
+    ],
+    "UEExtra": [
+      "[2026.12.08-13.05.48:364][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 4060 Laptop GPU (VendorId: 10de, DeviceId: 28e0, SubSysId: 3e4517aa, Revision: 00a1",
+      "[2026.12.08-13.05.48:365][  0]LogD3D12RHI:   Driver Version: 621.47 (internal:32.0.16.2147, unified:621.47)",
+      "[2026.12.08-13.05.48:378][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0",
+      "[2026.12.08-13.05.48:378][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.",
+      "[2026.12.08-13.05.48:578][  0]LogRHI:   Driver Version: 621.47 (internal:32.0.16.2147, unified:621.47)"
+    ]
+  }
+}

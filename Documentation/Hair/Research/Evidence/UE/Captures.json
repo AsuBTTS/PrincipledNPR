@@ -1,0 +1,550 @@
+{
+  "status": "complete",
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "scene": "/Game/EndfieldRender/Levels/Map_Main",
+  "captures": [
+    {
+      "name": "Base",
+      "image": "Base.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "0b1d7207b00f42c5d3dacb3de7daa99a12bfdb2f50e4ff907507f0dbd6ab2307"
+    },
+    {
+      "name": "YawMinus45",
+      "yaw": -45,
+      "image": "YawMinus45.png",
+      "camera_cm": [
+        -69.34067811865475,
+        77.71067811865476,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "5234483327021d349d13f3fd88409ba6d7ff7963f77ce8efc8c793f7432ae566"
+    },
+    {
+      "name": "YawPlus45",
+      "yaw": 45,
+      "image": "YawPlus45.png",
+      "camera_cm": [
+        72.08067811865476,
+        77.71067811865476,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "38a158bf9712182f05b912ead2fe9a74dbd0a9d78e1f89c5a825e321d16281f7"
+    },
+    {
+      "name": "YawPlus120",
+      "yaw": 120,
+      "image": "YawPlus120.png",
+      "camera_cm": [
+        87.97254037844388,
+        -42.99999999999998,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "cfe4e15a039afb5bb11ec5e222045c3206d9eacf92bafe3778c9168efc822138"
+    },
+    {
+      "name": "Elevated",
+      "pitch": 25,
+      "image": "Elevated.png",
+      "camera_cm": [
+        1.37,
+        97.63077870366499,
+        189.26182617406994
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "39f8f60dcee56772e20db3098189247f2d09afac5894fdefdca0c1840e3266ff"
+    },
+    {
+      "name": "LightSide",
+      "light_yaw_delta": 90,
+      "image": "LightSide.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -28.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "22ae65587d7909a48638e4a4410306e3449de7ce5fe1136003bd705215139669"
+    },
+    {
+      "name": "LightBack",
+      "light_yaw_delta": 180,
+      "image": "LightBack.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        61.61410367906838,
+        83.39843215799887
+      ],
+      "sha256": "49e05d430146fa436c006326e67bef4c1160f8586beee6acdd17c3b346fd2a76"
+    },
+    {
+      "name": "LightLow",
+      "light_pitch": -5,
+      "image": "LightLow.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -5,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "d74b8ed5dfddfe330f1e713b0a708db15c199e1634c6d775f8537869d2259d7d"
+    },
+    {
+      "name": "KKOff",
+      "hair": {
+        "KK_Strengh": 0
+      },
+      "image": "KKOff.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "dc6ce89754e07e7aad80f48ece17847042d01f41adcea44e34af6784a5f8510c"
+    },
+    {
+      "name": "KKOffBack",
+      "light_yaw_delta": 180,
+      "hair": {
+        "KK_Strengh": 0
+      },
+      "image": "KKOffBack.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        61.61410367906838,
+        83.39843215799887
+      ],
+      "sha256": "d26f36a3b4bab3de0a319f239eb66a6f9c545189e9256275c1eb9e8c48cf066d"
+    },
+    {
+      "name": "MatCapOff",
+      "hair": {
+        "Matcap_Color": {
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "image": "MatCapOff.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "f28b7758db33ede4ad340008704605c300536b362942f7ad4c816c01a1077534"
+    },
+    {
+      "name": "MatCapOffYaw",
+      "yaw": 45,
+      "hair": {
+        "Matcap_Color": {
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "image": "MatCapOffYaw.png",
+      "camera_cm": [
+        72.08067811865476,
+        77.71067811865476,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "a6871cb1d6306385df5dc14dd16ba26f36d88ae3bce4d236791c85ec6fc1caec"
+    },
+    {
+      "name": "TextureNormalStrengthZero",
+      "hair": {
+        "TexNormal_Strengh": 0
+      },
+      "image": "TextureNormalStrengthZero.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "f3792439058dc47cb010ed735af7fc3356ccb0aa246505f0b9a8fc8045642376"
+    },
+    {
+      "name": "CameraNormalOff",
+      "hair": {
+        "CameraNormal_Strengh": 0
+      },
+      "image": "CameraNormalOff.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "c4f65c0d46e8042b5e886876f95dd3ed206dba233d4565ab766d0bcb0366579f"
+    },
+    {
+      "name": "HNFlat",
+      "hair": {
+        "T_Normal_HN": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "image": "HNFlat.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "6d1bbc63e99166577efbbcb678fa5dd68bd1eb1dbd22d41fc122717972ad3b20"
+    },
+    {
+      "name": "PFlat",
+      "hair": {
+        "T_Hair_P": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "image": "PFlat.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "09ab8f1f685a8727b39a1d31e2dc34546ffa97357c1652fd8525137075be6188"
+    },
+    {
+      "name": "DFlat",
+      "hair": {
+        "T_Base_Color": [
+          0.5,
+          0.5,
+          0.5,
+          1
+        ]
+      },
+      "image": "DFlat.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "bce1990ee609de1cdc3ae258f167e4bf52def3933dfb62ada469ddc2e9f44087"
+    },
+    {
+      "name": "AOColorNeutral",
+      "hair": {
+        "AO_Color": {
+          "rgba": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "image": "AOColorNeutral.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "a5b1655e17a8ee5f7e99fbc3f28f0fc439e47000e291abc7b8f1b9604ee58a1e"
+    },
+    {
+      "name": "ShiftFlat",
+      "hair": {
+        "ShiftTex": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "image": "ShiftFlat.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "b9a70993ad5a022a8a8c4012df83e39b475080c6aded75754889af42cbba306b"
+    },
+    {
+      "name": "ShadowOff",
+      "shadow": {
+        "Opacity": 0,
+        "OpacityEm": 0
+      },
+      "image": "ShadowOff.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "442c576acd2ccd4bfe43d5720380571a50af29f93f34d31a82cfbe28d5b0c45c"
+    },
+    {
+      "name": "EngineDirectOff",
+      "flags_off": [
+        "DirectLighting"
+      ],
+      "image": "EngineDirectOff.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "f9adc94b3e2a333b3390419426ded22d3c3b764ba513de9b343207ff9dd208ae"
+    },
+    {
+      "name": "EmissiveScaleZero",
+      "hair": {
+        "MSRE": {
+          "rgba": [
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      "image": "EmissiveScaleZero.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "fc56196681965deccf01b94d74648598ff4a3a926be251c081ab06c1c71688e5"
+    },
+    {
+      "name": "DefaultLitGeometry",
+      "replace": "/Engine/EngineMaterials/DefaultMaterial",
+      "image": "DefaultLitGeometry.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "417cc96a0b756a4cf80bd5eea6d4306d334b908e10a93baf1e94092f0990e03c"
+    },
+    {
+      "name": "ChildSameGeometry",
+      "replace": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair_Inst",
+      "image": "ChildSameGeometry.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "3d012167d55e1bd9bc3e554ebdef0921b9c8cc151070dc5f8329122465d07d07"
+    },
+    {
+      "name": "ChildYaw45",
+      "yaw": 45,
+      "replace": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair_Inst",
+      "image": "ChildYaw45.png",
+      "camera_cm": [
+        72.08067811865476,
+        77.71067811865476,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "eda21a8a7971e71f4423c8ba03744d807eb9bd9b55bd5be112ab81c61a0f7229"
+    },
+    {
+      "name": "BaseRepeat",
+      "image": "BaseRepeat.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "c4bf3f56e093d100b66591966295e3377e290083f1b822272d753f4f936c5cd2"
+    }
+  ],
+  "world": "/Game/EndfieldRender/Levels/Map_Main.Map_Main",
+  "actor": "SkeletalMeshActor_1",
+  "lod": 0,
+  "radius_cm": 100,
+  "target_cm": [
+    1.37,
+    7.0,
+    147.0
+  ],
+  "resolution": [
+    768,
+    768
+  ],
+  "horizontal_fov": 29,
+  "light_pitch_yaw_roll": [
+    -25.791692746661354,
+    -118.38589632093162,
+    83.39843215799887
+  ],
+  "slots": {
+    "MI_Chen_Hair": [
+      [
+        "SKM_Base",
+        9,
+        "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair.MI_Chen_Hair"
+      ]
+    ],
+    "MI_Hair_Shadow": [
+      [
+        "SKM_Base",
+        10,
+        "/Game/EndfieldRender/Character/Common/Materials/MI_Hair_Shadow.MI_Hair_Shadow"
+      ]
+    ]
+  },
+  "roi_xyxy_exclusive": {
+    "hair_window": [
+      198,
+      127,
+      580,
+      345
+    ],
+    "upper_face_window": [
+      254,
+      310,
+      510,
+      435
+    ]
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "status": "complete",
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "scene": "/Game/EndfieldRender/Levels/Map_Main",
+  "captures": [
+    {
+      "name": "Base",
+      "image": "Base.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "c7b35d77195f463acfc17d528442e0142a3d835f2fe69175f61e92c9e17c2a87"
+    },
+    {
+      "name": "LightBack",
+      "light_yaw_delta": 180,
+      "image": "LightBack.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        61.61410367906838,
+        83.39843215799887
+      ],
+      "sha256": "2c5aed2e9325fc3e468bf91eabaac736d910ba63064342001693879ca96df6d6"
+    },
+    {
+      "name": "KKLightDrive",
+      "hair": {
+        "KK_Spe_Direction": 1
+      },
+      "image": "KKLightDrive.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "0519fc810f628118f6bbf403c0d0d6ac7c66233b64d55003e65fe38ae8b25177"
+    },
+    {
+      "name": "KKLightDriveSide",
+      "light_yaw_delta": 90,
+      "hair": {
+        "KK_Spe_Direction": 1
+      },
+      "image": "KKLightDriveSide.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -28.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "c17f3e3b3940d88976b4bb7bfdc5bae1d2eac10d274af67e7c1246c4dab1ecb0"
+    },
+    {
+      "name": "KKLightDriveSideOff",
+      "light_yaw_delta": 90,
+      "hair": {
+        "KK_Spe_Direction": 1,
+        "KK_Strengh": 0
+      },
+      "image": "KKLightDriveSideOff.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -28.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "d1dbdad89dda5fb376a8efd0da192a66c6cd58591944da0a704c69d4fb56fe73"
+    },
+    {
+      "name": "KKLightDriveBack",
+      "light_yaw_delta": 180,
+      "hair": {
+        "KK_Spe_Direction": 1
+      },
+      "image": "KKLightDriveBack.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        61.61410367906838,
+        83.39843215799887
+      ],
+      "sha256": "09e2c6f26b066eba9838cc7adee9436382e06c7e856f2259367f15daa6e5f529"
+    },
+    {
+      "name": "ShiftZero",
+      "hair": {
+        "ShiftTex": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "image": "ShiftZero.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "ef05b4b85a8a9967e7deeccdd3a68b3a18d75a767448886915d577f9b9ce0d85"
+    },
+    {
+      "name": "ShiftCharacter",
+      "hair": {
+        "ShiftTex": "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_ST"
+      },
+      "image": "ShiftCharacter.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "056f6fe17dd93480b9650fff62004c110fab36207e38b3f44994e13abd1efef7"
+    },
+    {
+      "name": "TemporalBase",
+      "temporal": true,
+      "image": "TemporalBase.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "9759310564a3993e941636940ba1651751db91c4d76294020ac40191a38a711b"
+    },
+    {
+      "name": "TemporalChild",
+      "temporal": true,
+      "replace": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair_Inst",
+      "image": "TemporalChild.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "3ffdea926bd8c349cc4367338c29a115b17244b2b76b70ab2ad392ce6b29f982"
+    },
+    {
+      "name": "BaseRepeat",
+      "image": "BaseRepeat.png",
+      "camera_cm": [
+        1.37,
+        107.0,
+        147.0
+      ],
+      "light_pitch_yaw_roll": [
+        -25.791692746661354,
+        -118.38589632093162,
+        83.39843215799887
+      ],
+      "sha256": "b81d70b529ecb602192dd2ad6ea137c7f1dcafe932bc271beba0a69c5c2483f0"
+    }
+  ],
+  "world": "/Game/EndfieldRender/Levels/Map_Main.Map_Main",
+  "actor": "SkeletalMeshActor_1",
+  "lod": 0,
+  "radius_cm": 100,
+  "target_cm": [
+    1.37,
+    7.0,
+    147.0
+  ],
+  "resolution": [
+    768,
+    768
+  ],
+  "horizontal_fov": 29,
+  "light_pitch_yaw_roll": [
+    -25.791692746661354,
+    -118.38589632093162,
+    83.39843215799887
+  ],
+  "slots": {
+    "MI_Chen_Hair": [
+      [
+        "SKM_Base",
+        9,
+        "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair.MI_Chen_Hair"
+      ]
+    ],
+    "MI_Hair_Shadow": [
+      [
+        "SKM_Base",
+        10,
+        "/Game/EndfieldRender/Character/Common/Materials/MI_Hair_Shadow.MI_Hair_Shadow"
+      ]
+    ]
+  },
+  "decoded_base_overrides": {
+    "MI_Chen_Hair": {
+      "override_shading_model": "True",
+      "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+      "override_blend_mode": "True",
+      "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+      "override_opacity_mask_clip_value": "False",
+      "opacity_mask_clip_value": "0.0010000000474974513"
+    },
+    "MI_Chen_Hair_Inst": {
+      "override_shading_model": "False",
+      "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+      "override_blend_mode": "True",
+      "blend_mode": "<BlendMode.BLEND_MASKED: 1>",
+      "override_opacity_mask_clip_value": "False",
+      "opacity_mask_clip_value": "0.0010000000474974513"
+    },
+    "MI_Hair_Shadow": {
+      "override_shading_model": "False",
+      "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+      "override_blend_mode": "False",
+      "blend_mode": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+      "override_opacity_mask_clip_value": "False",
+      "opacity_mask_clip_value": "0.33329999446868896"
+    }
+  },
+  "mesh_exported": true,
+  "roi_xyxy_exclusive": {
+    "hair_window": [
+      198,
+      127,
+      580,
+      345
+    ],
+    "upper_face_window": [
+      254,
+      310,
+      510,
+      435
+    ]
+  }
+}

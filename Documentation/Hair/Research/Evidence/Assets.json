@@ -1,0 +1,456 @@
+{
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "textures": {
+    "/Game/EndfieldRender/Character/Common/Materials/MaterialTools/CL_Render": {
+      "srgb": "False",
+      "compression_settings": "<TextureCompressionSettings.TC_HDR: 6>",
+      "address_x": "<TextureAddress.TA_CLAMP: 1>",
+      "address_y": "<TextureAddress.TA_CLAMP: 1>",
+      "filter": "<TextureFilter.TF_BILINEAR: 1>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>",
+      "flip_green_channel": "False",
+      "size": [
+        256,
+        2
+      ]
+    },
+    "/Game/EndfieldRender/Character/Common/Tex/MatCap/HairG": {
+      "srgb": "True",
+      "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "flip_green_channel": "False",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "/Game/EndfieldRender/Character/Common/Tex/MatCap/hair_s": {
+      "srgb": "True",
+      "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+      "address_x": "<TextureAddress.TA_CLAMP: 1>",
+      "address_y": "<TextureAddress.TA_CLAMP: 1>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "flip_green_channel": "False",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_hairline_03_M": {
+      "srgb": "False",
+      "compression_settings": "<TextureCompressionSettings.TC_BC7: 11>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "flip_green_channel": "False",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_hairst_01_ST": {
+      "srgb": "False",
+      "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+      "address_x": "<TextureAddress.TA_CLAMP: 1>",
+      "address_y": "<TextureAddress.TA_CLAMP: 1>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "flip_green_channel": "False",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_cloth_01_N": {
+      "srgb": "False",
+      "compression_settings": "<TextureCompressionSettings.TC_BC7: 11>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "flip_green_channel": "False",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_D": {
+      "srgb": "True",
+      "compression_settings": "<TextureCompressionSettings.TC_BC7: 11>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "flip_green_channel": "False",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_HN": {
+      "srgb": "False",
+      "compression_settings": "<TextureCompressionSettings.TC_BC7: 11>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "flip_green_channel": "False",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_P": {
+      "srgb": "False",
+      "compression_settings": "<TextureCompressionSettings.TC_BC7: 11>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "flip_green_channel": "False",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_ST": {
+      "srgb": "False",
+      "compression_settings": "<TextureCompressionSettings.TC_BC7: 11>",
+      "address_x": "<TextureAddress.TA_WRAP: 0>",
+      "address_y": "<TextureAddress.TA_WRAP: 0>",
+      "filter": "<TextureFilter.TF_DEFAULT: 3>",
+      "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+      "mip_gen_settings": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+      "flip_green_channel": "False",
+      "size": [
+        512,
+        512
+      ]
+    }
+  },
+  "curves": {
+    "/Game/EndfieldRender/Character/Common/Materials/MaterialTools/CB_KK_Spe_Ramp": [
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.000000, g: 0.000000, b: 0.000000, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.006260, g: 0.006320, b: 0.007858, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.012520, g: 0.012639, b: 0.015715, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.018779, g: 0.018959, b: 0.023573, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.025039, g: 0.025278, b: 0.031431, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B049A0) {r: 0.031299, g: 0.031598, b: 0.039289, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B049A0) {r: 0.037559, g: 0.037917, b: 0.047146, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B049A0) {r: 0.043818, g: 0.044237, b: 0.055004, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B049A0) {r: 0.051189, g: 0.048780, b: 0.058138, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.059016, g: 0.052594, b: 0.059333, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.066843, g: 0.056407, b: 0.060527, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.074669, g: 0.060221, b: 0.061721, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.082496, g: 0.064035, b: 0.062916, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.124344, g: 0.124924, b: 0.194117, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.170265, g: 0.192648, b: 0.340888, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.216187, g: 0.260372, b: 0.487658, a: 1.000000}>",
+      "<Struct 'LinearColor' (0x0000026421B04060) {r: 0.223307, g: 0.270873, b: 0.510417, a: 1.000000}>"
+    ]
+  },
+  "scene": [
+    {
+      "actor": "DirectionalLight_0",
+      "label": "DirectionalLight",
+      "location": "<Struct 'Vector' (0x0000026421A60830) {x: 59.000746, y: 10.000000, z: 139.809041}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421A60830) {pitch: -25.791693, yaw: -118.385896, roll: 83.398432}>",
+      "meshes": []
+    },
+    {
+      "actor": "SkyLight_0",
+      "label": "SkyLight",
+      "location": "<Struct 'Vector' (0x0000026421A60830) {x: 0.000000, y: 0.000000, z: 600.000000}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421A60830) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "meshes": []
+    },
+    {
+      "actor": "PostProcessVolume_2",
+      "label": "PostProcessVolume2",
+      "location": "<Struct 'Vector' (0x0000026421A61B90) {x: -700.000000, y: -380.000000, z: 100.000000}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421A61B90) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "meshes": []
+    },
+    {
+      "actor": "SpotLight_1",
+      "label": "SpotLight",
+      "location": "<Struct 'Vector' (0x0000026421A61B90) {x: 50.826344, y: -44.901442, z: 197.773232}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421A61B90) {pitch: -53.572535, yaw: 111.649625, roll: -92.191808}>",
+      "meshes": []
+    },
+    {
+      "actor": "BP_PointLight_C_1",
+      "label": "BP_PointLight",
+      "location": "<Struct 'Vector' (0x0000026421A61AA0) {x: -4.063979, y: -15.267381, z: 205.171080}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421A61AA0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "meshes": []
+    },
+    {
+      "actor": "SkeletalMeshActor_1",
+      "label": "SKM_Qianyu",
+      "location": "<Struct 'Vector' (0x0000026421B08830) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421B08830) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "meshes": [
+        {
+          "component": "SKM_Base",
+          "slots": [
+            "M_actor_chen_body_01_001",
+            "M_actor_chen_body_01_002",
+            "M_actor_chen_cloth_01",
+            "Chen_cloth_outline",
+            "M_actor_chen_cloth_01_001",
+            "M_eyeshadow_common_01",
+            "M_actor_chen_face_01_002",
+            "M_actor_chen_brow_01_002",
+            "M_actor_chen_iris_01_002",
+            "M_actor_chen_hair_01_001",
+            "M_hairshadow_common_03_001"
+          ],
+          "materials": [
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Qianyu_Skin.MI_Qianyu_Skin",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst.MI_Chen_Face_Inst",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Qianyu_Cloth_01.MI_Qianyu_Cloth_01",
+            "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+            "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+            "/Game/EndfieldRender/Character/Common/Materials/MI_Eye_Shadow.MI_Eye_Shadow",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Eyebrow.MI_Eyebrow",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Eye.MI_Chen_Eye",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair.MI_Chen_Hair",
+            "/Game/EndfieldRender/Character/Common/Materials/MI_Hair_Shadow.MI_Hair_Shadow"
+          ],
+          "asset": "<Object '/Game/EndfieldRender/Character/Qianyu/SKM_Chen.SKM_Chen' (0x000002642262A000) Class 'SkeletalMesh'>"
+        },
+        {
+          "component": "SKM_Face",
+          "slots": [
+            "M_actor_chen_body_01_001",
+            "M_actor_chen_body_01_002",
+            "M_actor_chen_cloth_01",
+            "Chen_cloth_outline",
+            "M_actor_chen_cloth_01_001",
+            "M_eyeshadow_common_01",
+            "M_actor_chen_face_01_002",
+            "M_actor_chen_brow_01_002",
+            "M_actor_chen_iris_01_002",
+            "M_actor_chen_hair_01_001",
+            "M_hairshadow_common_03_001"
+          ],
+          "materials": [
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face.MI_Chen_Face",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None"
+          ],
+          "asset": "<Object '/Game/EndfieldRender/Character/Qianyu/SKM_Chen.SKM_Chen' (0x000002642262A000) Class 'SkeletalMesh'>"
+        },
+        {
+          "component": "SKM_Outline",
+          "slots": [
+            "M_actor_chen_body_01_001",
+            "Commom_outline",
+            "M_actor_chen_cloth_01",
+            "cloth_outline",
+            "M_actor_chen_cloth_01_002",
+            "M_actor_chen_cloth_01_001",
+            "M_eyeshadow_common_01_001",
+            "M_actor_chen_face_01_001",
+            "Face_outline",
+            "M_actor_chen_brow_01_001",
+            "M_actor_chen_iris_01_001",
+            "M_actor_chen_hair_01_001",
+            "hair_outline_001",
+            "M_hairshadow_common_03_001"
+          ],
+          "materials": [
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Outline_Skin.MI_Outline_Skin",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Outline_B.MI_Outline_B",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Outline_Skin.MI_Outline_Skin",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_H.MI_Chen_H",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None"
+          ],
+          "asset": "<Object '/Game/EndfieldRender/Character/Qianyu/SKM_Chen_OutLine.SKM_Chen_OutLine' (0x0000026422626E00) Class 'SkeletalMesh'>"
+        }
+      ]
+    },
+    {
+      "actor": "NiagaraActor_1",
+      "label": "NFX_Scan",
+      "location": "<Struct 'Vector' (0x0000026421B08830) {x: -0.000000, y: -1865.098822, z: 0.000026}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421B08830) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "meshes": []
+    },
+    {
+      "actor": "SkeletalMeshActor_4",
+      "label": "SKM_Chen",
+      "location": "<Struct 'Vector' (0x0000026421B08C40) {x: -147.000000, y: -682.358558, z: -514.000000}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421B08C40) {pitch: 0.000000, yaw: 61.000000, roll: -0.000000}>",
+      "meshes": [
+        {
+          "component": "SkeletalMeshComponent0",
+          "slots": [
+            "M_actor_chen_body_01_001",
+            "M_actor_chen_body_01_002",
+            "M_actor_chen_cloth_01",
+            "Chen_cloth_outline",
+            "M_actor_chen_cloth_01_001",
+            "M_eyeshadow_common_01",
+            "M_actor_chen_face_01_002",
+            "M_actor_chen_brow_01_002",
+            "M_actor_chen_iris_01_002",
+            "M_actor_chen_hair_01_001",
+            "M_hairshadow_common_03_001"
+          ],
+          "materials": [
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Qianyu_Skin_Inst.MI_Qianyu_Skin_Inst",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Qianyu_Skin_Inst_Inst.MI_Qianyu_Skin_Inst_Inst",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Qianyu_Cloth_01_Inst.MI_Qianyu_Cloth_01_Inst",
+            "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+            "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+            "/Game/EndfieldRender/Character/Common/Materials/MI_Eye_Shadow.MI_Eye_Shadow",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Qianyu_Skin_Inst_Inst.MI_Qianyu_Skin_Inst_Inst",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair_Inst.MI_Chen_Hair_Inst",
+            "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None.MI_Chen_BFO_None"
+          ],
+          "asset": "<Object '/Game/EndfieldRender/Character/Qianyu/SKM_Chen.SKM_Chen' (0x000002642262A000) Class 'SkeletalMesh'>"
+        }
+      ]
+    },
+    {
+      "actor": "CameraActor_0",
+      "label": "CameraActor0",
+      "location": "<Struct 'Vector' (0x0000026421B08C40) {x: 0.923467, y: 220.085651, z: 143.780446}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421B08C40) {pitch: 0.957953, yaw: -88.164466, roll: 0.000000}>",
+      "meshes": []
+    },
+    {
+      "actor": "StaticMeshActor_2",
+      "label": "Plane",
+      "location": "<Struct 'Vector' (0x0000026421B08CE0) {x: 0.000000, y: 0.000000, z: 0.000000}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421B08CE0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "meshes": [
+        {
+          "component": "StaticMeshComponent0",
+          "slots": [
+            "lambert1"
+          ],
+          "materials": [
+            "/Game/EndfieldRender/Character/Common/Materials/M_Ground_Inst.M_Ground_Inst"
+          ],
+          "asset": null
+        }
+      ]
+    },
+    {
+      "actor": "ExponentialHeightFog_1",
+      "label": "ExponentialHeightFog",
+      "location": "<Struct 'Vector' (0x0000026421B08D80) {x: 189.539153, y: -1482.694252, z: -0.000008}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421B08D80) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "meshes": []
+    },
+    {
+      "actor": "LevelSequenceActor_0",
+      "label": "LS_Main",
+      "location": "<Struct 'Vector' (0x0000026421B08DD0) {x: -44.707093, y: -456.210908, z: 60.347888}>",
+      "rotation": "<Struct 'Rotator' (0x0000026421B08DD0) {pitch: 0.000000, yaw: 0.000000, roll: 0.000000}>",
+      "meshes": []
+    }
+  ],
+  "sha256": {
+    "Content/EndfieldRender/Character/Common/Materials/M_Common_Hair.uasset": "cb138ba77826687382e4cc26e18d5f3976dcb48978b31e63dbf006b1fd932aae",
+    "Content/EndfieldRender/Character/Common/Materials/MI_Hair_Shadow.uasset": "d53e0e239ff5c3c6c40f154cdd8e6b08759f7c6c26b275ce82c76a7a212e5032",
+    "Content/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair.uasset": "80c86f4808d2edbcc5f498919ed4785ba26cecc846c33da88646fc674af964ec",
+    "Content/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair_Inst.uasset": "e7a029a5f8429df853a02694119a0fc791a5c14ed1ce8be19db74abdb42ac1df",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.uasset": "eaa037c2e5c8345f029bbd0dc1035472a4c619d646768644edaf43ca1c8e47cd",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_VertexMask.uasset": "038544cebee107ff2943077404880779daac339d325aab98240ad419e30a1331",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_Mask.uasset": "47ce784005f862fb705527a72797808eaafe80a9d7faba919394ff282c1ccb6d",
+    "Content/EndfieldRender/Character/Common/Materials/M_Shadow.uasset": "33abf3e1a631da99aec9988c78ea52beebe302a526555f8cebee8fa6a6cb5a01",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend.uasset": "cfc34122b4b7c3ae504aa3ab63c9863684486a14679550c0fc3e3f04e6562d54",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.uasset": "f59272ffe1de1761484025b17aad742d34ad46746cb30878655b3261b79ed632",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap.uasset": "5b3f0444679c46d06dc581f07c741fca6ceada3a9e4c0baad70ecd40beac886c",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialTools/CB_KK_Spe_Ramp.uasset": "a793ac358712bfba17e5846db975557e3459f678281b7ef046ebb511dd2bc4d4",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialTools/CL_Render.uasset": "4dd26a0814c791c9069219f01ce9d16ee385d6ce850824a1c6e0bca5fd080a4c",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialTools/MPC_Render.uasset": "0c1b7778c9f5cd19a415cfa3e99116c47efaca20d029331f84ce07037a5cc9ec",
+    "Content/EndfieldRender/Character/Common/Tex/MatCap/HairG.uasset": "96e7de67c02e73d34e2601b8f84bf192b95b4186e958c9ea881f63277ca39fd1",
+    "Content/EndfieldRender/Character/Common/Tex/MatCap/hair_s.uasset": "03384831f301f8eb7c2d5b3135e591e920a712dbc2058c7a3ebbc3b8ae6caa7f",
+    "Content/EndfieldRender/Character/Common/Tex/T_actor_common_hairline_03_M.uasset": "404f23c6226f667b08c743e91cdc395b0ae250066d59c235e12559711440f35b",
+    "Content/EndfieldRender/Character/Common/Tex/T_actor_common_hairst_01_ST.uasset": "00d962fee6916646ebd02b72e1ab026ec8edd689406305e1f7f9bb0069b45507",
+    "Content/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_cloth_01_N.uasset": "6470cfe2153ddff2693e7c648bf2899fe945d1f8b131e0e9e0669f7180e022b0",
+    "Content/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_D.uasset": "05df9178d3282f6c49d6fee0de0a27d8e2b41145f2bcd49e3b892087b5d4ddf8",
+    "Content/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_HN.uasset": "28a367ed52e7a9bc96a5f37331d64b8eaa648755562ee8d40cea93bc84f99b17",
+    "Content/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_P.uasset": "9ed3c51ff37d0095fa47eaed1b1940e07f41ad49f487b686fd73f408aded12ae",
+    "Content/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_hair_01_ST.uasset": "e8459681159c2a2d1023e3f5ed9573ec2503168bc4db7d36d514ffafa34edf39",
+    "Content/EndfieldRender/Levels/Map_Main.umap": "956c1c9ac3d5f48fb8a7bf46066ae3ebc96979a5a512539afd6702dbc33f611b"
+  },
+  "materials": {
+    "M_Common_Hair": {
+      "parent": null,
+      "blend_mode": "<BlendMode.BLEND_OPAQUE: 0>",
+      "shading_model": "<MaterialShadingModel.MSM_UNLIT: 0>",
+      "material_domain": "<MaterialDomain.MD_SURFACE: 0>",
+      "two_sided": "False",
+      "opacity_mask_clip_value": "0.0010000000474974513",
+      "base_property_overrides": null
+    },
+    "MI_Hair_Shadow": {
+      "parent": "<Object '/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow' (0x000002641176A800) Class 'Material'>",
+      "blend_mode": null,
+      "shading_model": null,
+      "material_domain": null,
+      "two_sided": null,
+      "opacity_mask_clip_value": null,
+      "base_property_overrides": "<Struct 'MaterialInstanceBasePropertyOverrides' (0x000002641DA83560) {}>"
+    },
+    "MI_Chen_Hair": {
+      "parent": "<Object '/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair.M_Common_Hair' (0x0000026411768C00) Class 'Material'>",
+      "blend_mode": null,
+      "shading_model": null,
+      "material_domain": null,
+      "two_sided": null,
+      "opacity_mask_clip_value": null,
+      "base_property_overrides": "<Struct 'MaterialInstanceBasePropertyOverrides' (0x000002641DA84D60) {}>"
+    },
+    "MI_Chen_Hair_Inst": {
+      "parent": "<Object '/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair.MI_Chen_Hair' (0x000002641DA84800) Class 'MaterialInstanceConstant'>",
+      "blend_mode": null,
+      "shading_model": null,
+      "material_domain": null,
+      "two_sided": null,
+      "opacity_mask_clip_value": null,
+      "base_property_overrides": "<Struct 'MaterialInstanceBasePropertyOverrides' (0x000002641DA85560) {}>"
+    }
+  },
+  "status": "complete"
+}
