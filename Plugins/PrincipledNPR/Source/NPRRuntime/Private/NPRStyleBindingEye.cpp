@@ -75,7 +75,7 @@ bool UNPRStyleBindingComponent::ApplyEyeConfigurations(TConstArrayView<FNPREyeSl
             OutError = TEXT("该槽已绑定 Face 材质。");
             return false;
         }
-        if ((IsValid(TargetMesh) && TargetMesh != Mesh) || Slots.Contains(Config.Slot))
+        if ((IsValid(TargetMesh) && TargetMesh != Mesh) || Slots.Contains(Config.Slot) || FindHair(Mesh, Config.Slot))
         {
             OutError = TEXT("单个 Style Binding 组件只接管一个网格，Eye 材质槽不能重复。");
             return false;

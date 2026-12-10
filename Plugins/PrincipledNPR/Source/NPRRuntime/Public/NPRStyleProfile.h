@@ -7,6 +7,7 @@
 #include "NPRToonParameters.h"
 #include "NPRMatCapParameters.h"
 #include "NPREyeParameters.h"
+#include "NPRHairParameters.h"
 #include "NPRFaceParameters.h"
 #include "NPRStyleProfile.generated.h"
 
@@ -56,6 +57,8 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Eye")
     FNPREyeParameters Eye;
 
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Hair")
+    FNPRHairParameters Hair;
     /** Typed Face style. Old assets default to all Face effects off. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Face")
     FNPRFaceParameters Face;

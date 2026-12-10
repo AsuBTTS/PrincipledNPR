@@ -57,6 +57,12 @@ TArray<FNPRMeshEffectInfo> UNPRModulationEditorLibrary::GetMeshEffects(AActor* A
                         if (MID->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRMatCapContract::Weight), Weight))
                             Add(TEXT("MatCap"), TEXT("NonPostProcess"), FString::Printf(TEXT("MatCap（权重 %.3g）"), Weight));
                     }
+                    if (Binding->FindHair(Mesh, Slot))
+                    {
+                        float Enabled = 0;
+                        if (MID->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRHairMaterial::Parameter(TEXT("Enabled"))), Enabled) && Enabled > 0)
+                            Add(TEXT("Hair"), TEXT("NonPostProcess"), TEXT("Hair / 头发特化"));
+                    }
                     if (Binding->FindFace(Mesh, Slot))
                     {
                         Add(TEXT("Face"), TEXT("NonPostProcess"), TEXT("Face / 面部特化"));

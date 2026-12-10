@@ -52,7 +52,7 @@ bool UNPRStyleBindingComponent::IsRimBoundTo(const UMeshComponent* Mesh, int32 S
     return IsValid(Mesh) && BoundMesh == Mesh && Active &&
         IsValid(Active->Get()) && SlotIndex >= 0 && SlotIndex < Mesh->GetNumMaterials() &&
         Mesh->GetMaterial(SlotIndex) == Active->Get() &&
-        (ActiveMaterials.Num() == 1 || FindMatCap(Mesh, SlotIndex) || (RimMesh == Mesh && RimSlotIndex == SlotIndex));
+        (ActiveMaterials.Num() == 1 || FindHair(Mesh, SlotIndex) || FindMatCap(Mesh, SlotIndex) || (RimMesh == Mesh && RimSlotIndex == SlotIndex));
 }
 
 bool UNPRStyleBindingComponent::OwnsBoundMaterials() const
@@ -214,6 +214,7 @@ void UNPRStyleBindingComponent::ApplySavedEffects()
 #if WITH_EDITOR
     bHadMatCapConfiguration = HasMatCapSettings();
     bHadEyeConfiguration = HasEyeSettings();
+    bHadHairConfiguration = HasHairSettings();
     bHadFaceConfiguration = HasFaceSettings();
 #endif
     if(IsValid(ToonMesh)&&IsValid(ToonPackage))
@@ -237,6 +238,11 @@ void UNPRStyleBindingComponent::ApplySavedEffects()
     if (!ApplyConfiguredEye(EyeError))
     {
         UE_LOG(LogTemp, Warning, TEXT("NPR Eye binding on '%s' was not restored: %s"), *GetNameSafe(GetOwner()), *EyeError);
+    }
+    FString HairError;
+    if (!ApplyConfiguredHair(HairError))
+    {
+        UE_LOG(LogTemp, Warning, TEXT("NPR Hair binding on '%s' was not restored: %s"), *GetNameSafe(GetOwner()), *HairError);
     }
     FString FaceError;
     if (!ApplyConfiguredFace(FaceError))
@@ -274,11 +280,17 @@ bool UNPRStyleBindingComponent::ApplyPackage(UMeshComponent* Mesh, const UNPRBac
             OutError = FString::Printf(TEXT("Invalid, missing or duplicate material slot %d."), Slot.SlotIndex);
             return false;
         }
+        if (PreHairMaterials.Contains(Slot.SlotIndex))
+        {
+            OutError = TEXT("请先恢复该槽的 Hair 材质，再更换底层材质包。");
+            return false;
+        }
         Slots.Add(Slot.SlotIndex);
     }
 
     TMap<int32, TObjectPtr<UMaterialInstanceDynamic>> NewMaterials;
     TMap<int32, TObjectPtr<UMaterialInstanceDynamic>> RetainedEyeBases;
+    TMap<int32, TObjectPtr<UMaterialInstanceDynamic>> RetainedHairBases;
     for (const FNPRBackendMaterialSlot& Slot : Package->MaterialSlots)
     {
         const auto* MatCap = FindMatCap(Mesh, Slot.SlotIndex);
@@ -323,6 +335,14 @@ bool UNPRStyleBindingComponent::ApplyPackage(UMeshComponent* Mesh, const UNPRBac
                 if (auto* Existing = GetOwnedMaterial(Mesh, Settings.Slot)) RetainedMatCaps.Add(Settings.Slot, Existing);
             }
         }
+        for (const auto& Hair : PreHairMaterials)
+        {
+            if (auto* Existing = GetOwnedMaterial(Mesh, Hair.Key))
+            {
+                RetainedMatCaps.FindOrAdd(Hair.Key) = Existing;
+                RetainedHairBases.Add(Hair.Key, Hair.Value);
+            }
+        }
         for (const auto& Eye : PreEyeMaterials)
         {
             if (auto* Existing = GetOwnedMaterial(Mesh, Eye.Key))
@@ -351,6 +371,7 @@ bool UNPRStyleBindingComponent::ApplyPackage(UMeshComponent* Mesh, const UNPRBac
     }
     ActiveMaterials = MoveTemp(NewMaterials);
     PreEyeMaterials = MoveTemp(RetainedEyeBases);
+    PreHairMaterials = MoveTemp(RetainedHairBases);
     SetComponentTickEnabled(!PreEyeMaterials.IsEmpty() || !ActiveFaceSlots.IsEmpty());
     return true;
 }
@@ -399,9 +420,9 @@ bool UNPRStyleBindingComponent::ApplyMatCapSlot(const FNPRMatCapSlot& Settings, 
     auto* Owned = GetOwnedMaterial(Mesh, Slot);
     // A later saved Toon or Rim graph can already contain the MatCap expressions.
     if (!bConfigure && Owned && FNPRMatCapParameters::IsSupported(Owned)) return Settings.Parameters.Apply(*Owned, OutError);
-    if (PreEyeMaterials.Contains(Slot) && (!Owned || Owned->Parent != Settings.Material))
+    if ((PreEyeMaterials.Contains(Slot) || PreHairMaterials.Contains(Slot)) && (!Owned || Owned->Parent != Settings.Material))
     {
-        OutError = TEXT("此槽正在使用 Eye。请先保存所需的 MatCap 配置，再从组合材质重新派生 Eye。");
+        OutError = TEXT("此槽正在使用 Eye 或 Hair。请先保存所需的 MatCap 配置，再从组合材质派生特化材质。");
         return false;
     }
     const auto* Previous = FindMatCap(Mesh, Slot);
@@ -586,6 +607,7 @@ void UNPRStyleBindingComponent::RestoreBaseMaterials()
     }
     ActiveMaterials.Reset();
     PreEyeMaterials.Reset();
+    PreHairMaterials.Reset();
     SetComponentTickEnabled(!ActiveFaceSlots.IsEmpty());
     OriginalMaterials.Reset();
     BoundMesh = nullptr;
@@ -612,7 +634,7 @@ void UNPRStyleBindingComponent::SuspendRuntimeMaterialsForSave()
             A.Settings.Mesh->SetMaterial(A.Settings.Slot, A.Original);
         }
     }
-    if ((!HasMatCapSettings() && !HasEyeSettings()) || !IsValid(BoundMesh)) return;
+    if ((!HasMatCapSettings() && !HasEyeSettings() && !HasHairSettings()) || !IsValid(BoundMesh)) return;
     for (const auto& Entry : OriginalMaterials)
     {
         if (GetOwnedMaterial(BoundMesh, Entry.Key))
@@ -647,6 +669,7 @@ void UNPRStyleBindingComponent::ResumeRuntimeMaterialsAfterSave()
 void UNPRStyleBindingComponent::PostEditUndo()
 {
     if (!HasMatCapSettings() && !bHadMatCapConfiguration && !HasEyeSettings() && !bHadEyeConfiguration
+        && !HasHairSettings() && !bHadHairConfiguration
         && !HasFaceSettings() && !bHadFaceConfiguration)
     {
         Super::PostEditUndo();

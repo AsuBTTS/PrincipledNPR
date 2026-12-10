@@ -1,5 +1,25 @@
 # 更新记录
 
+## Hair 颜色、透射与覆盖
+
+- 四个 Hair 模型共享色素、逐束色差、发轴旋转和预览。Texture 和 Kajiya–Kay 增加主光背光与吸收透射。Masked 刘海与半透明面部发影分别保存在对应材质槽。[Hair 颜色、透射与角色覆盖](features/hair-integration.md)
+
+## Hair Yan Fur
+
+- Hair 新增带独立皮质与髓质控制的 Yan Fur 双圆柱近似，可逐槽保存 TTˢ 和 TRTˢ。[Yan Fur](features/hair-yan-fur.md)
+
+## Hair Marschner
+
+- Hair 新增三条可独立调整的纤维散射路径，支持共享根梢颜色、独立吸收、逐槽保存和重新应用。[Marschner](features/hair-marschner.md)
+
+## Hair Kajiya–Kay
+
+- Hair 新增多层方向高光。模型切换保留两种模型的参数，预览可用同一角色和不同灯向比较光带。[Kajiya–Kay](features/hair-kajiya-kay.md)
+
+## Hair Texture
+
+- Specialized NPR 新增 Hair 的 Texture 模型。支持根梢染色、双层贴图高光，以及共享风格和逐槽覆写。[Hair Texture](features/hair-texture.md)
+
 ## 2026-12-10 Face 验收补测与界面精简
 
 - 修复在 Face 页选过第二姿态角色或主灯后切换关卡导致编辑器崩溃的问题；修复 Eye 测试残留选择导致后续测试断言失败的问题。

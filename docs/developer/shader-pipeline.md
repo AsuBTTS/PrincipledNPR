@@ -1,5 +1,17 @@
 # 渲染管线
 
+## Hair Texture
+
+`NPRHairMaterialBuilder` 在派生材质的底色与自发光引脚上组合根梢染色和两层绘制高光。材质节点负责纹理采样、乘色和插值，小段 HLSL 负责方向退化、UV 变换和混合枚举。通用光泽继续使用独立的 MatCap。[Hair Texture](../features/hair-texture.md)
+
+Kajiya–Kay 使用同一发丝方向与颜色输入，派生独立的材质图，将最多四层角域高光加到自发光。预览灯方向写入临时 MID，关卡主光从 UE Atmosphere Sun Light 0 读取。[Hair Kajiya–Kay](../features/hair-kajiya-kay.md)
+
+Marschner 使用同一发丝方向，并通过纵向和方位分布、Fresnel 和 Beer–Lambert 吸收计算 R、TT、TRT。派生图使用独立的材质标记和 MID 参数，保留源着色模型。[Hair Marschner](../features/hair-marschner.md)
+
+Yan Fur 复用外层纤维散射的角度与 Fresnel 计算，在自己的派生图中加入髓质的消光与两条较宽的散射路径。髓质半径为零时只计算原三条外层光路。[Hair Yan Fur](../features/hair-yan-fur.md)
+
+Hair 从网格切线平面解码共用发轴，将色素和逐束色差应用到四个模型的底色。Texture 和 Kajiya–Kay 的材质自定义节点分别计算单灯背光与 Beer–Lambert 透射。Masked 槽在源裁切上接入引擎 DitherTemporalAA，独立半透明发影槽保留原图的自发光和透明度输入。普通不透明发束没有刘海遮罩采样。[颜色、透射与覆盖](../features/hair-integration.md)
+
 ## Face 三路阴影合成
 
 `Tools/Face/build_face_shadow_function.py` 构造 `MF_NPRFaceShadow`。我们用原生 Lerp 节点按基础法线、Single-SDF、Multi-SDF 的顺序混合统一明暗权重，方便在主材质复用。验证材质接 `Substrate Unlit BSDF → Front Material`，把单个明暗权重读回成线性数值。`MF_NPRFaceSDFResponse` 用节点计算 Single 的左右明暗，以及 Multi 的方向和姿态距离插值，再调用 `MF_NPRFaceShadow`。两份函数都随材质图执行。自动烘焙属于编辑器，生成的有符号纹理数组由 Runtime 数据资产描述。[Face 算法与验证范围](../features/face.md)
