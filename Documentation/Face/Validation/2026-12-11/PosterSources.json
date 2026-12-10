@@ -1,0 +1,37 @@
+{
+  "poster_sha256": "7fa59cd2bc7da07bec9bb9ad969484c6e5d1fdac7ccc2e25d395298719092044",
+  "images": {
+    "精简后的 Face 页面": {
+      "source": "Documentation/Face/Validation/2026-12-10/WorkspaceDualPose.png",
+      "sha256": "d136704e8e9ba69478965bb7d570f5589786bdbbfc53c0172edd8bfc06ff4f55"
+    },
+    "第二种脸型：Wanderer": {
+      "source": "Documentation/Face/Validation/2026-12-10/WandererFace.png",
+      "sha256": "fe7d0f151887d2430c1d51b707cac116c9c7993b8b860f6fe479b3b8a587ffdd"
+    },
+    "Single-SDF 八方向扫角": {
+      "source": "Documentation/Face/Validation/2026-12-10/SingleThreshold.png",
+      "sha256": "eec55efcfc51b34ec8d292d52ddf6c52955718e18caedda7ce8b52d529484267"
+    },
+    "法线来源：原始 / 球面 / 椭球面 / 自定义": {
+      "source": "Documentation/Face/Validation/2026-12-10/NormalModes.png",
+      "sha256": "b255ca02546d2654aab70b8c7900c8b7215d3f267bcc4c7dbbc136787f66f016"
+    },
+    "接收阴影与独立自发光": {
+      "source": "Documentation/Face/Validation/2026-12-10/LightingControls.png",
+      "sha256": "dd373d828209e04baaccaf4d87dda22ba9e9db7453f5872a6ae0d57ab18fd970"
+    },
+    "Face 与头发同屏": {
+      "source": "Documentation/Face/Validation/2026-12-10/FaceHairMatrix.png",
+      "sha256": "d405079c59a45a64643eb14a4ea371c5b5cca3330244b50d35f0313905867183"
+    },
+    "双姿态图集与动画抽帧": {
+      "source": "Documentation/Face/Validation/2026-12-10/DualPoseAnimation.png",
+      "sha256": "ef9d43361463a9266a0320afef26231594b11e38af5022619fb77eba897a837d"
+    },
+    "皮肤散射：Native 与 Burley": {
+      "source": "Documentation/Face/Validation/2026-12-10/ScatterComparison.png",
+      "sha256": "c041ec5b3d0bc2f10f3825e93af0f37781afc5b0def391495700d7c7fc329c08"
+    }
+  }
+}

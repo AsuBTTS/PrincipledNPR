@@ -1,0 +1,200 @@
+[
+  {
+    "title": "保留 UV 遮罩 · 横纵灯向复拍",
+    "source": "最新 dev 复拍",
+    "path": "Validation/2026-12-11/Dev/FaceDirectionMatrix/SDF方向对比矩阵.png",
+    "sha256": "1e0a77b8fb72bc823c8265db44e9d36352e6e7ee3f21299c386a9dd4edabfab5"
+  },
+  {
+    "title": "无 UV 遮罩 · 横纵灯向复拍",
+    "source": "最新 dev 复拍",
+    "path": "Validation/2026-12-11/Dev/FaceNoUVMatrix/SDF方向对比矩阵.png",
+    "sha256": "4868be5610e91b990468d6484d7f8142c9c61d1dc997d2508e444f676a50d6e8"
+  },
+  {
+    "title": "UV 遮罩开关 · 同机位复拍",
+    "source": "最新 dev 复拍",
+    "path": "Validation/2026-12-11/Dev/FaceNoUVMatrix/UV遮罩开关对照.png",
+    "sha256": "3e328b1114a3eda4c0d636a2278f0a88a47e6098d01af29ba942055f847a9191"
+  },
+  {
+    "title": "固定主灯 · 角色水平旋转与俯仰复拍",
+    "source": "最新 dev 复拍",
+    "path": "Validation/2026-12-11/Dev/FaceFixedKeyMatrix/固定主灯_角色朝向_SDF矩阵.png",
+    "sha256": "d5b5411d4375e02decfa34b4bce1854d5dd55b1eb681a2a09441270b08d8db89"
+  },
+  {
+    "title": "固定主灯 · 角色水平和竖直转向",
+    "source": "历史参考",
+    "path": "Validation/FixedKeyMatrix.png",
+    "sha256": "d84782f6a1b24acec7a48a7b627068583d98572b7a516f8d4122826c30c5099b"
+  },
+  {
+    "title": "固定主灯 · 保存版",
+    "source": "历史参考",
+    "path": "Validation/FixedKeyMatrix.png",
+    "sha256": "d84782f6a1b24acec7a48a7b627068583d98572b7a516f8d4122826c30c5099b"
+  },
+  {
+    "title": "固定灯转角色 · 阴影调试",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceAnnotatedAtlas/04_固定灯转角色.png",
+    "sha256": "aa817df244e826c60d3582c55739fb0ed132fcb77fc62d9fe242db8ecbe22a1d"
+  },
+  {
+    "title": "头部水平旋转",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceTurnSweep/HeadYaw.png",
+    "sha256": "54ebdd7babdf63e5841456bbc8cd098a8cf75c223d05242c9dda667ef395181d"
+  },
+  {
+    "title": "保留 UV 遮罩 · Non-SDF / Single-SDF / Multi-SDF 横纵矩阵",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/Dev/FaceDirectionMatrix/SDF方向对比矩阵.png",
+    "sha256": "1e0a77b8fb72bc823c8265db44e9d36352e6e7ee3f21299c386a9dd4edabfab5"
+  },
+  {
+    "title": "保留 UV 遮罩 · 水平灯向",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceDirectionMatrix/水平灯向矩阵.png",
+    "sha256": "3a68b9a0433b87e5ec19e306bcb6603b95c0574d5db36b39bdd7d08a398a69d2"
+  },
+  {
+    "title": "保留 UV 遮罩 · 竖直灯向",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceDirectionMatrix/竖直灯向矩阵.png",
+    "sha256": "21c93ad2232d7ee4cce1b34983a7cb59b11cd460dc2d5a6d0874df49ca117a4a"
+  },
+  {
+    "title": "无 UV 遮罩 · Non-SDF / Single-SDF / Multi-SDF 横纵矩阵",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceNoUVMatrix/SDF方向对比矩阵.png",
+    "sha256": "fd59dcbd819d9eacf96f0abced22c798ec1ea43e2d6fe20e392a7c18b14ace58"
+  },
+  {
+    "title": "无 UV 遮罩 · 水平灯向",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceNoUVMatrix/水平灯向矩阵.png",
+    "sha256": "a27f220fd6a25612173f2430f1e6a6fe4bc735830a4bef812493bd8cc89a903a"
+  },
+  {
+    "title": "无 UV 遮罩 · 竖直灯向",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceNoUVMatrix/竖直灯向矩阵.png",
+    "sha256": "23754675906242f649d861b5649c403d6878f1e8954783115642a66e2af9c08e"
+  },
+  {
+    "title": "UV 遮罩开关 · 完整矩阵",
+    "source": "历史参考",
+    "path": "Validation/UVMaskComparison.png",
+    "sha256": "ebc015bef3abc600004f87ea678f056185ca23851d5997e3a32ef6aac2081a26"
+  },
+  {
+    "title": "UV 遮罩开关 · 保存版",
+    "source": "历史参考",
+    "path": "Validation/UVMaskComparison.png",
+    "sha256": "ebc015bef3abc600004f87ea678f056185ca23851d5997e3a32ef6aac2081a26"
+  },
+  {
+    "title": "水平极端灯向 · 实际效果与阴影权重",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceTurnSweep/LampHorizontal.png",
+    "sha256": "1120fa3c7619dd7994af0670cd42205263609c4f5f09972554fdf04f82fb191b"
+  },
+  {
+    "title": "竖直极端灯向 · 实际效果与阴影权重",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceTurnSweep/LampVertical.png",
+    "sha256": "f9bf04e238c497ce241c78245ed7407fa3c3db2088d9334e26e5a0465d719f81"
+  },
+  {
+    "title": "Single-SDF · 阈值图和镜像扫角",
+    "source": "历史参考",
+    "path": "Validation/2026-12-10/SingleThreshold.png",
+    "sha256": "eec55efcfc51b34ec8d292d52ddf6c52955718e18caedda7ce8b52d529484267"
+  },
+  {
+    "title": "关键案例与原始图层",
+    "source": "历史参考",
+    "path": "Validation/DirectionalLayers.png",
+    "sha256": "c1e77559af538275408cfa72a356d814c0f07140293ae2329e8782990a6defcd"
+  },
+  {
+    "title": "陈千语 · 烘焙图集全层",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceAnnotatedAtlas/01_原始85层.png",
+    "sha256": "8683cbdc648e7fecc18755ac3e78000ebe7977e157b110957ac53a06220e2a27"
+  },
+  {
+    "title": "烘焙图集 · 水平转灯",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceAnnotatedAtlas/02_水平转灯.png",
+    "sha256": "a405c1a58c1e2678a39c54103928d3598f9594b7b90249ac1305d2e55c20c326"
+  },
+  {
+    "title": "烘焙图集 · 灯光升降",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceAnnotatedAtlas/03_灯高低.png",
+    "sha256": "d5db4924585a4698d5731370c0e46885db20e9a37f008d603c476aa93de19a57"
+  },
+  {
+    "title": "阴影路径拆分",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceAnnotatedAtlas/05_路径拆分.png",
+    "sha256": "9a9f3ef14d17027529fff9d8ba0773efdded35fed7e0a6bb772ab3c0ad579d55"
+  },
+  {
+    "title": "法线代理与 SDF 隔离",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceTurnSweep/SourceIsolation.png",
+    "sha256": "7f51315b53c125277359f96a4c52f06057294a5aa58709bb0cb34546a587458f"
+  },
+  {
+    "title": "Wanderer · 第二种脸型",
+    "source": "历史参考",
+    "path": "Validation/2026-12-10/WandererFace.png",
+    "sha256": "fe7d0f151887d2430c1d51b707cac116c9c7993b8b860f6fe479b3b8a587ffdd"
+  },
+  {
+    "title": "法线来源与漫反射／镜面权重",
+    "source": "历史参考",
+    "path": "Validation/2026-12-10/NormalModes.png",
+    "sha256": "b255ca02546d2654aab70b8c7900c8b7215d3f267bcc4c7dbbc136787f66f016"
+  },
+  {
+    "title": "Blendable GBuffer · 散射早期实拍",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceScatterComparisonTAA/FaceScatterComparison.png",
+    "sha256": "e08d67a56c3d6d86a6a6e8529a736e63c916fe4e4b622b27358d9dc85baba8c3"
+  },
+  {
+    "title": "Adaptive GBuffer · 散射复拍",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceScatterAdaptiveWarmed/FaceScatterComparison.png",
+    "sha256": "4c00c3975d18e8964970079ee20d68e7f7d7abf3f169909b9e709a56b3f77c09"
+  },
+  {
+    "title": "接收阴影与自发光",
+    "source": "历史参考",
+    "path": "Validation/2026-12-10/LightingControls.png",
+    "sha256": "dd373d828209e04baaccaf4d87dda22ba9e9db7453f5872a6ae0d57ab18fd970"
+  },
+  {
+    "title": "Face 与 Hair · 分别切换",
+    "source": "历史参考",
+    "path": "Validation/2026-12-10/FaceHairMatrix.png",
+    "sha256": "d405079c59a45a64643eb14a4ea371c5b5cca3330244b50d35f0313905867183"
+  },
+  {
+    "title": "双姿态动画抽帧 · 下颌样本局限保留",
+    "source": "历史参考",
+    "path": "Validation/2026-12-10/DualPoseAnimation.png",
+    "sha256": "ef9d43361463a9266a0320afef26231594b11e38af5022619fb77eba897a837d"
+  },
+  {
+    "title": "Face 编辑器操作 · 序号与红框",
+    "source": "历史参考",
+    "path": "Validation/2026-12-11/History/FaceWalkthrough/Face编辑器操作标注.png",
+    "sha256": "00a1fdaa68df4754b621f00560f93ee93b6ada9d16f3f7cadc72602afa319663"
+  }
+]

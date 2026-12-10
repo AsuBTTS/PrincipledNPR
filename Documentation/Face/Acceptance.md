@@ -1,5 +1,7 @@
 # Face 验收状态
 
+[最新 dev 的 Win64 构建、打包回归和矩阵图集](DevValidation-2026-12-11.md)补充了下表的历史结果。Face 验收关卡打包通过，全项目 Cook 仍有引擎访问冲突。
+
 我们在 2026-12-10 对照 [Face Issue #6](https://github.com/AsuBTTS/PrincipledNPR/issues/6) 重新核查了 `codex/face-specialization` 分支，基线是 `dev` 的 `b6090bb`。**Issue 尚未全部完成。** 画面来自 Windows、UE 5.8.3、DX12 SM6 和 RTX 4060 Laptop GPU。两天的完整过程、图集和待决定问题见 [Face 工作记录](WorkLog-2026-12-10.md)。
 
 | Issue 验收项 | 状态 | 已有证据 | 还缺什么 |

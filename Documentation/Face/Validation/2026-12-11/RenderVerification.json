@@ -1,0 +1,44 @@
+{
+  "FaceDirectionMatrix": {
+    "matching_raw_frames": 42,
+    "unchanged_non_face_material_slots_per_frame": 10,
+    "mean_rgb_delta_8bit": {
+      "full_frame": 0.0,
+      "upper_hair_patch": 0.0,
+      "lower_clothing_patch": 0.0
+    },
+    "maximum_frame_patch_mean_rgb_delta_8bit": {
+      "full_frame": 0.0,
+      "upper_hair_patch": 0.0,
+      "lower_clothing_patch": 0.0
+    }
+  },
+  "FaceNoUVMatrix": {
+    "matching_raw_frames": 42,
+    "unchanged_non_face_material_slots_per_frame": 10,
+    "mean_rgb_delta_8bit": {
+      "full_frame": 0.2812911745101686,
+      "upper_hair_patch": 0.4757800884066709,
+      "lower_clothing_patch": 0.2026002997525175
+    },
+    "maximum_frame_patch_mean_rgb_delta_8bit": {
+      "full_frame": 0.2826588948567708,
+      "upper_hair_patch": 0.48147679324894516,
+      "lower_clothing_patch": 0.20421706989247312
+    }
+  },
+  "FaceFixedKeyMatrix": {
+    "matching_raw_frames": 54,
+    "unchanged_non_face_material_slots_per_frame": 10,
+    "mean_rgb_delta_8bit": {
+      "full_frame": 0.6165202105486834,
+      "upper_hair_patch": 0.4722999687451164,
+      "lower_clothing_patch": 2.8888230328222497
+    },
+    "maximum_frame_patch_mean_rgb_delta_8bit": {
+      "full_frame": 0.8508313496907552,
+      "upper_hair_patch": 0.49457805907172997,
+      "lower_clothing_patch": 4.154681899641577
+    }
+  }
+}

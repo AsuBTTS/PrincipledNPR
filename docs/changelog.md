@@ -1,5 +1,10 @@
 # 更新记录
 
+## Face 最新 dev 验收图集
+
+- 文档目录拆成“通用”和“特化”，Face 的使用说明、工作记录、验收和矩阵图集放在同一个入口。
+- 更新 138 张复拍的矩阵和 Win64 验收结果。Face 关卡打包回归通过，全项目 Cook 仍有引擎访问冲突。[Face 验收与矩阵图集](features/face-validation-gallery.md)
+
 ## Hair 颜色、透射与覆盖
 
 - 四个 Hair 模型共享色素、逐束色差、发轴旋转和预览。Texture 和 Kajiya–Kay 增加主光背光与吸收透射。Masked 刘海与半透明面部发影分别保存在对应材质槽。[Hair 颜色、透射与角色覆盖](features/hair-integration.md)

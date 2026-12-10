@@ -1,0 +1,65 @@
+{
+  "base_commit": "ab5b90c",
+  "engine": "5.8.3",
+  "platform": "Win64 Development",
+  "results": [
+    {
+      "stage": "Editor 编译",
+      "log_excerpt": [
+        "Result: Succeeded"
+      ]
+    },
+    {
+      "stage": "Game 编译",
+      "log_excerpt": [
+        "Result: Succeeded"
+      ]
+    },
+    {
+      "stage": "全资产 Cook",
+      "log_excerpt": [
+        "LogWindows: Error: Unhandled Exception: EXCEPTION_ACCESS_VIOLATION reading address 0x0000000000000060",
+        "AutomationTool exiting with ExitCode=25 (Error_UnknownCookFailure)"
+      ]
+    },
+    {
+      "stage": "全资产 Cook 复跑",
+      "log_excerpt": [
+        "LogWindows: Error: Unhandled Exception: EXCEPTION_ACCESS_VIOLATION reading address 0x0000000000000060",
+        "AutomationTool exiting with ExitCode=25 (Error_UnknownCookFailure)"
+      ]
+    },
+    {
+      "stage": "全部关卡及依赖 Cook",
+      "log_excerpt": [
+        "LogWindows: Error: Unhandled Exception: EXCEPTION_ACCESS_VIOLATION reading address 0x0000000000000060",
+        "AutomationTool exiting with ExitCode=25 (Error_UnknownCookFailure)"
+      ]
+    },
+    {
+      "stage": "Face 验收关卡 Cook 与打包",
+      "log_excerpt": [
+        "LogCook: Display: Cooked packages 579 Packages Remain 0 Total 579",
+        "BUILD SUCCESSFUL",
+        "AutomationTool exiting with ExitCode=0 (Success)"
+      ]
+    },
+    {
+      "stage": "打包回归",
+      "log_excerpt": [
+        "[2026.12.10-17.35.53:443][270]LogAutomationController: Display: Test Completed. Result={Success} Name={RestoredMap} Path={NPR.Face.RestoredMap}"
+      ]
+    },
+    {
+      "stage": "编辑器定向回归",
+      "log_excerpt": [
+        "[2026.12.10-17.49.20:366][610]LogAutomationController: Display: Test Completed. Result={Success} Name={DistanceGrid} Path={NPR.Face.DistanceGrid}",
+        "[2026.12.10-17.49.20:415][613]LogAutomationController: Display: Test Completed. Result={Success} Name={DistanceTransform} Path={NPR.Face.DistanceTransform}",
+        "[2026.12.10-17.49.22:910][616]LogAutomationController: Display: Test Completed. Result={Success} Name={DualPoseWorkspace} Path={NPR.Face.DualPoseWorkspace}",
+        "[2026.12.10-17.49.22:966][619]LogAutomationController: Display: Test Completed. Result={Success} Name={StyleParameters} Path={NPR.Face.StyleParameters}",
+        "[2026.12.10-17.49.26:767][622]LogAutomationController: Display: Test Completed. Result={Success} Name={EditorWorkflow} Path={NPR.Hair.EditorWorkflow}",
+        "[2026.12.10-17.49.29:055][695]LogAutomationController: Display: Test Completed. Result={Success} Name={WidgetRender} Path={NPR.Toon.WidgetRender}"
+      ]
+    }
+  ]
+}

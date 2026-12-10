@@ -346,6 +346,7 @@ const documentationPages = [
  ['Documentation/Face/Implementation.md', 'docs/features/face.md'],
  ['Documentation/Face/Acceptance.md', 'docs/reference/face-validation.md'],
  ['Documentation/Face/WorkLog-2026-12-10.md', 'docs/reference/face-worklog.md'],
+ ['Documentation/Face/DevValidation-2026-12-11.md', 'docs/features/face-validation-gallery.md'],
  ['Documentation/Eye/EyeParameters.v1.md', 'docs/developer/eye-parameters.md'],
  ['Documentation/Eye/Validation/OpticsProbe.md', 'docs/reference/eye-optics.md'],
  ['Documentation/Eye/Validation/Demo.md', 'docs/reference/eye-demo.md'],
