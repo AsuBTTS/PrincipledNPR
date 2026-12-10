@@ -1,0 +1,15 @@
+case,reference,skin_center_rgb_mae,skin_center_ge4_pct,upper_face_rgb_mae,upper_face_ge4_pct
+PoseBase,PoseBase,0.0,0.0,0.0,0.0
+PoseSide,PoseFront,0.49307,0.265,3.86284,29.3288
+PoseFront,PoseBase,0.48746,0.1111,0.56503,1.9107
+HeadLeft,PoseFront,26.30894,87.2606,52.56887,97.9111
+HeadLeftLightMatched,HeadLeft,1.49781,7.8574,1.86062,17.4092
+HeadLeftSide,HeadLeft,3.50057,11.1662,8.29144,41.8572
+HeadRight,PoseFront,26.37021,87.3718,47.51094,96.4409
+JawOpen,PoseBase,0.79936,0.4873,0.50728,0.7623
+JawOpenSide,PoseSide,0.81153,0.4788,0.502,0.7178
+BrowsRaised,PoseBase,0.47825,0.094,0.50556,0.7475
+Clip08,PoseBase,2.00715,7.6351,15.86612,53.9996
+Clip16,PoseBase,5.16376,26.1457,28.79175,74.1857
+Clip32,PoseBase,5.9224,34.4306,40.25689,82.7294
+PoseRepeat,PoseBase,0.48467,0.0855,0.51299,0.8217

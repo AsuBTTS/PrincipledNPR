@@ -1,0 +1,45 @@
+{
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "state": "failed",
+  "captures": {
+    "ShadowOff": [
+      186.2,
+      138.8,
+      134.73333333333332
+    ],
+    "ShadowOn": [
+      186.06666666666666,
+      138.66666666666666,
+      134.6
+    ],
+    "ShadowHalf": [
+      186.33333333333334,
+      139.0,
+      134.86666666666667
+    ],
+    "EmissionShadowed": [
+      185.2,
+      200.0,
+      142.66666666666666
+    ],
+    "EmissionUnshadowed": [
+      185.13333333333333,
+      199.8,
+      142.6
+    ],
+    "EmissionOnly": [
+      183.0,
+      199.2,
+      139.73333333333332
+    ],
+    "RestoreOriginal": [
+      168.33333333333334,
+      137.6,
+      122.0
+    ]
+  },
+  "slot": 6,
+  "blocker_distance_cm": 120,
+  "blocker_width_cm": 60,
+  "error": "Traceback (most recent call last):\n  File \"E:/Codex/face-specialization/PrincipledNPR/Tools/Face/verify_face_lighting_controls.py\", line 99, in tick\n    assert c[\"ShadowOn\"][0] + 4 < c[\"ShadowOff\"][0], c\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'ShadowOff': [186.2, 138.8, 134.73333333333332], 'ShadowOn': [186.06666666666666, 138.66666666666666, 134.6], 'ShadowHalf': [186.33333333333334, 139.0, 134.86666666666667], 'EmissionShadowed': [185.2, 200.0, 142.66666666666666], 'EmissionUnshadowed': [185.13333333333333, 199.8, 142.6], 'EmissionOnly': [183.0, 199.2, 139.73333333333332], 'RestoreOriginal': [168.33333333333334, 137.6, 122.0]}\n"
+}

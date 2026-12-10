@@ -20,6 +20,20 @@
 
 - Specialized NPR 新增 Hair 的 Texture 模型。支持根梢染色、双层贴图高光，以及共享风格和逐槽覆写。[Hair Texture](features/hair-texture.md)
 
+## 2026-12-10 Face 验收补测与界面精简
+
+- 修复在 Face 页选过第二姿态角色或主灯后切换关卡导致编辑器崩溃的问题；修复 Eye 测试残留选择导致后续测试断言失败的问题。
+- Rim、Surface 和 Face 双姿态测试不再写入 `Documentation/` 或 `Content/NPR/Face`，被覆盖的历史验收图已恢复。
+- 精简 NPR 调制窗口的导航、按钮和提示文字；Face 页顶栏分为烘焙、预览、预设三组。
+- 新增第二种脸型、Single 扫角、法线来源、接收阴影、Face 与头发同屏、双姿态动画、散射对照七组 UE 图集；六个模块 29 项回归 28 项通过。[Face 工作记录](reference/face-worklog.md) · [验收状态](reference/face-validation.md)
+
+## 2026-12-09 Face 开发记录
+
+- 接入 Face 角色材质和调制页。网格烘焙采用更密的方向样本并支持圆顺影形，减轻脸颊和眼窝附近的折线。
+
+- 增加手绘和网格姿态的多方向 UV 距离图集烘焙入口，以及三路阴影的材质函数。Style Profile 支持保存 Face 类型化值与字段覆盖。[Face 实现范围和操作](features/face.md)
+- Face 文档加入带序号的编辑器截图、固定主灯矩阵、数据流与模块架构。[逐项验收状态](reference/face-validation.md)
+
 ## 2026-12-06：材质槽隔离与陈千语眼部对照
 
 - Toon、Eye 和 MatCap 的槽位列表增加逐行隔离，工具栏状态与当前槽同步；隔离只影响预览副本。

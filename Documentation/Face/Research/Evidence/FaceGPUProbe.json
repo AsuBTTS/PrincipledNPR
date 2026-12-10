@@ -1,0 +1,389 @@
+{
+  "renderer": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+  "opengl": "3.3.0 - Build 32.0.101.7088",
+  "sample_size": 160,
+  "yaw_keys_deg": [
+    -135,
+    -90,
+    -45,
+    0,
+    45,
+    90,
+    135
+  ],
+  "pitch_keys_deg": [
+    -45,
+    0,
+    45
+  ],
+  "cases": {
+    "Texture only": {
+      "arguments": [
+        0,
+        49,
+        41
+      ],
+      "sha256_rgb_bottom_up": "d20f35dffa1a56b693474dd02f2ade106109d3836a4c6e14fee53ca4a7170af4"
+    },
+    "Proxy normal": {
+      "arguments": [
+        1,
+        49,
+        41
+      ],
+      "sha256_rgb_bottom_up": "075ddf62812fdd20744fc62b7becbe7b284edac9d4565b62c85b89a9ac5d650f"
+    },
+    "Yaw SDF": {
+      "arguments": [
+        2,
+        49,
+        41
+      ],
+      "sha256_rgb_bottom_up": "b2ba794a4555c1972c9299705aa72d68aa08b87e9688e91bd62cd79c7951d5ef"
+    },
+    "Multi SDF": {
+      "arguments": [
+        3,
+        49,
+        41
+      ],
+      "sha256_rgb_bottom_up": "1ab00e34e0eee85266a9a6a9854155528622db6f8a71cf07ecba7eb1098f66e8"
+    },
+    "Hybrid": {
+      "arguments": [
+        4,
+        49,
+        41
+      ],
+      "sha256_rgb_bottom_up": "16a141ca0d74a6f751be2bd61b5a83be8978a8e0c099231d68dcabbbd2162ff7"
+    },
+    "Below, yaw-only": {
+      "arguments": [
+        2,
+        49,
+        -41
+      ],
+      "sha256_rgb_bottom_up": "b2ba794a4555c1972c9299705aa72d68aa08b87e9688e91bd62cd79c7951d5ef"
+    },
+    "Below, multi": {
+      "arguments": [
+        3,
+        49,
+        -41
+      ],
+      "sha256_rgb_bottom_up": "5ab9581d3e9a8f5fa959f4edd8391db401b8a19bda670813fd01e6e551107c93"
+    },
+    "Upper side, multi": {
+      "arguments": [
+        3,
+        49,
+        41
+      ],
+      "sha256_rgb_bottom_up": "1ab00e34e0eee85266a9a6a9854155528622db6f8a71cf07ecba7eb1098f66e8"
+    },
+    "Head yaw 32": {
+      "arguments": [
+        3,
+        81,
+        41,
+        32
+      ],
+      "sha256_rgb_bottom_up": "1ab00e34e0eee85266a9a6a9854155528622db6f8a71cf07ecba7eb1098f66e8"
+    },
+    "Back light": {
+      "arguments": [
+        3,
+        178,
+        0
+      ],
+      "sha256_rgb_bottom_up": "f5a5c6ec322ab728f2aadb673a7ce7dbb6e5f810df535740bf98d35097f664bd"
+    },
+    "Broad matched": {
+      "arguments": [
+        3,
+        22,
+        21,
+        0,
+        "Broad"
+      ],
+      "sha256_rgb_bottom_up": "6083066a12505c3a5e963cbb0c65aebe65737c18aa44df0d334567b29437455e"
+    },
+    "Jaw, neutral atlas": {
+      "arguments": [
+        3,
+        28,
+        -26,
+        0,
+        "JawOpen",
+        "Neutral"
+      ],
+      "sha256_rgb_bottom_up": "bd81cadd7598de4904657d1c03b71213000f2d7293d5927842fd85f9b6ddbc9e"
+    },
+    "Jaw, matched atlas": {
+      "arguments": [
+        3,
+        28,
+        -26,
+        0,
+        "JawOpen"
+      ],
+      "sha256_rgb_bottom_up": "ba039d12593134a30ef126afb2f7b7bd15f70fa7773ff74c89d8403f6dbed849"
+    },
+    "Hard seam left": {
+      "arguments": [
+        5,
+        -1,
+        0
+      ],
+      "sha256_rgb_bottom_up": "ccf9d1d7780d9d40c2e7cb26ff73c167966f9232593e7703941c235e9d28ae4c"
+    },
+    "Hard seam right": {
+      "arguments": [
+        5,
+        1,
+        0
+      ],
+      "sha256_rgb_bottom_up": "9b194c82bb1c2bcf491ac52f7f3a65944989989ec8cb930a9cfc588dc8db9348"
+    }
+  },
+  "held_out_mask_comparison": [
+    {
+      "form": "Neutral",
+      "yaw": 22,
+      "pitch": 21,
+      "IoU": {
+        "Texture": 0.82087,
+        "Normal": 0.91797,
+        "YawSDF": 0.98197,
+        "MultiSDF": 0.97653,
+        "Hybrid": 0.97101
+      }
+    },
+    {
+      "form": "Neutral",
+      "yaw": -63,
+      "pitch": -26,
+      "IoU": {
+        "Texture": 0.66274,
+        "Normal": 0.68998,
+        "YawSDF": 0.72805,
+        "MultiSDF": 0.78711,
+        "Hybrid": 0.77736
+      }
+    },
+    {
+      "form": "Neutral",
+      "yaw": 49,
+      "pitch": 41,
+      "IoU": {
+        "Texture": 0.7363,
+        "Normal": 0.69743,
+        "YawSDF": 0.84167,
+        "MultiSDF": 0.94959,
+        "Hybrid": 0.93953
+      }
+    },
+    {
+      "form": "Neutral",
+      "yaw": 0,
+      "pitch": 80,
+      "IoU": {
+        "Texture": 0.36453,
+        "Normal": 0.84843,
+        "YawSDF": 0.45384,
+        "MultiSDF": 0.47526,
+        "Hybrid": 0.81698
+      }
+    },
+    {
+      "form": "Neutral",
+      "yaw": 0,
+      "pitch": -86,
+      "IoU": {
+        "Texture": 0.46673,
+        "Normal": 0.97515,
+        "YawSDF": 0.97033,
+        "MultiSDF": 0.97033,
+        "Hybrid": 0.98034
+      }
+    },
+    {
+      "form": "Neutral",
+      "yaw": 125,
+      "pitch": 10,
+      "IoU": {
+        "Texture": 0.0,
+        "Normal": 0.0,
+        "YawSDF": 0.0,
+        "MultiSDF": 0.0,
+        "Hybrid": 0.0
+      }
+    },
+    {
+      "form": "Broad",
+      "yaw": 22,
+      "pitch": 21,
+      "IoU": {
+        "Texture": 0.70861,
+        "Normal": 0.92048,
+        "YawSDF": 0.98381,
+        "MultiSDF": 0.97259,
+        "Hybrid": 0.96748
+      }
+    },
+    {
+      "form": "Broad",
+      "yaw": -63,
+      "pitch": -26,
+      "IoU": {
+        "Texture": 0.60031,
+        "Normal": 0.72043,
+        "YawSDF": 0.74441,
+        "MultiSDF": 0.80077,
+        "Hybrid": 0.79328
+      }
+    },
+    {
+      "form": "Broad",
+      "yaw": 49,
+      "pitch": 41,
+      "IoU": {
+        "Texture": 0.6556,
+        "Normal": 0.72292,
+        "YawSDF": 0.82951,
+        "MultiSDF": 0.95272,
+        "Hybrid": 0.94589
+      }
+    },
+    {
+      "form": "Broad",
+      "yaw": 0,
+      "pitch": 80,
+      "IoU": {
+        "Texture": 0.33581,
+        "Normal": 0.86731,
+        "YawSDF": 0.45998,
+        "MultiSDF": 0.4801,
+        "Hybrid": 0.8278
+      }
+    },
+    {
+      "form": "Broad",
+      "yaw": 0,
+      "pitch": -86,
+      "IoU": {
+        "Texture": 0.43195,
+        "Normal": 0.96868,
+        "YawSDF": 0.96204,
+        "MultiSDF": 0.96204,
+        "Hybrid": 0.97709
+      }
+    },
+    {
+      "form": "Broad",
+      "yaw": 125,
+      "pitch": 10,
+      "IoU": {
+        "Texture": 0.0,
+        "Normal": 0.0,
+        "YawSDF": 0.0,
+        "MultiSDF": 0.0,
+        "Hybrid": 0.0
+      }
+    },
+    {
+      "form": "JawOpen",
+      "yaw": 22,
+      "pitch": 21,
+      "IoU": {
+        "Texture": 0.82312,
+        "Normal": 0.89304,
+        "YawSDF": 0.98086,
+        "MultiSDF": 0.96937,
+        "Hybrid": 0.96301
+      }
+    },
+    {
+      "form": "JawOpen",
+      "yaw": -63,
+      "pitch": -26,
+      "IoU": {
+        "Texture": 0.65513,
+        "Normal": 0.68716,
+        "YawSDF": 0.75864,
+        "MultiSDF": 0.8051,
+        "Hybrid": 0.79664
+      }
+    },
+    {
+      "form": "JawOpen",
+      "yaw": 49,
+      "pitch": 41,
+      "IoU": {
+        "Texture": 0.75411,
+        "Normal": 0.68966,
+        "YawSDF": 0.77945,
+        "MultiSDF": 0.94894,
+        "Hybrid": 0.94112
+      }
+    },
+    {
+      "form": "JawOpen",
+      "yaw": 0,
+      "pitch": 80,
+      "IoU": {
+        "Texture": 0.39095,
+        "Normal": 0.7381,
+        "YawSDF": 0.391,
+        "MultiSDF": 0.43044,
+        "Hybrid": 0.72158
+      }
+    },
+    {
+      "form": "JawOpen",
+      "yaw": 0,
+      "pitch": -86,
+      "IoU": {
+        "Texture": 0.39789,
+        "Normal": 0.80693,
+        "YawSDF": 0.8123,
+        "MultiSDF": 0.8123,
+        "Hybrid": 0.79716
+      }
+    },
+    {
+      "form": "JawOpen",
+      "yaw": 125,
+      "pitch": 10,
+      "IoU": {
+        "Texture": 0.0,
+        "Normal": 0.0,
+        "YawSDF": 0.0,
+        "MultiSDF": 0.0,
+        "Hybrid": 0.0
+      }
+    }
+  ],
+  "comparisons": {
+    "hard_seam_minus1_plus1": 17.42594,
+    "soft_seam_minus1_plus1": 3.3402,
+    "multi_seam_minus1_plus1": 0.04598,
+    "head_yaw_compensation": 0.0,
+    "jaw_using_neutral_bake": {
+      "Texture": 0.81483,
+      "Normal": 0.88148,
+      "YawSDF": 0.91046,
+      "MultiSDF": 0.92318,
+      "Hybrid": 0.9226
+    },
+    "jaw_using_matching_bake": {
+      "Texture": 0.81483,
+      "Normal": 0.88148,
+      "YawSDF": 0.97924,
+      "MultiSDF": 0.98777,
+      "Hybrid": 0.98842
+    },
+    "multi_yaw_sweep_max_adjacent_mae": 7.39016,
+    "multi_at_pole_yaw_minus45_plus45": 0.0
+  }
+}

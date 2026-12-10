@@ -234,7 +234,7 @@ struct SNPREyeEditor::FImpl : FNotifyHook
                     {
                         Isolation.Set(*Preview, Target.Get(), Index, State == ECheckBoxState::Checked);
                     })
-                    .ToolTipText(FText::FromString(TEXT("只显示此材质槽；取消勾选恢复全部材质。隔离只影响预览副本。")))
+                    .ToolTipText(FText::FromString(TEXT("只在预览中显示此材质槽")))
                     [ SNew(STextBlock).Text(FText::FromString(TEXT("隔离"))) ]
                 ]
             ];
@@ -327,7 +327,7 @@ struct SNPREyeEditor::FImpl : FNotifyHook
             Draft->PreviewMID->SetScalarParameterValue(NPREyeMaterial::Parameter(ESide::Secondary, TEXT("DebugView")), DebugView);
         }
         Preview->SetMaterialOverride(Target, Slot, Draft->PreviewMID.Get());
-        Status = TEXT("正在预览。应用后保存关卡可重新加载此槽的 Eye 配置。");
+        Status = TEXT("正在预览。应用后请保存关卡。");
         return true;
     }
 
@@ -386,7 +386,7 @@ struct SNPREyeEditor::FImpl : FNotifyHook
             return false;
         }
         Preview->Refresh();
-        Status = TEXT("已应用 Eye。请保存关卡以保留材质槽配置。");
+        Status = TEXT("已应用，请保存关卡。");
         return true;
     }
 
@@ -440,7 +440,7 @@ struct SNPREyeEditor::FImpl : FNotifyHook
             Profile->MarkPackageDirty();
         }
         Status = UEditorLoadingAndSavingUtils::SavePackages({Profile->GetOutermost()}, true)
-            ? TEXT("已保存外观到 Eye 风格。网格绑定仍保存在角色上。")
+            ? TEXT("已保存到 Eye 风格。")
             : TEXT("保存 Eye 风格失败，编辑仍在内存中。");
         Details->ForceRefresh();
     }

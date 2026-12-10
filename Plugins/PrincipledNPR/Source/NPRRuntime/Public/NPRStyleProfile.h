@@ -8,6 +8,7 @@
 #include "NPRMatCapParameters.h"
 #include "NPREyeParameters.h"
 #include "NPRHairParameters.h"
+#include "NPRFaceParameters.h"
 #include "NPRStyleProfile.generated.h"
 
 class UCurveFloat;
@@ -58,6 +59,12 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Hair")
     FNPRHairParameters Hair;
+    /** Typed Face style. Old assets default to all Face effects off. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Face")
+    FNPRFaceParameters Face;
+
+    UFUNCTION(BlueprintCallable, Category = "NPR|Face")
+    bool ResolveFaceParameters(const FNPRFaceOverride& Local, FNPRFaceParameters& OutParameters, FString& OutError) const;
 
     UFUNCTION(BlueprintCallable, Category = "NPR|Eye")
     bool ResolveEyeParameters(const FNPREyeOverride& Local, FNPREyeParameters& OutParameters, FString& OutError) const;

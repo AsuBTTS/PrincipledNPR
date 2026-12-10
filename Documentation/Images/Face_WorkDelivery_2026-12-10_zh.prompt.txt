@@ -1,0 +1,90 @@
+Use case: infographic / work-delivery gallery poster (Chinese).
+Audience: project owner and teammates reviewing what was delivered for the Face specialization module of Principled NPR (UE 5.8 plugin) on 2026-12-09 to 2026-12-10.
+
+=== HARD RULES (read first) ===
+1. Images 1–8 below are REAL Unreal Engine 5.8.3 captures and real editor screenshots. Place them as-is: you may scale and crop the outer margin, but never repaint, restyle, upscale with invented detail, recolor, relight, retouch faces, or generate a "cleaner" version. Do not draw any new character, face or render.
+2. Every number in this brief must appear exactly as written. Do not round, invent, or add numbers.
+3. Problems and limits must stay visible. Do not hide or soften the "待处理" items; they are part of the delivery.
+4. Any decorative icon or diagram you add must be obviously schematic (flat icons, arrows, boxes) and must not look like a render.
+5. Footer text exactly: “图中所有画面均为 UE 5.8.3 实拍或编辑器截图，未经重绘 · 数据见 Documentation/Face/WorkLog-2026-12-10.md”
+
+=== CANVAS AND STYLE ===
+Portrait, 2:3 or longer (vertical scroll poster is fine). Dark slate background (#151A1F) matching the real captures, off-white Chinese text, one accent teal (#7FD1C3) for “已完成”, one amber (#E8B04A) for “待处理”, one coral (#E07A6A) for “问题”. Sans-serif Chinese font, large legible headings, thin 1px card outlines, generous spacing. No gradients, no glow, no 3D effects.
+
+Title exactly “Face 特化材质 · 工作交付”
+Subtitle exactly “Principled NPR · UE 5.8.3 · 2026-12-09 至 12-10 · 分支 codex/face-specialization”
+
+=== SECTION A: 一句话结论 (top banner) ===
+“五项功能已在 UE 中跑通；回归 29 项通过 28 项；头发投影、散射画面和表情样本仍待处理。”
+
+=== SECTION B: 交付清单 (4 cards in a row) ===
+Card 1 “功能” — 纹理 / 法线 / Single-SDF / Multi-SDF / 皮肤散射，各有开关和 0–1 权重；三个主材质：方向光、Native、Burley
+Card 2 “修复” — 切换关卡崩溃（World Memory Leaks）；测试间选择残留引发的断言；测试不再改写 Documentation 与 Content
+Card 3 “界面” — 导航改为“通用 / 特化”；Face 顶栏分为“烘焙 / 预览 / 预设”；约 70 条提示精简
+Card 4 “文档” — 工作记录、验收状态、7 组实测图集、GitHub Pages Wiki 页面
+
+=== SECTION C: 实测图集 (the main body, 8 panels; each panel = real image + title + 1–2 line caption + key numbers as small chips) ===
+
+Panel 1 — Image 1 = Documentation/Face/Validation/2026-12-10/WorkspaceDualPose.png
+Title “精简后的 Face 页面”
+Caption “自动化测试在双姿态烘焙后直接保存的编辑器截图。”
+Chips: “选槽” “双姿态烘焙” “距离场调试视图”
+
+Panel 2 — Image 2 = .../WandererFace.png
+Title “第二种脸型：Wanderer”
+Caption “另一套拓扑与 UV 的角色，网格烘焙 45 层图集。”
+Chips: “45 层” “左右灯向差 9.6” “高低灯向差 11.1” (units: 8 位色阶平均差)
+
+Panel 3 — Image 3 = .../SingleThreshold.png
+Title “Single-SDF 八方向扫角”
+Caption “背向和正上、正下三个方向回退到基础明暗，三种设置差为 0。右侧独立图是测试用双色图，不是角色资源。”
+Chips: “回退差 0” status chip amber “真实右侧阈值图待验证”
+
+Panel 4 — Image 4 = .../NormalModes.png
+Title “法线来源：原始 / 球面 / 椭球面 / 自定义”
+Caption “漫反射与高光各用自己的法线权重。”
+Chips: “50% / 100%” “漫反射与高光分开”
+
+Panel 5 — Image 5 = .../LightingControls.png
+Title “接收阴影与独立自发光”
+Caption “遮挡板在灯前 120 cm。接收阴影 0 → 0.5 → 1：脸部红通道 186 → 143 → 27。全部关闭后恢复原材质 168。”
+Chips: coral “需要启用全局距离场”
+
+Panel 6 — Image 6 = .../FaceHairMatrix.png
+Title “Face 与头发同屏”
+Caption “两者可以同时显示，但刘海没有投影到额头。”
+Chips: coral “头发投影待设计”
+
+Panel 7 — Image 7 = .../DualPoseAnimation.png
+Title “双姿态图集与动画抽帧”
+Caption “0–0.8 秒相邻帧平均差 1.4–4.0，没有跳变。下颌只移动 0.014 cm，不能作为表情证据。”
+Chips: amber “有效表情样本待补”
+
+Panel 8 — Image 8 = .../ScatterComparison.png
+Title “皮肤散射：Native 与 Burley”
+Caption “只改散射权重：8 mm 差 14.7 / 43.9，30 mm 差 24.2 / 16.3；重复拍摄噪声 0.01–0.05。”
+Chips: coral “Burley 灰色方块” coral “开启后颗粒感”
+
+Layout suggestion: Panels 1–2 full width (UI screenshot and character). Panels 3–8 in a 2-column grid. Keep each image's aspect ratio; do not crop away row/column labels already printed inside the images.
+
+=== SECTION D: 数字一览 (compact stat row) ===
+“29 项回归 · 28 通过” | “GPU Base Pass 0.18–0.41 ms” | “散射 Pass 0.10–0.13 ms” | “Win64 打包运行通过”
+Small note under GPU chip exactly: “两次测量差距接近一倍，只能说明没有数量级开销”
+
+=== SECTION E: 待决定 (3 amber cards) ===
+1 “法线明暗下限 0.72 写死在着色器里” — “做成参数 / 回到研究模型 / 保持并写进文档”
+2 “头发投影” — “独立发影槽 / 自定义深度或屏幕空间阴影 / 只接受静态遮挡”
+3 “表情验证” — “需要能真正驱动下颌或表情的测试资源”
+
+=== SECTION F: 剩余工作 (simple checklist, unchecked boxes) ===
+- 真实角色的独立左右阈值图；接缝与极点连续扫角
+- 散射方块与颗粒；目标平台回退复测
+- NPR.Toon.WidgetRender 既有失败
+- 修复后补跑完整 Win64 构建与 Cook
+- 属性面板字段中文化
+- 清理早期测试留在 Content/NPR 的临时资产
+
+=== DO NOT ===
+- Do not add a progress percentage, star rating, or “100% 完成”.
+- Do not add any character name other than “陈千语” and “Wanderer”, and only where captions above use them (they already appear inside the images).
+- Do not translate the panel images' embedded labels or add watermarks over them.

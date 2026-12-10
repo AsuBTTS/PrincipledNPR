@@ -1,0 +1,36 @@
+{
+  "date_taipei": "2026-12-09",
+  "renderer": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+  "opengl": "3.3.0 - Build 32.0.101.7088",
+  "diagram_inputs_sha256": {
+    "下载 (1).svg": "e9686ea2e7b16cd3c90d7900a6f550cc92e4f06fbddaa0d6f17febd74d2dd146",
+    "下载.svg": "6f326bf24b66e91118784e1f8ed6a856c60695ad8776c892e4df13430779e3d8"
+  },
+  "mesh_package": "Content/EndfieldRender/Character/Qianyu/SKM_Chen.uasset",
+  "mesh_package_sha256": "a6d1fd82e79cbe6d67508b617627c48646a9970682c1fa2cf6c3dac795313df1",
+  "FBX_sha256": "006df56cbe55b6e16e3738855d0c539eaff2736e58f50168dbf60c888f20a74f",
+  "images_and_fixture_sha256": {
+    "BakedFields.npz": "2bfd0698a0d16cccabcf0a0b6f65ab651bc82b3f03dfe57059e30fd64cd5e3e6",
+    "Captures/Chen_HeadRotation.png": "f0ecdb22aac2bacebf4146f94510de0f29b4b97f08e9360270c14032fd23e6bb",
+    "Captures/Chen_Hybrid.png": "14490a6eaf78e8567aa10cfb256e3f13cc968ab86a839ee581d49a02c62d9f65",
+    "Captures/Chen_JawPose.png": "f4a8af3f4867571ede76f3b5f187686b2a7f53e79a9e86fb2cc47e8ca95734b9",
+    "Captures/Chen_MultiSDF.png": "3f9dabce1e94bd65dfb5e80326abb635caef54e3800b99a8cd4bc18e24bb9f83",
+    "Captures/Chen_SDF_WithoutSkin.png": "d359ea47f0741a58b42731d9ca2a11b029a03a2aa2f23140c91feeee69e7ae4a",
+    "Captures/Chen_SDF_WithSkin.png": "57cf6411f28a7638102e6f44315915ad1c1d5cec06d00a8d2e20e2f51e85f19c",
+    "ChenMesh.npz": "f9626316abb1b38ee176ceeae2d8d476f54bd367d686a07b66b35b19694e69dd",
+    "DirectionsAndShapes.jpg": "4df39a88778faa33eaa0d3051268748b6ab96417d42e5eb5f8bc6afa0eba7f10",
+    "SDFTransition.jpg": "a12e1cba396020aa96aec6b239e8e9dee9c234aa764b616e86d7f4c0f4a76e43",
+    "SixPresets.jpg": "c64eaed27c4d057b0e7583c3448ca208dd7b8315a6f85fda74182c695368a15d",
+    "SkinResponse.jpg": "cfeb7fa11c55fd69ab87c4422cbb32c09b80cbec388cc420b012f387b035796e",
+    "WeightSweeps.jpg": "f8e5a68715e43e3388048e9a0d9842c4097b3a0b9a76fd9e377aef3b76545a05"
+  },
+  "algorithm_sha256": {
+    "analytic_checks.py": "3317d5a22c8ad7db294b07127aa61510aaa63d66176235d1ecaa50be1c78370a",
+    "bake.frag": "9fe757ec26c5d67014158e39912166d225b5614dce28b27b19f05fc7b022d404",
+    "convert_painted.py": "4045e4efdb8aaf0a5454379dc6773a04abd5d54e33086d11a69870c4074d230e",
+    "extract_chen.py": "958bc268a309eb6a2a0dfb5e422c6a7cb3200a52b9b69149e58879d37e734470",
+    "face.frag": "23e0d2565c924c6323e05489e718a5afcbec538fc1cc4dd4610792173b17b16b",
+    "face.vert": "48027032acafc30d759693d1b9b60c79564de5a9191d071188e86f8a0948476e",
+    "run_gpu.py": "47770b1b08ec60aaf30286028a13ebcb1f6b0bf92a2375d42272d2dcd2b915a2"
+  }
+}

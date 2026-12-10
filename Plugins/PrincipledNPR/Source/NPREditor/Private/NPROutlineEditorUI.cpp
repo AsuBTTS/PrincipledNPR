@@ -4,6 +4,7 @@
 #include "NPRMatCapEditorUI.h"
 #include "NPREyeEditorUI.h"
 #include "NPRHairEditorUI.h"
+#include "NPRFaceEditorUI.h"
 #include "NPRCharacterPreview.h"
 #include "NPRModulationEditorLibrary.h"
 #include "NPRStyleBindingComponent.h"
@@ -548,29 +549,29 @@ public:
         Content=SNew(SVerticalBox)
             + SVerticalBox::Slot().AutoHeight().Padding(8)
             [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(6,6))
-                + SWrapBox::Slot()[Light(TEXT("标准 / Studio"),0)]
-                + SWrapBox::Slot()[Light(TEXT("暖光 / Warm"),1)]
-                + SWrapBox::Slot()[Light(TEXT("侧光 / Raking"),2)]
-                + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("聚焦当前角色"))).OnClicked_Lambda([this]{Focus();return FReply::Handled();})]
+                + SWrapBox::Slot()[Light(TEXT("标准光"),0)]
+                + SWrapBox::Slot()[Light(TEXT("暖光"),1)]
+                + SWrapBox::Slot()[Light(TEXT("侧光"),2)]
+                + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("聚焦角色"))).OnClicked_Lambda([this]{Focus();return FReply::Handled();})]
                 + SWrapBox::Slot()[SNew(SButton).Text(FText::FromString(TEXT("显示全部材质"))).OnClicked_Lambda([this]{Isolate(nullptr,INDEX_NONE);return FReply::Handled();})]
                 + SWrapBox::Slot()[SNew(SCheckBox).IsChecked_Lambda([this]{return bCompare?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
                     .OnCheckStateChanged_Lambda([this](ECheckBoxState S){bCompare=S==ECheckBoxState::Checked;OriginalPane->SetVisibility(bCompare?EVisibility::Visible:EVisibility::Collapsed);bPendingFocus=true;StableSizeFrames=0;})
                     [SNew(STextBlock).Text(FText::FromString(TEXT("原材质对比")))]]]
             + SVerticalBox::Slot().AutoHeight().Padding(8,2)[SNew(STextBlock).AutoWrapText(true).Text_Lambda([this]
-                {return FText::FromString(Isolated.IsValid()?FString::Printf(TEXT("隔离预览：%s · %s（不改变关卡可见性）"),*Isolated->GetName(),Slot>=0?*FString::Printf(TEXT("槽 %d"),Slot):TEXT("整个 Mesh")):
-                    TEXT("完整角色 · 参考姿势 · 共享相机与灯光；预览副本与关卡分离"));})]
+                {return FText::FromString(Isolated.IsValid()?FString::Printf(TEXT("隔离：%s · %s"),*Isolated->GetName(),Slot>=0?*FString::Printf(TEXT("槽 %d"),Slot):TEXT("整个 Mesh")):
+                    TEXT("完整角色"));})]
             + SVerticalBox::Slot().FillHeight(1)[SNew(SSplitter)
                 + SSplitter::Slot()[SAssignNew(OriginalPane,SVerticalBox).Visibility(EVisibility::Collapsed)
-                    + SVerticalBox::Slot().AutoHeight().Padding(6)[SNew(STextBlock).Text(FText::FromString(TEXT("原材质 / Original")))]
+                    + SVerticalBox::Slot().AutoHeight().Padding(6)[SNew(STextBlock).Text(FText::FromString(TEXT("原材质")))]
                     + SVerticalBox::Slot().FillHeight(1)[Original.ToSharedRef()]]
                 + SSplitter::Slot()[SNew(SVerticalBox)
                     + SVerticalBox::Slot().AutoHeight().Padding(6)[SNew(STextBlock).Text_Lambda([this]{return FText::FromString(
-                        EffectFilter==TEXT("RimLight")?TEXT("只看 Rim Light / 当前参数"):
-                        EffectFilter==TEXT("HullOutline")?TEXT("只看反向壳描边 / 非后处理"):
-                        EffectFilter==TEXT("ScreenOutline")?TEXT("只看屏幕空间描边 / 后处理"):
-                        EffectFilter==TEXT("Surface")?TEXT("只看表面组合 / 不含 Rim 与描边"):
-                        EffectFilter==TEXT("Toon")?TEXT("Toon 表面 / 不含 Rim 与描边"):
-                        EffectFilter==TEXT("MatCap")?TEXT("MatCap / 当前材质槽"):TEXT("已应用效果组合 / 当前角色"));})]
+                        EffectFilter==TEXT("RimLight")?TEXT("仅 Rim"):
+                        EffectFilter==TEXT("HullOutline")?TEXT("仅反向壳描边"):
+                        EffectFilter==TEXT("ScreenOutline")?TEXT("仅屏幕空间描边"):
+                        EffectFilter==TEXT("Surface")?TEXT("仅表面组合"):
+                        EffectFilter==TEXT("Toon")?TEXT("仅 Toon 表面"):
+                        EffectFilter==TEXT("MatCap")?TEXT("仅 MatCap"):TEXT("当前效果"));})]
                     + SVerticalBox::Slot().FillHeight(1)[Current.ToSharedRef()]]];
     }
     virtual TSharedRef<SWidget> Widget() override { return Content.ToSharedRef(); }
@@ -792,37 +793,37 @@ public:
                 + SScrollBox::Slot().Padding(10)
                 [
                     SNew(SVerticalBox)
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(STextBlock).Text_Lambda([this]{return FText::FromString(Group.IsValid()?TEXT("NPR Outline · 角色与区域"):TEXT("NPR Outline · 单材质槽工作流"));}).Font(FCoreStyle::GetDefaultFontStyle("Bold", 16))]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(SButton).Text(FText::FromString(TEXT("使用关卡选中角色 / Use Selection"))).ToolTipText(FText::FromString(TEXT("从关卡大纲读取唯一选中的 Actor；切换当前编辑目标。预览中的点击不等同于关卡选择。"))).OnClicked_Lambda([this]{UseSelection(true); return FReply::Handled();})]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).Text(FText::FromString(TEXT("创建 / 打开角色级配置"))).ToolTipText(FText::FromString(TEXT("为关卡当前选中的 Actor 创建或打开整角色 Outline 配置；组件、材质槽和 Section 规则在 Meshes 中编辑。"))).OnClicked_Lambda([this]{ConfigureActor();return FReply::Handled();})]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(STextBlock).Text_Lambda([this]{return FText::FromString(Group.IsValid()?TEXT("角色描边"):TEXT("单槽描边"));}).Font(FCoreStyle::GetDefaultFontStyle("Bold", 16))]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(SButton).Text(FText::FromString(TEXT("读取选中角色"))).ToolTipText(FText::FromString(TEXT("读取关卡中选中的一个角色。"))).OnClicked_Lambda([this]{UseSelection(true); return FReply::Handled();})]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).Text(FText::FromString(TEXT("创建 / 打开角色级配置"))).ToolTipText(FText::FromString(TEXT("为选中角色创建或打开描边配置。"))).OnClicked_Lambda([this]{ConfigureActor();return FReply::Handled();})]
                     + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(STextBlock).Text_Lambda([this]{return FText::FromString(SelectionLabel);}).AutoWrapText(true)]
                     + SVerticalBox::Slot().AutoHeight().Padding(0, 6)
                     [SAssignNew(SlotsCombo, SComboBox<TSharedPtr<FOutlineSlot>>).OptionsSource(&Slots)
                         .Visibility_Lambda([this]{return Group.IsValid()?EVisibility::Collapsed:EVisibility::Visible;})
                         .IsEnabled_Lambda([this]{return Mesh.IsValid();})
-                        .ToolTipText(FText::FromString(TEXT("旧单槽流程：选择一个材质槽。整角色模式请编辑 Meshes → Materials，而非这里。")))
+                        .ToolTipText(FText::FromString(TEXT("单槽模式：选择材质槽")))
                         .OnGenerateWidget_Lambda([](TSharedPtr<FOutlineSlot> Slot){return SNew(STextBlock).Text(FText::FromString(Slot->Label));})
-                        .OnSelectionChanged_Lambda([this](TSharedPtr<FOutlineSlot> Slot,ESelectInfo::Type){SelectedSlot=Slot;if(!bLoadingSelection){LoadBinding();Report(Binding.IsValid()?TEXT("已读取该材质槽的持久绑定。"):TEXT("已选择材质槽；请转换并绑定后调参。"));}})
-                        [SNew(STextBlock).Text_Lambda([this]{return FText::FromString(SelectedSlot.IsValid()?SelectedSlot->Label:TEXT("选择材质槽 / Material Slot"));})]]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(SButton).Visibility_Lambda([this]{return Group.IsValid()?EVisibility::Collapsed:EVisibility::Visible;}).IsEnabled_Lambda([this]{return Mesh.IsValid() && SelectedSlot.IsValid();}).Text(FText::FromString(TEXT("转换 / 更新单槽 Outline 绑定"))).ToolTipText(FText::FromString(TEXT("需要已加载一个骨骼网格和材质槽；创建继承原材质的实例及单槽绑定。整角色模式无需此步骤。"))).OnClicked_Lambda([this]{Convert(); return FReply::Handled();})]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(STextBlock).Text_Lambda([this]{return FText::FromString(Group.IsValid()?TEXT("角色级调参：Actor → Component → Material → Section；双视口显示整组组件（参考姿势）。"):TEXT("调参：壳宽度为 cm；屏幕宽度为 px。右侧双视口同步相机。"));}).AutoWrapText(true)]
+                        .OnSelectionChanged_Lambda([this](TSharedPtr<FOutlineSlot> Slot,ESelectInfo::Type){SelectedSlot=Slot;if(!bLoadingSelection){LoadBinding();Report(Binding.IsValid()?TEXT("已读取该材质槽的持久绑定。"):TEXT("已选择材质槽，请先转换绑定。"));}})
+                        [SNew(STextBlock).Text_Lambda([this]{return FText::FromString(SelectedSlot.IsValid()?SelectedSlot->Label:TEXT("选择材质槽"));})]]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(SButton).Visibility_Lambda([this]{return Group.IsValid()?EVisibility::Collapsed:EVisibility::Visible;}).IsEnabled_Lambda([this]{return Mesh.IsValid() && SelectedSlot.IsValid();}).Text(FText::FromString(TEXT("转换单槽绑定"))).ToolTipText(FText::FromString(TEXT("为当前材质槽创建描边实例和绑定。"))).OnClicked_Lambda([this]{Convert(); return FReply::Handled();})]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(STextBlock).Text_Lambda([this]{return FText::FromString(Group.IsValid()?TEXT("角色 → 组件 → 材质 → Section"):TEXT("壳宽度单位 cm，屏幕宽度单位 px"));}).AutoWrapText(true)]
                     + SVerticalBox::Slot().AutoHeight()[Details.ToSharedRef()]
                     + SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(STextBlock).Visibility_Lambda([this]{return RenderError().IsEmpty()?EVisibility::Collapsed:EVisibility::Visible;}).ColorAndOpacity(FLinearColor(1.f,0.35f,0.25f)).Text_Lambda([this]{return FText::FromString(TEXT("描边状态：")+RenderError());}).AutoWrapText(true)]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(SButton).IsEnabled_Lambda([this]{return CanPreview();}).Text(FText::FromString(TEXT("聚焦当前角色 / Focus"))).ToolTipText(FText::FromString(TEXT("将两个预览相机同步到当前角色的正面全身视图；已处于该视角时重复点击不会改变构图。"))).OnClicked_Lambda([this]{FocusCurrent(true); return FReply::Handled();})]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(SButton).IsEnabled_Lambda([this]{return CanPreview();}).Text(FText::FromString(TEXT("聚焦角色"))).ToolTipText(FText::FromString(TEXT("两个预览相机对准当前角色全身。"))).OnClicked_Lambda([this]{FocusCurrent(true); return FReply::Handled();})]
                     + SVerticalBox::Slot().AutoHeight().Padding(0, 3)[SNew(STextBlock).Text(FText::FromString(TEXT("选择并应用基础风格预设")))]
                     + SVerticalBox::Slot().AutoHeight()
                     [SNew(SObjectPropertyEntryBox).AllowedClass(UNPROutlinePreset::StaticClass())
-                        .ToolTipText(FText::FromString(TEXT("选择新预设后立即应用；要恢复同一个预设的已保存参数，请点击下方重新应用。区域覆写来自当前关卡。")))
+                        .ToolTipText(FText::FromString(TEXT("选择后立即应用。区域覆写来自当前关卡。")))
                         .ObjectPath_Lambda([this]{return SelectedPreset.IsValid()?SelectedPreset->GetPathName():FString();})
                         .OnObjectChanged_Lambda([this](const FAssetData& Asset){SelectedPreset=Cast<UNPROutlinePreset>(Asset.GetAsset());if(SelectedPreset.IsValid())LoadPreset(SelectedPreset.Get());else Report(TEXT("已清空候选预设。当前参数仍保留。"));})]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(SButton).IsEnabled_Lambda([this]{return HasTarget() && SelectedPreset.IsValid();}).Text(FText::FromString(TEXT("重新应用所选预设"))).ToolTipText(FText::FromString(TEXT("即使预设选择没有变化，也会再次应用资产当前的基础参数；包含资产尚未保存的修改，不从磁盘重新加载。"))).OnClicked_Lambda([this]{LoadPreset(SelectedPreset.Get());return FReply::Handled();})]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(SButton).IsEnabled_Lambda([this]{return HasTarget() && SelectedPreset.IsValid();}).Text(FText::FromString(TEXT("重新应用所选预设"))).ToolTipText(FText::FromString(TEXT("重新应用预设的当前参数。"))).OnClicked_Lambda([this]{LoadPreset(SelectedPreset.Get());return FReply::Handled();})]
                     + SVerticalBox::Slot().AutoHeight().Padding(0,3)[SNew(STextBlock).Text(FText::FromString(TEXT("预设保存路径")))]
                     + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SAssignNew(PresetPath, SEditableTextBox).Text(FText::FromString(TEXT("/Game/NPR/Outline/Presets/OP_Custom")))]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).IsEnabled_Lambda([this]{return Group.IsValid() || Binding.IsValid();}).Text(FText::FromString(TEXT("保存基础预设与当前关卡"))).ToolTipText(FText::FromString(TEXT("将基础风格写入上方路径，并保存当前角色所在关卡（含本地区域覆写）。已有同名预设会更新。"))).OnClicked_Lambda([this]{Save(); return FReply::Handled();})]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).IsEnabled_Lambda([this]{return SelectedActor.IsValid();}).Text(FText::FromString(TEXT("重新读取当前角色绑定"))).ToolTipText(FText::FromString(TEXT("重新读取窗口当前角色的内存绑定并重建预览；不依赖关卡此刻选中了谁，也不是从磁盘重开关卡。"))).OnClicked_Lambda([this]{ReloadCurrent(); return FReply::Handled();})]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).IsEnabled_Lambda([this]{return CanPreview();}).Text(FText::FromString(TEXT("导出双视口 PNG"))).ToolTipText(FText::FromString(TEXT("导出当前两个预览画面；每次创建独立时间目录，成功后可打开目录。"))).OnClicked_Lambda([this]{ExportCurrent();return FReply::Handled();})]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).IsEnabled_Lambda([this]{return Group.IsValid() || Binding.IsValid();}).Text(FText::FromString(TEXT("保存基础预设与当前关卡"))).ToolTipText(FText::FromString(TEXT("保存预设和当前关卡。"))).OnClicked_Lambda([this]{Save(); return FReply::Handled();})]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).IsEnabled_Lambda([this]{return SelectedActor.IsValid();}).Text(FText::FromString(TEXT("重新读取当前角色绑定"))).ToolTipText(FText::FromString(TEXT("重新读取当前角色并重建预览。"))).OnClicked_Lambda([this]{ReloadCurrent(); return FReply::Handled();})]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).IsEnabled_Lambda([this]{return CanPreview();}).Text(FText::FromString(TEXT("导出双视口 PNG"))).ToolTipText(FText::FromString(TEXT("导出两个预览画面。"))).OnClicked_Lambda([this]{ExportCurrent();return FReply::Handled();})]
                     + SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(SButton).Visibility_Lambda([this]{return LastExportDirectory.IsEmpty()?EVisibility::Collapsed:EVisibility::Visible;}).Text(FText::FromString(TEXT("打开上次导出目录"))).OnClicked_Lambda([this]{FPlatformProcess::ExploreFolder(*LastExportDirectory);Report(TEXT("已打开导出目录：")+LastExportDirectory);return FReply::Handled();})]
-                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).IsEnabled_Lambda([this]{return Group.IsValid() || Binding.IsValid();}).Text_Lambda([this]{return FText::FromString(Group.IsValid()?(Group->bEnabled?TEXT("关闭角色描边（保留配置）"):TEXT("启用角色描边")):TEXT("恢复单槽原材质并移除绑定"));}).ToolTipText(FText::FromString(TEXT("角色模式切换描边启用状态并保留区域配置；单槽模式恢复已记录的原材质并移除单槽绑定。"))).OnClicked_Lambda([this]{RestoreOrToggle();return FReply::Handled();})]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0, 4)[SNew(SButton).IsEnabled_Lambda([this]{return Group.IsValid() || Binding.IsValid();}).Text_Lambda([this]{return FText::FromString(Group.IsValid()?(Group->bEnabled?TEXT("关闭角色描边（保留配置）"):TEXT("启用角色描边")):TEXT("恢复单槽原材质并移除绑定"));}).ToolTipText(FText::FromString(TEXT("开关描边。区域配置会保留。"))).OnClicked_Lambda([this]{RestoreOrToggle();return FReply::Handled();})]
                     + SVerticalBox::Slot().AutoHeight().Padding(0, 6)[SNew(STextBlock).Text_Lambda([this]{return FText::FromString(UNPROutlineActorComponent::DescribeWidthSupport(Group.IsValid()?Group->BaseSettings.Method:Working->Settings.Method,Group.IsValid()?Group->Scope:ENPROutlineScope::IndependentRegions));}).AutoWrapText(true)]
                 ]
                 ]
@@ -833,20 +834,20 @@ public:
                 + SVerticalBox::Slot().AutoHeight().Padding(8)
                 [SNew(SVerticalBox)
                     + SVerticalBox::Slot().AutoHeight()[SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(4,4))
-                    + SWrapBox::Slot().Padding(4)[LightButton(TEXT("标准 / Studio"),0)]
-                    + SWrapBox::Slot().Padding(4)[LightButton(TEXT("暖光 / Warm"),1)]
-                    + SWrapBox::Slot().Padding(4)[LightButton(TEXT("侧光 / Raking"),2)]
+                    + SWrapBox::Slot().Padding(4)[LightButton(TEXT("标准光"),0)]
+                    + SWrapBox::Slot().Padding(4)[LightButton(TEXT("暖光"),1)]
+                    + SWrapBox::Slot().Padding(4)[LightButton(TEXT("侧光"),2)]
                     + SWrapBox::Slot().Padding(4)[SNew(SCheckBox).IsChecked_Lambda([this]{return bShowOriginal?ECheckBoxState::Checked:ECheckBoxState::Unchecked;}).OnCheckStateChanged_Lambda([this](ECheckBoxState State){bShowOriginal=State==ECheckBoxState::Checked; if(bShowOriginal && !bFixedCapture) OriginalView->SetCaptureSize(0,0); OriginalPane->SetVisibility(bShowOriginal?EVisibility::Visible:EVisibility::Collapsed);})[SNew(STextBlock).Text(FText::FromString(TEXT("原材质对比")))]]
                     + SWrapBox::Slot().Padding(4)[SNew(SButton).Text(FText::FromString(TEXT("显示全部材质"))).OnClicked_Lambda([this]{IsolatePreview(nullptr,INDEX_NONE);return FReply::Handled();})]
                     ]
-                    + SVerticalBox::Slot().AutoHeight().Padding(4,2)[SNew(STextBlock).Text_Lambda([this]{if(IsolatedSource.IsValid()) return FText::FromString(FString::Printf(TEXT("隔离预览：%s · 槽 %d（不改变关卡）"),*IsolatedSource->GetName(),IsolatedSlot)); return FText::FromString(Group.IsValid()?TEXT("整组组件 · 参考姿势 · 共享相机与灯光；右侧应用角色描边"):TEXT("共享相机 · 相同几何、材质与灯光；右侧叠加 Outline"));}).AutoWrapText(true)]]
+                    + SVerticalBox::Slot().AutoHeight().Padding(4,2)[SNew(STextBlock).Text_Lambda([this]{if(IsolatedSource.IsValid()) return FText::FromString(FString::Printf(TEXT("隔离：%s · 槽 %d"),*IsolatedSource->GetName(),IsolatedSlot)); return FText::FromString(Group.IsValid()?TEXT("左：原材质　右：描边"):TEXT("左：原材质　右：描边"));}).AutoWrapText(true)]]
                 + SVerticalBox::Slot().FillHeight(1)
                 [SNew(SSplitter)
                     + SSplitter::Slot()[SAssignNew(OriginalPane,SVerticalBox).Visibility(EVisibility::Collapsed)
-                        + SVerticalBox::Slot().AutoHeight().Padding(6)[SNew(STextBlock).Text(FText::FromString(TEXT("原材质 / Original")))]
+                        + SVerticalBox::Slot().AutoHeight().Padding(6)[SNew(STextBlock).Text(FText::FromString(TEXT("原材质")))]
                         + SVerticalBox::Slot().FillHeight(1)[SAssignNew(OriginalView,SOutlineViewport,Camera.ToSharedRef())]]
                     + SSplitter::Slot()[SNew(SVerticalBox)
-                        + SVerticalBox::Slot().AutoHeight().Padding(6)[SNew(STextBlock).Text(FText::FromString(TEXT("NPR Outline / 当前参数")))]
+                        + SVerticalBox::Slot().AutoHeight().Padding(6)[SNew(STextBlock).Text(FText::FromString(TEXT("描边")))]
                         + SVerticalBox::Slot().FillHeight(1)[SAssignNew(NPRView,SOutlineViewport,Camera.ToSharedRef())]]]
             ]
         ];
@@ -914,7 +915,7 @@ private:
         IsolatedSource=Source; IsolatedSlot=Slot;
         OriginalView->SetIsolation(Source,Slot); NPRView->SetIsolation(Source,Slot);
         if(Group.IsValid()) {OriginalView->SyncGroup(Group.Get());NPRView->SyncGroup(Group.Get());}
-        Report(Source?FString::Printf(TEXT("仅预览 %s 的材质槽 %d；取消勾选隔离或点“显示全部材质”恢复。关卡规则未改变。"),*Source->GetName(),Slot):TEXT("已恢复全部材质预览。"),false,false);
+        Report(Source?FString::Printf(TEXT("仅预览 %s 的槽 %d。点“显示全部材质”恢复。"),*Source->GetName(),Slot):TEXT("已恢复全部材质预览。"),false,false);
     }
     void Report(const FString& Message,bool bError=false,bool bNotify=true)
     {
@@ -942,7 +943,7 @@ private:
         if(Error.Contains(TEXT("Unified Silhouette requires Screen Space")))
             return TEXT("统一外轮廓需要 Screen Space。请切换基础描边方法，或使用独立区域配合反向壳。");
         if(Error.Contains(TEXT("Material rule needs a unique, used slot name")))
-            return TEXT("存在空白、未使用或重复的材质槽规则。展开对应组件，使用“移除无效/重复规则”清理，再从真实材质槽列表勾选。");
+            return TEXT("有空白或重复的材质槽规则，请用“移除无效/重复规则”清理。");
         return Error;
     }
     FString RenderError() const
@@ -956,16 +957,16 @@ private:
         if(Group.IsValid() && !Group->bEnabled) return TEXT(" 角色描边当前关闭，可点击启用角色描边查看。");
         const auto& Settings=Group.IsValid()?Group->BaseSettings:Working->Settings;
         if(Settings.Method==ENPROutlineMethod::None || Settings.GetResolvedWidth()<=UE_SMALL_NUMBER)
-            return TEXT(" 当前 Method=None 或宽度为零，参数已生效但不会显示线条。");
+            return TEXT(" 描边方法为 None 或宽度为 0，不会显示线条。");
         return FString();
     }
     bool FocusCurrent(bool bNotify)
     {
         if(!CanPreview() || !NPRView->Focus())
-        { if(bNotify) Report(TEXT("尚无有效角色边界，无法聚焦。请先加载角色。"),true); return false; }
+        { if(bNotify) Report(TEXT("没有可聚焦的角色，请先读取角色。"),true); return false; }
         // Apply to both clients immediately so their next Tick cannot publish the old camera back.
         OriginalView->ApplySharedCamera(); NPRView->ApplySharedCamera();
-        if(bNotify) Report(TEXT("两个相机已聚焦当前角色；重复聚焦同一构图时画面可以不变。"));
+        if(bNotify) Report(TEXT("已聚焦当前角色。"));
         return true;
     }
     AActor* LevelSelection() const
@@ -979,12 +980,12 @@ private:
     }
     TSharedRef<SWidget> LightButton(const TCHAR* Label,int32 Index)
     {
-        return SNew(SButton).Text(FText::FromString(Label)).ToolTipText(FText::FromString(TEXT("只改变两个预览场景的灯光；不修改关卡灯光或风格参数。"))).OnClicked_Lambda([this,Index,Label]{OriginalView->SetLighting(Index);NPRView->SetLighting(Index);Report(FString(TEXT("预览灯光已切换为："))+Label);return FReply::Handled();});
+        return SNew(SButton).Text(FText::FromString(Label)).ToolTipText(FText::FromString(TEXT("只改变预览灯光。"))).OnClicked_Lambda([this,Index,Label]{OriginalView->SetLighting(Index);NPRView->SetLighting(Index);Report(FString(TEXT("预览灯光已切换为："))+Label);return FReply::Handled();});
     }
     void UseSelection(bool bNotify=false)
     {
         AActor* Actor=LevelSelection();
-        if(!IsValid(Actor)) {Report(TEXT("请先在关卡大纲中只选中一个 Actor，再使用关卡选中角色。"),true,bNotify);return;}
+        if(!IsValid(Actor)) {Report(TEXT("请在大纲中只选中一个角色。"),true,bNotify);return;}
         LoadActor(Actor);
         Report(FString(TEXT("已读取关卡选择："))+Actor->GetActorLabel()+(Group.IsValid()?TEXT("，整角色配置。"):Mesh.IsValid()?TEXT("，单材质槽流程。"):TEXT("。请创建角色级配置以编辑其多个网格组件。")),false,bNotify);
     }
@@ -1025,7 +1026,7 @@ private:
     }
     void ReloadCurrent()
     {
-        if(!SelectedActor.IsValid()) {Report(TEXT("当前角色已失效，请重新使用关卡选择。"),true);return;}
+        if(!SelectedActor.IsValid()) {Report(TEXT("角色已失效，请重新读取。"),true);return;}
         const FString Name=SelectedActor->GetActorLabel();
         LoadActor(SelectedActor.Get());
         Report(TEXT("已重新读取 ")+Name+TEXT(" 的当前内存绑定并重建预览。磁盘关卡未重新加载。"));
@@ -1052,12 +1053,12 @@ private:
         auto Result=UNPROutlineEditorLibrary::ConvertMesh(Mesh.Get(),SelectedSlot.IsValid()?SelectedSlot->Index:INDEX_NONE,Working->Settings);
         if(!Result.bSuccess){Report(Result.Error,true);return;}
         LoadBinding();
-        Report(TEXT("单槽实例与 Outline 绑定已创建/更新。原表面着色及纹理通过父材质继承。"));
+        Report(TEXT("单槽实例和描边绑定已更新。"));
     }
     void CommitSettings(const FPropertyChangedEvent&)
     {
-        if(Group.IsValid()){Group->MarkPackageDirty();const bool OK=Group->RefreshOutline();Report(OK?TEXT("角色参数已应用，请保存基础预设与当前关卡。")+VisibilityHint():Group->GetLastError(),!OK,false);return;}
-        if(!Binding.IsValid()){Report(TEXT("当前是未绑定的预备参数，请先转换单槽绑定。"));return;}
+        if(Group.IsValid()){Group->MarkPackageDirty();const bool OK=Group->RefreshOutline();Report(OK?TEXT("已应用，请保存预设和关卡。")+VisibilityHint():Group->GetLastError(),!OK,false);return;}
+        if(!Binding.IsValid()){Report(TEXT("请先转换单槽绑定。"));return;}
         FString Error;
         if(!Working->Settings.Validate(Error)){Report(Error,true);return;}
         const FScopedTransaction Transaction(NSLOCTEXT("NPR","EditOutline","Edit NPR Outline settings"));
@@ -1065,7 +1066,7 @@ private:
         Binding->Settings=Working->Settings;
         Binding->MarkPackageDirty();
         Binding->RefreshOutline();
-        Report(Binding->GetLastError().IsEmpty()?TEXT("参数已应用，请保存预设与场景。")+VisibilityHint():Binding->GetLastError(),!Binding->GetLastError().IsEmpty());
+        Report(Binding->GetLastError().IsEmpty()?TEXT("已应用，请保存预设和关卡。")+VisibilityHint():Binding->GetLastError(),!Binding->GetLastError().IsEmpty());
     }
     void LoadPreset(UNPROutlinePreset* Preset)
     {
@@ -1114,11 +1115,11 @@ private:
     }
     void ExportCurrent()
     {
-        if(!CanPreview()){Report(TEXT("没有角色画面可导出，请先加载角色。"),true);return;}
+        if(!CanPreview()){Report(TEXT("没有可导出的画面，请先读取角色。"),true);return;}
         const FDateTime Now=FDateTime::Now();
         const FString Stamp=Now.ToString(TEXT("%Y%m%d-%H%M%S-"))+FString::Printf(TEXT("%03d"),Now.GetMillisecond());
         const FString Directory=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("NPR/Outline/Previews")/Stamp);
-        if(!Export(Directory)){Report(TEXT("PNG 导出失败：视口尚未完成绘制，或目录不可写。"),true);return;}
+        if(!Export(Directory)){Report(TEXT("导出失败：视口未绘制完成或目录不可写。"),true);return;}
         LastExportDirectory=Directory;
         Report(TEXT("已导出 Original.png 与 Outline.png：")+Directory);
     }
@@ -1130,13 +1131,13 @@ private:
             const bool Enable=!Group->bEnabled;
             if(!UNPROutlineEditorLibrary::SetActorOutlineEnabled(Group.Get(),Enable,Error)){Report(Error,true);return;}
             Details->ForceRefresh(); OriginalView->SyncGroup(Group.Get()); NPRView->SyncGroup(Group.Get());
-            Report(Enable?TEXT("角色描边已启用。")+VisibilityHint():TEXT("角色描边已关闭，区域配置保留；请保存当前关卡。"));
+            Report(Enable?TEXT("角色描边已启用。")+VisibilityHint():TEXT("描边已关闭，请保存关卡。"));
             return;
         }
         if(!Binding.IsValid()){Report(TEXT("没有可恢复的单槽绑定。"),true);return;}
         if(!UNPROutlineEditorLibrary::RestoreSource(Binding.Get(),Error)){Report(TEXT("原材质恢复失败：")+Error,true);return;}
         LoadBinding();
-        Report(TEXT("已恢复单槽原材质并移除该槽的 Outline 绑定，请保存当前关卡。"));
+        Report(TEXT("已恢复原材质，请保存关卡。"));
     }
     TStrongObjectPtr<UNPROutlinePreset> Working;
     void ShowGroup(UNPROutlineActorComponent* Value)
@@ -1160,7 +1161,7 @@ private:
     void ConfigureActor()
     {
         AActor* Actor=LevelSelection();
-        if(!IsValid(Actor)){Report(TEXT("请先在关卡大纲中只选中一个 Actor，再创建/打开角色配置。"),true);return;}
+        if(!IsValid(Actor)){Report(TEXT("请在大纲中只选中一个角色。"),true);return;}
         FString Error;
         auto* Value=UNPROutlineEditorLibrary::ConfigureActor(Actor,Error);
         if(!Value){Report(Error,true);return;}
@@ -1208,10 +1209,10 @@ public:
                 + SWrapBox::Slot()[SNew(SBorder).Padding(10)[SNew(SVerticalBox)
                     + SVerticalBox::Slot().AutoHeight().Padding(0,0,0,6)[SNew(STextBlock).Text(FText::FromString(TEXT("非后处理"))).Font(FCoreStyle::GetDefaultFontStyle("Bold",12))]
                     + SVerticalBox::Slot().AutoHeight()[SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(6,6))
-                        + SWrapBox::Slot()[CategoryEntry(TEXT("Rim Light · 边缘光"),TEXT("RimLight"))]
-                        + SWrapBox::Slot()[CategoryEntry(TEXT("MatCap · 材质光泽"),TEXT("MatCap"))]
+                        + SWrapBox::Slot()[CategoryEntry(TEXT("Rim 边缘光"),TEXT("RimLight"))]
+                        + SWrapBox::Slot()[CategoryEntry(TEXT("MatCap"),TEXT("MatCap"))]
                         + SWrapBox::Slot()[CategoryEntry(TEXT("反向壳 · 几何描边"),TEXT("HullOutline"))]
-                        + SWrapBox::Slot()[CategoryEntry(TEXT("Surface · 表面组合"),TEXT("Surface"))]]]]
+                        + SWrapBox::Slot()[CategoryEntry(TEXT("表面组合"),TEXT("Surface"))]]]]
                 + SWrapBox::Slot()[SNew(SBorder).Padding(10)[SNew(SVerticalBox)
                     + SVerticalBox::Slot().AutoHeight().Padding(0,0,0,6)[SNew(STextBlock).Text(FText::FromString(TEXT("后处理"))).Font(FCoreStyle::GetDefaultFontStyle("Bold",12))]
                     + SVerticalBox::Slot().AutoHeight()[CategoryEntry(TEXT("Screen · 屏幕描边"),TEXT("ScreenOutline"))]]]]
@@ -1220,7 +1221,7 @@ public:
                 + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(TEXT("角色 · Mesh · 已应用效果"))).Font(FCoreStyle::GetDefaultFontStyle("Bold",16))]
                 + SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(SButton).Text(FText::FromString(TEXT("使用关卡选中角色"))).OnClicked_Lambda([this]{Reload();return FReply::Handled();})]
                 + SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(STextBlock).Text_Lambda([this]{return FText::FromString(Actor.IsValid()?Actor->GetActorLabel():TEXT("请在关卡大纲中只选中一个角色。"));}).AutoWrapText(true)]
-                + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(TEXT("按实际登记的绑定查看效果。选择单项只影响预览，原材质图中未登记的功能不作猜测。"))).AutoWrapText(true)]
+                + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(TEXT("按已登记的绑定列出效果。选择单项只影响预览。"))).AutoWrapText(true)]
                 + SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(SButton).Text(FText::FromString(TEXT("查看全部效果组合"))).OnClicked_Lambda([this]{Filter=TEXT("All");Preview->SetEffectFilter(Filter);Preview->SetRimTarget(nullptr,INDEX_NONE);return FReply::Handled();})]
                 + SVerticalBox::Slot().AutoHeight()[SAssignNew(RowsBox,SVerticalBox)]]]]
             + SSplitter::Slot().Value(.68f)[Preview->Widget()]]];
@@ -1300,24 +1301,24 @@ public:
             + SVerticalBox::Slot().AutoHeight()[SNew(SBorder).BorderImage(FAppStyle::GetBrush("ToolPanel.GroupBorder")).Padding(FMargin(14,10))
                 [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8,6))
                     + SWrapBox::Slot()[NavigationEntry(TEXT("NPR 调制"), EPage::Overview, 16)]
-                    + SWrapBox::Slot()[NavigationEntry(TEXT("General NPR · NPR 通用"), EPage::Outline, 12, true)]
-                    + SWrapBox::Slot()[NavigationEntry(TEXT("Specialized NPR · NPR 特化"), EPage::Face, 12, true)]]]
+                    + SWrapBox::Slot()[NavigationEntry(TEXT("通用"), EPage::Outline, 12, true)]
+                    + SWrapBox::Slot()[NavigationEntry(TEXT("特化"), EPage::Face, 12, true)]]]
             + SVerticalBox::Slot().AutoHeight().Padding(14, 6)
             [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8, 6))
                 .Visibility_Lambda([this] { return NavigationVisibility(ESection::General); })
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Toon Shading · 光照"), EPage::Toon)]
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Outline · 描边"), EPage::Outline)]
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Rim Light · 边缘光"), EPage::Rim)]
-                + SWrapBox::Slot()[NavigationEntry(TEXT("MatCap · 材质光泽"), EPage::MatCap)]]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Toon 光照"), EPage::Toon)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("描边"), EPage::Outline)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Rim 边缘光"), EPage::Rim)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("MatCap"), EPage::MatCap)]]
             + SVerticalBox::Slot().AutoHeight().Padding(14, 6)
             [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8, 6))
                 .Visibility_Lambda([this] { return NavigationVisibility(ESection::Specialized); })
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Face"), EPage::Face)]
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Hair · 头发"), EPage::Hair)]
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Eye · 眼睛"), EPage::Eye)]
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Skin"), EPage::Skin)]
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Cloth"), EPage::Cloth)]
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Metal"), EPage::Metal)]]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("面部"), EPage::Face)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("头发"), EPage::Hair)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("眼睛"), EPage::Eye)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("皮肤"), EPage::Skin)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("布料"), EPage::Cloth)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("金属"), EPage::Metal)]]
             + SVerticalBox::Slot().FillHeight(1)
             [SAssignNew(FeaturePages, SWidgetSwitcher).WidgetIndex(static_cast<int32>(ActivePage))
                 + SWidgetSwitcher::Slot()[SAssignNew(Overview, SNPRActorEffects)]
@@ -1325,7 +1326,7 @@ public:
                 + SWidgetSwitcher::Slot()[SAssignNew(Outline, SNPROutlineEditor)]
                 + SWidgetSwitcher::Slot()[SAssignNew(Rim, SNPRRimEditor)]
                 + SWidgetSwitcher::Slot()[SAssignNew(MatCap, SNPRMatCapEditor)]
-                + SWidgetSwitcher::Slot()[Placeholder(TEXT("Face"))]
+                + SWidgetSwitcher::Slot()[SAssignNew(FaceEditor, SNPRFaceEditor)]
                 + SWidgetSwitcher::Slot()[SAssignNew(HairEditor, SNPRHairEditor)]
                 + SWidgetSwitcher::Slot()[SAssignNew(EyeEditor, SNPREyeEditor)]
                 + SWidgetSwitcher::Slot()[Placeholder(TEXT("Skin"))]
@@ -1344,6 +1345,7 @@ public:
         if(Effect==TEXT("Toon")){Show(EPage::Toon);Toon->EditTarget(Mesh,Slot);return true;}
         if(Effect==TEXT("MatCap")){Show(EPage::MatCap);MatCap->EditTarget(Mesh,Slot);return true;}
         if(Effect==TEXT("Hair")){Show(EPage::Hair);HairEditor->EditTarget(Mesh,Slot);return true;}
+        if(Effect==TEXT("Face")){Show(EPage::Face);FaceEditor->EditTarget(Mesh,Slot);return true;}
         if(Effect==TEXT("Eye")){Show(EPage::Eye);EyeEditor->EditTarget(Mesh,Slot);return true;}
         if(Effect==TEXT("HullOutline")||Effect==TEXT("ScreenOutline")){ShowOutline();return true;}
         return false;
@@ -1369,6 +1371,7 @@ public:
         case EPage::Rim: return Rim->GetPreview();
         case EPage::MatCap: return MatCap->GetPreview();
         case EPage::Hair: return HairEditor->GetPreview();
+        case EPage::Face: return FaceEditor->GetPreview();
         case EPage::Eye: return EyeEditor->GetPreview();
         default: return nullptr;
         }
@@ -1390,6 +1393,7 @@ private:
         case EPage::Rim: Rim->SyncSelection(); break;
         case EPage::MatCap: MatCap->SyncSelection(); break;
         case EPage::Hair: HairEditor->SyncSelection(); break;
+        case EPage::Face: FaceEditor->SyncSelection(); break;
         case EPage::Eye: EyeEditor->SyncSelection(); break;
         default: break;
         }
@@ -1444,6 +1448,7 @@ private:
     TSharedPtr<SNPRMatCapEditor> MatCap;
     TSharedPtr<SNPREyeEditor> EyeEditor;
     TSharedPtr<SNPRHairEditor> HairEditor;
+    TSharedPtr<SNPRFaceEditor> FaceEditor;
     TSharedPtr<SNPRActorEffects> Overview;
 };
 TWeakPtr<SNPRModulationEditor> ActiveWorkspace;

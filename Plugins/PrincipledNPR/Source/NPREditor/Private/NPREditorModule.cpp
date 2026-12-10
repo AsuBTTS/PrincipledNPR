@@ -33,7 +33,7 @@ private:
         {
             for (auto* Binding : TInlineComponentArray<UNPRStyleBindingComponent*>(*It))
             {
-                const bool bNeedsSaveGuard = Binding->HasEyeSettings() || Binding->HasHairSettings() ||
+                const bool bNeedsSaveGuard = Binding->HasEyeSettings() || Binding->HasFaceSettings() || Binding->HasHairSettings() ||
                     (!Context.IsCooking() && Binding->HasMatCapSettings());
                 if (bNeedsSaveGuard && Binding->HasTrackedMaterials())
                 {

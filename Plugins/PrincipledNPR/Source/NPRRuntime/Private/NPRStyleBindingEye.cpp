@@ -70,6 +70,11 @@ bool UNPRStyleBindingComponent::ApplyEyeConfigurations(TConstArrayView<FNPREyeSl
             return false;
         }
         UMeshComponent* Mesh = Config.Mesh;
+        if (FindActiveFace(Mesh, Config.Slot))
+        {
+            OutError = TEXT("该槽已绑定 Face 材质。");
+            return false;
+        }
         if ((IsValid(TargetMesh) && TargetMesh != Mesh) || Slots.Contains(Config.Slot) || FindHair(Mesh, Config.Slot))
         {
             OutError = TEXT("单个 Style Binding 组件只接管一个网格，Eye 材质槽不能重复。");
@@ -179,7 +184,7 @@ bool UNPRStyleBindingComponent::ApplyEyeConfigurations(TConstArrayView<FNPREyeSl
     {
         BoundMesh = nullptr;
     }
-    SetComponentTickEnabled(!PreEyeMaterials.IsEmpty());
+    SetComponentTickEnabled(!PreEyeMaterials.IsEmpty() || !ActiveFaceSlots.IsEmpty());
     return true;
 }
 
@@ -187,6 +192,7 @@ void UNPRStyleBindingComponent::TickComponent(float DeltaTime, ELevelTick TickTy
     FActorComponentTickFunction* ThisTickFunction)
 {
     Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+    TickFace();
     using NPREyeMaterial::ESide;
     for (const FNPREyeSlot& Config : EyeSlots)
     {

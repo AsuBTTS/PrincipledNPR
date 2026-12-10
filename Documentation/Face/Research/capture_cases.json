@@ -1,0 +1,230 @@
+[
+  {
+    "name": "Base"
+  },
+  {
+    "name": "ViewL40",
+    "view": -40
+  },
+  {
+    "name": "ViewR40",
+    "view": 40
+  },
+  {
+    "name": "ViewHigh",
+    "view_pitch": 24
+  },
+  {
+    "name": "SunFront",
+    "light_yaw": -90,
+    "pitch": -25
+  },
+  {
+    "name": "SunFrontL2",
+    "light_yaw": -92,
+    "pitch": -25
+  },
+  {
+    "name": "SunFrontR2",
+    "light_yaw": -88,
+    "pitch": -25
+  },
+  {
+    "name": "SunFrontL15",
+    "light_yaw": -105,
+    "pitch": -25
+  },
+  {
+    "name": "SunFrontR15",
+    "light_yaw": -75,
+    "pitch": -25
+  },
+  {
+    "name": "SunL45",
+    "light_yaw": -135,
+    "pitch": -25
+  },
+  {
+    "name": "SunR45",
+    "light_yaw": -45,
+    "pitch": -25
+  },
+  {
+    "name": "SunL90",
+    "light_yaw": -180,
+    "pitch": -25
+  },
+  {
+    "name": "SunR90",
+    "light_yaw": 0,
+    "pitch": -25
+  },
+  {
+    "name": "SunBack",
+    "light_yaw": 90,
+    "pitch": -25
+  },
+  {
+    "name": "SunTop",
+    "light_yaw": -90,
+    "pitch": -89
+  },
+  {
+    "name": "SunBelow",
+    "light_yaw": -90,
+    "pitch": 65
+  },
+  {
+    "name": "NormalsOff",
+    "face": {
+      "CameraNormal_Strengh": 0,
+      "LightNormal_Strengh": 0
+    }
+  },
+  {
+    "name": "FaceMaskFlat",
+    "face": {
+      "T_Face_M": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "name": "DrawnShadeOff",
+    "face": {
+      "ShadowColor": {
+        "rgba": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "TintOff",
+    "face": {
+      "SeColor": {
+        "rgba": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "AOOff",
+    "face": {
+      "AOColor": {
+        "rgba": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "RimOff",
+    "face": {
+      "HighLightColor": {
+        "rgba": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "MatCapOff",
+    "face": {
+      "Matcap_Color": {
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "FaceColorFlat",
+    "face": {
+      "T_Base_Color": [
+        0.6,
+        0.6,
+        0.6,
+        1
+      ]
+    }
+  },
+  {
+    "name": "FaceEmissionOff",
+    "face": {
+      "MSRE": {
+        "rgba": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "HighLightColor": {
+        "rgba": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "Matcap_Color": {
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "HairCompositeOff",
+    "shadow": {
+      "Opacity": 0,
+      "OpacityEm": 0
+    }
+  },
+  {
+    "name": "MeshCastOff",
+    "cast_off": true
+  },
+  {
+    "name": "DirectOff",
+    "flags_off": [
+      "DirectLighting"
+    ]
+  },
+  {
+    "name": "GeometryNative",
+    "default_lit": true
+  },
+  {
+    "name": "GeometryNativeSide",
+    "default_lit": true,
+    "light_yaw": 0,
+    "pitch": -25
+  },
+  {
+    "name": "BaseRepeat"
+  }
+]

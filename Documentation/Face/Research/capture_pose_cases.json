@@ -1,0 +1,68 @@
+[
+  {
+    "name": "PoseBase"
+  },
+  {
+    "name": "PoseSide",
+    "light_yaw": 0,
+    "pitch": -25
+  },
+  {
+    "name": "PoseFront",
+    "light_yaw": -90,
+    "pitch": -25
+  },
+  {
+    "name": "HeadLeft",
+    "pose": "HeadLeft",
+    "light_yaw": -90,
+    "pitch": -25
+  },
+  {
+    "name": "HeadLeftLightMatched",
+    "pose": "HeadLeft",
+    "light_yaw": -58,
+    "pitch": -25
+  },
+  {
+    "name": "HeadLeftSide",
+    "pose": "HeadLeft",
+    "light_yaw": 0,
+    "pitch": -25
+  },
+  {
+    "name": "HeadRight",
+    "pose": "HeadRight",
+    "light_yaw": -90,
+    "pitch": -25
+  },
+  {
+    "name": "JawOpen",
+    "pose": "JawOpen"
+  },
+  {
+    "name": "JawOpenSide",
+    "pose": "JawOpen",
+    "light_yaw": 0,
+    "pitch": -25
+  },
+  {
+    "name": "BrowsRaised",
+    "pose": "BrowsRaised"
+  },
+  {
+    "name": "Clip08",
+    "time": 0.8
+  },
+  {
+    "name": "Clip16",
+    "time": 1.6
+  },
+  {
+    "name": "Clip32",
+    "time": 3.2
+  },
+  {
+    "name": "PoseRepeat"
+  }
+]

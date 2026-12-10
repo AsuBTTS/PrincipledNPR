@@ -7,6 +7,7 @@
 #include "NPRSemanticTypes.h"
 #include "NPREyeBinding.h"
 #include "NPRHairParameters.h"
+#include "NPRFaceBinding.h"
 #include "NPRStyleBindingComponent.generated.h"
 
 class UMeshComponent;
@@ -116,7 +117,7 @@ public:
     /** Read-only ownership queries for the editor's effect inventory and original comparison. */
     bool OwnsBoundMaterials() const;
     int32 GetBoundSlotCount() const { return ActiveMaterials.Num(); }
-    bool HasTrackedMaterials() const { return IsValid(BoundMesh) && !ActiveMaterials.IsEmpty(); }
+    bool HasTrackedMaterials() const { return (IsValid(BoundMesh) && !ActiveMaterials.IsEmpty()) || !ActiveFaceSlots.IsEmpty(); }
     UMaterialInstanceDynamic* GetOwnedMaterial(const UMeshComponent* Mesh, int32 SlotIndex) const;
     UMaterialInterface* GetSourceMaterial(const UMeshComponent* Mesh, int32 SlotIndex) const;
 
@@ -186,6 +187,15 @@ public:
 
     bool HasEyeSettings() const { return !EyeSlots.IsEmpty(); }
 
+    UFUNCTION(BlueprintCallable, Category="NPR|Face")
+    bool ConfigureFace(const FNPRFaceSlot& Settings, FString& OutError);
+
+    UFUNCTION(BlueprintCallable, Category="NPR|Face")
+    bool ApplyConfiguredFace(FString& OutError);
+
+    const FNPRFaceSlot* FindFace(const UMeshComponent* Mesh, int32 Slot) const;
+    bool HasFaceSettings() const { return !FaceSlots.IsEmpty(); }
+
     bool HasMatCapSettings() const { return !MatCapSlots.IsEmpty(); }
     void ApplySavedEffects();
 #if WITH_EDITOR
@@ -213,6 +223,17 @@ private:
 
     UPROPERTY(Transient)
     TMap<int32, TObjectPtr<UMaterialInstanceDynamic>> PreHairMaterials;
+    bool ApplyFaceSlot(FNPRFaceSlot& Settings, FString& OutError);
+    const FNPRActiveFaceSlot* FindActiveFace(const UMeshComponent* Mesh, int32 Slot) const;
+    void RestoreBaseMaterials();
+    void RestoreFace();
+    void TickFace();
+
+    UPROPERTY()
+    TArray<FNPRFaceSlot> FaceSlots;
+
+    UPROPERTY(Transient)
+    TArray<FNPRActiveFaceSlot> ActiveFaceSlots;
 
     bool ApplyEyeConfigurations(TConstArrayView<FNPREyeSlot> Settings, FString& OutError);
 
@@ -241,5 +262,7 @@ private:
     bool bHadMatCapConfiguration = false;
     bool bHadEyeConfiguration = false;
     bool bHadHairConfiguration = false;
+    bool bHadFaceConfiguration = false;
+    TSet<int32> SuspendedFaceSaveSlots;
 #endif
 };

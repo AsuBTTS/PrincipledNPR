@@ -29,6 +29,11 @@ bool UNPRStyleBindingComponent::ApplyHairConfigurations(TConstArrayView<FNPRHair
     for (const auto& Config : Settings)
     {
         UMeshComponent* Mesh = Config.Mesh;
+        if (FindActiveFace(Mesh, Config.Slot))
+        {
+            Error = TEXT("该槽已绑定 Face 材质。");
+            return false;
+        }
         if (!IsValid(Mesh) || Mesh->GetOwner() != GetOwner() || (Target && Target != Mesh) ||
             Config.Slot < 0 || Config.Slot >= Mesh->GetNumMaterials() || Indices.Contains(Config.Slot) ||
             !FNPRHairParameters::Supports(Config.Derived) || FindEye(Mesh, Config.Slot))

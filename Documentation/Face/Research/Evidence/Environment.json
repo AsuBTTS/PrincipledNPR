@@ -1,0 +1,27 @@
+{
+  "local_date": "2026-12-08",
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "lilToon_commit": "e698a2f791bd28dd1aabf227c74f14bedeca3587",
+  "engine_relative_sha256": {
+    "Source/Runtime/Engine/Private/Materials/MaterialAttributeDefinitionMap.cpp": "29517c81e702d9d571f8e907e9a2a9e921233b24c28ffcc6dbf8077bd69dc27f",
+    "Source/Runtime/Engine/Private/Materials/HLSLMaterialTranslator.cpp": "b498e70f32b6bba08f19a934ef5d8233a000f4c1edd312b50dc9e07a5c3a26e9",
+    "Source/Runtime/Engine/Private/Components/SkeletalMeshComponent.cpp": "06179d38ebff3138b6412fe14b14331c0a9e8c1623b760801ba6276602223378"
+  },
+  "adapter_lines": {
+    "UE": [
+      "[2026.12.08-14.05.45:935][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 4060 Laptop GPU (VendorId: 10de, DeviceId: 28e0, SubSysId: 3e4517aa, Revision: 00a1",
+      "[2026.12.08-14.05.45:936][  0]LogD3D12RHI:   Driver Version: 621.47 (internal:32.0.16.2147, unified:621.47)",
+      "[2026.12.08-14.05.45:950][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0",
+      "[2026.12.08-14.05.45:950][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.",
+      "[2026.12.08-14.05.46:070][  0]LogRHI:   Driver Version: 621.47 (internal:32.0.16.2147, unified:621.47)"
+    ],
+    "UEPose": [
+      "[2026.12.08-14.12.53:121][  0]LogD3D12RHI: Found D3D12 adapter 0: NVIDIA GeForce RTX 4060 Laptop GPU (VendorId: 10de, DeviceId: 28e0, SubSysId: 3e4517aa, Revision: 00a1",
+      "[2026.12.08-14.12.53:122][  0]LogD3D12RHI:   Driver Version: 621.47 (internal:32.0.16.2147, unified:621.47)",
+      "[2026.12.08-14.12.53:131][  0]LogD3D12RHI: Chosen D3D12 Adapter Id = 0",
+      "[2026.12.08-14.12.53:131][  0]LogRHI: RHI D3D12 with Feature Level SM6 is supported and will be used.",
+      "[2026.12.08-14.12.53:226][  0]LogRHI:   Driver Version: 621.47 (internal:32.0.16.2147, unified:621.47)"
+    ]
+  },
+  "generated_atlas_sha256": "bc0aa0bef6fcb00dd87d456cb2749f66414f78cbda32c6c27d631e73fc1aa327"
+}

@@ -105,3 +105,14 @@ bool UNPRStyleProfile::ResolveEyeParameters(const FNPREyeOverride& Local, FNPREy
     }
     return Local.Resolve(Eye, OutParameters, OutError);
 }
+
+bool UNPRStyleProfile::ResolveFaceParameters(const FNPRFaceOverride& Local, FNPRFaceParameters& OutParameters,
+    FString& OutError) const
+{
+    if (SchemaVersion != 1)
+    {
+        OutError = TEXT("不支持此 Face 风格版本。");
+        return false;
+    }
+    return Local.Resolve(Face, OutParameters, OutError);
+}
