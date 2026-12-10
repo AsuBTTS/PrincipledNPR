@@ -1,0 +1,840 @@
+{
+  "version": 1,
+  "scope": "Face 类型化参数。字段名称属于风格和覆盖数据。后端输入由材质映射定义。",
+  "fields": [
+    {
+      "group": "纹理输入",
+      "name": "bEnableTexture",
+      "label": "启用纹理",
+      "type": "bool",
+      "initial": "false",
+      "meaning": "决定本槽是否使用纹理。",
+      "range": null,
+      "unit": "无量纲",
+      "edit": null,
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "纹理输入",
+      "name": "TextureWeight",
+      "label": "纹理权重",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "从基础画面连续混入纹理，0 与关闭等价。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableTexture",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "法线修正",
+      "name": "bEnableNormal",
+      "label": "启用法线修正",
+      "type": "bool",
+      "initial": "false",
+      "meaning": "决定本槽是否使用法线修正。",
+      "range": null,
+      "unit": "无量纲",
+      "edit": null,
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "法线修正",
+      "name": "NormalWeight",
+      "label": "法线修正权重",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "从基础画面连续混入法线修正，0 与关闭等价。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableNormal",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "bEnableSingle",
+      "label": "启用单方向阴影",
+      "type": "bool",
+      "initial": "false",
+      "meaning": "决定本槽是否使用单方向阴影。",
+      "range": null,
+      "unit": "无量纲",
+      "edit": null,
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "SingleWeight",
+      "label": "单方向阴影权重",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "从基础画面连续混入单方向阴影，0 与关闭等价。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableSingle",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Multi-SDF",
+      "name": "bEnableMulti",
+      "label": "启用多方向阴影",
+      "type": "bool",
+      "initial": "false",
+      "meaning": "决定本槽是否使用多方向阴影。",
+      "range": null,
+      "unit": "无量纲",
+      "edit": null,
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "Multi-SDF",
+      "name": "MultiWeight",
+      "label": "多方向阴影权重",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "从基础画面连续混入多方向阴影，0 与关闭等价。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableMulti",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "皮肤响应",
+      "name": "bEnableSkin",
+      "label": "启用皮肤散射",
+      "type": "bool",
+      "initial": "false",
+      "meaning": "决定本槽是否使用皮肤散射。",
+      "range": null,
+      "unit": "无量纲",
+      "edit": null,
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "皮肤响应",
+      "name": "SkinWeight",
+      "label": "皮肤散射权重",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "从基础画面连续混入皮肤散射，0 与关闭等价。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableSkin",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "纹理输入",
+      "name": "BaseMap",
+      "label": "底色贴图",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "在线性光域混入底色，缺图时保留常量底色。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableTexture",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "纹理输入",
+      "name": "PaintMap",
+      "label": "手绘阴影",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "白色表示需要压暗，缺图时无影响。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableTexture",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "纹理输入",
+      "name": "TintMask",
+      "label": "局部染色遮罩",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "选择局部腮红区域，白色完全响应。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableTexture",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "纹理输入",
+      "name": "AOMap",
+      "label": "环境遮蔽遮罩",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "白色表示环境漫反射受遮挡。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableTexture",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "纹理输入",
+      "name": "StructureMask",
+      "label": "局部结构遮罩",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "通过遮罩保留鼻梁、眼窝和嘴唇等局部细节。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableTexture",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "纹理输入",
+      "name": "TextureUVChannel",
+      "label": "纹理 UV 通道",
+      "type": "int32",
+      "initial": "0",
+      "meaning": "选择用于表达这些贴图的网格 UV 集。",
+      "range": [
+        0,
+        7
+      ],
+      "unit": "通道序号",
+      "edit": "bEnableTexture",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "纹理输入",
+      "name": "TextureUVScale",
+      "label": "纹理 UV 缩放",
+      "type": "FVector2D",
+      "initial": "FVector2D(1.0, 1.0)",
+      "meaning": "分别调整纹理横纵采样尺度。",
+      "range": [
+        0.0001,
+        100
+      ],
+      "unit": "UV 比例",
+      "edit": "bEnableTexture",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "纹理输入",
+      "name": "TextureUVOffset",
+      "label": "纹理 UV 偏移",
+      "type": "FVector2D",
+      "initial": "FVector2D::ZeroVector",
+      "meaning": "平移纹理采样位置。",
+      "range": [
+        -100,
+        100
+      ],
+      "unit": "UV",
+      "edit": "bEnableTexture",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "纹理输入",
+      "name": "PaintStrength",
+      "label": "手绘阴影强度",
+      "type": "float",
+      "initial": "0.55f",
+      "meaning": "单独调节手绘阴影的压暗比例。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableTexture",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "法线修正",
+      "name": "NormalProxy",
+      "label": "法线代理",
+      "type": "ENPRFaceNormalProxy",
+      "initial": "ENPRFaceNormalProxy::Original",
+      "meaning": "选择原法线、球形、椭球形或自定义贴图。",
+      "range": null,
+      "unit": "枚举",
+      "edit": "bEnableNormal",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "法线修正",
+      "name": "ProxyCenter",
+      "label": "代理中心",
+      "type": "FVector",
+      "initial": "FVector::ZeroVector",
+      "meaning": "头部局部空间内的球心或椭球中心。",
+      "range": [
+        -100000,
+        100000
+      ],
+      "unit": "cm",
+      "edit": "bEnableNormal",
+      "recommended": "从角色头部的中心开始标定"
+    },
+    {
+      "group": "法线修正",
+      "name": "ProxyRadii",
+      "label": "椭球半径",
+      "type": "FVector",
+      "initial": "FVector(8.0, 7.0, 10.0)",
+      "meaning": "三个头部局部轴上的半径，椭球代理按半径平方修正法线。",
+      "range": [
+        0.001,
+        100000
+      ],
+      "unit": "cm",
+      "edit": "bEnableNormal && NormalProxy == ENPRFaceNormalProxy::Ellipsoid",
+      "recommended": "按头部形状和尺寸标定"
+    },
+    {
+      "group": "法线修正",
+      "name": "CustomNormal",
+      "label": "自定义法线图",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "给出需要插值的切线空间法线。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableNormal && NormalProxy == ENPRFaceNormalProxy::Custom",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "法线修正",
+      "name": "DiffuseRedirect",
+      "label": "漫反射重定向",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "独立调节法线代理对漫反射的参与量。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableNormal",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "法线修正",
+      "name": "SpecularRedirect",
+      "label": "镜面重定向",
+      "type": "float",
+      "initial": "0.f",
+      "meaning": "独立调节代理法线对高光方向的参与量。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableNormal",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "SingleContract",
+      "label": "图像合同",
+      "type": "ENPRFaceSingleContract",
+      "initial": "ENPRFaceSingleContract::AngleThreshold",
+      "meaning": "选择方向阈值图或单行 UV 距离场。",
+      "range": null,
+      "unit": "枚举",
+      "edit": "bEnableSingle",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "SingleLeft",
+      "label": "左侧阈值图",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "存储左侧从正面转向背面时的首次入暗角。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableSingle && SingleContract == ENPRFaceSingleContract::AngleThreshold",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "SingleRight",
+      "label": "右侧阈值图",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "存储右侧从正面转向背面时的首次入暗角。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableSingle && SingleContract == ENPRFaceSingleContract::AngleThreshold",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "SingleDistance",
+      "label": "水平距离图集",
+      "type": "TObjectPtr<UNPRFaceDistanceAtlas>",
+      "initial": "nullptr",
+      "meaning": "读取水平角的正负 UV 距离样本。",
+      "range": null,
+      "unit": "图集",
+      "edit": "bEnableSingle && SingleContract == ENPRFaceSingleContract::UVDistance",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "bMirrorSingle",
+      "label": "镜像 U",
+      "type": "bool",
+      "initial": "false",
+      "meaning": "由左侧资源镜像取得对侧样本。",
+      "range": null,
+      "unit": "开关",
+      "edit": "bEnableSingle",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "SeamDegrees",
+      "label": "正面接缝半宽",
+      "type": "float",
+      "initial": "6.f",
+      "meaning": "控制左右脸在正面多大的角范围内过渡。",
+      "range": [
+        0,
+        180
+      ],
+      "unit": "度",
+      "edit": "bEnableSingle",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "AngleFadeStart",
+      "label": "开始回退角",
+      "type": "float",
+      "initial": "150.f",
+      "meaning": "从这个绝对水平角开始回到基础照明。",
+      "range": [
+        0,
+        180
+      ],
+      "unit": "度",
+      "edit": "bEnableSingle",
+      "recommended": "从 150° 开始回退"
+    },
+    {
+      "group": "Single-SDF",
+      "name": "AngleFadeEnd",
+      "label": "完全回退角",
+      "type": "float",
+      "initial": "180.f",
+      "meaning": "到这个绝对水平角时完全恢复基础照明。",
+      "range": [
+        0,
+        180
+      ],
+      "unit": "度",
+      "edit": "bEnableSingle",
+      "recommended": "在 180° 完成回退"
+    },
+    {
+      "group": "Multi-SDF",
+      "name": "MultiAtlas",
+      "label": "多方向距离图集",
+      "type": "TObjectPtr<UNPRFaceDistanceAtlas>",
+      "initial": "nullptr",
+      "meaning": "读取头部局部水平和俯仰角对应的距离层。",
+      "range": null,
+      "unit": "图集",
+      "edit": "bEnableMulti",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "Multi-SDF",
+      "name": "PoseBlend",
+      "label": "表情权重",
+      "type": "float",
+      "initial": "0.f",
+      "meaning": "在兼容姿态的距离值之间插值。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableMulti",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Multi-SDF",
+      "name": "PoleFallback",
+      "label": "极点回退比例",
+      "type": "float",
+      "initial": "0.65f",
+      "meaning": "指定接近上下极点时混回基础照明的最大比例。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": "bEnableMulti",
+      "recommended": "0.3 至 0.8"
+    },
+    {
+      "group": "皮肤响应",
+      "name": "SkinMode",
+      "label": "散射模式",
+      "type": "ENPRFaceSkinMode",
+      "initial": "ENPRFaceSkinMode::WrapDiffuse",
+      "meaning": "选择包裹漫反射、Burley 或 UE 原生散射。",
+      "range": null,
+      "unit": "枚举",
+      "edit": "bEnableSkin",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "皮肤响应",
+      "name": "ScatterColor",
+      "label": "散射颜色",
+      "type": "FLinearColor",
+      "initial": "FLinearColor(1.f, 0.78f, 0.64f)",
+      "meaning": "设置传入漫反射散射的线性颜色。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "线性 RGB",
+      "edit": "bEnableSkin",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "皮肤响应",
+      "name": "ScatterDistanceMm",
+      "label": "扩散距离",
+      "type": "float",
+      "initial": "1.2f",
+      "meaning": "控制皮肤中的光程，原生厘米接口需除以 10。",
+      "range": [
+        0,
+        100
+      ],
+      "unit": "mm",
+      "edit": "bEnableSkin",
+      "recommended": "从 1.2 mm 开始标定"
+    },
+    {
+      "group": "皮肤响应",
+      "name": "ThicknessMm",
+      "label": "厚度",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "描述散射需要穿过的局部厚度。",
+      "range": [
+        0,
+        100
+      ],
+      "unit": "mm",
+      "edit": "bEnableSkin",
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "皮肤响应",
+      "name": "ThicknessMap",
+      "label": "厚度图",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "以红通道乘上厚度值。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableSkin",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "皮肤响应",
+      "name": "SkinMask",
+      "label": "散射遮罩",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "白色区域减弱散射。",
+      "range": null,
+      "unit": "贴图",
+      "edit": "bEnableSkin",
+      "recommended": "按资产或项目配置选择"
+    },
+    {
+      "group": "Face Principled",
+      "name": "BaseColor",
+      "label": "底色",
+      "type": "FLinearColor",
+      "initial": "FLinearColor(0.48f, 0.24f, 0.22f)",
+      "meaning": "底图不可用时使用的线性表面色。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "线性 RGB",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "LitTint",
+      "label": "亮面染色",
+      "type": "FLinearColor",
+      "initial": "FLinearColor::White",
+      "meaning": "分别调节亮侧面部颜色。",
+      "range": [
+        0,
+        4
+      ],
+      "unit": "线性 RGB",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "ShadowTint",
+      "label": "暗面染色",
+      "type": "FLinearColor",
+      "initial": "FLinearColor(0.58f, 0.45f, 0.44f)",
+      "meaning": "分别调节暗侧面部颜色。",
+      "range": [
+        0,
+        4
+      ],
+      "unit": "线性 RGB",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "Blush",
+      "label": "腮红颜色",
+      "type": "FLinearColor",
+      "initial": "FLinearColor(0.65f, 0.28f, 0.30f)",
+      "meaning": "局部遮罩内混入这份线性色。",
+      "range": [
+        0,
+        4
+      ],
+      "unit": "线性 RGB",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "SpecularTint",
+      "label": "镜面染色",
+      "type": "FLinearColor",
+      "initial": "FLinearColor::White",
+      "meaning": "独立调节镜面反射的颜色。",
+      "range": [
+        0,
+        4
+      ],
+      "unit": "线性 RGB",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "EmissiveColor",
+      "label": "自发光颜色",
+      "type": "FLinearColor",
+      "initial": "FLinearColor::Black",
+      "meaning": "独立加到最终画面的线性自发光，Alpha 不参与。黑色表示关闭。",
+      "range": [
+        0,
+        4
+      ],
+      "unit": "线性 HDR RGB",
+      "edit": null,
+      "recommended": "默认黑色，按镜头曝光调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "BlushWeight",
+      "label": "腮红权重",
+      "type": "float",
+      "initial": "0.f",
+      "meaning": "控制局部染色的混合比例。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "ShadowBias",
+      "label": "阴影偏移",
+      "type": "float",
+      "initial": "0.f",
+      "meaning": "偏移明暗分界，各后端转换到本身的单位。",
+      "range": [
+        -1,
+        1
+      ],
+      "unit": "艺术标尺",
+      "edit": null,
+      "recommended": "−0.2 至 0.2"
+    },
+    {
+      "group": "Face Principled",
+      "name": "ShadowSoftness",
+      "label": "阴影柔和度",
+      "type": "float",
+      "initial": "0.5f",
+      "meaning": "控制三条明暗路径的过渡宽度。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "艺术标尺",
+      "edit": null,
+      "recommended": "0.25 至 0.75"
+    },
+    {
+      "group": "Face Principled",
+      "name": "ShadowStrength",
+      "label": "阴影强度",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "控制最终明暗分区的影响。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "Roughness",
+      "label": "粗糙度",
+      "type": "float",
+      "initial": "0.48f",
+      "meaning": "调节镜面反射的宽度。",
+      "range": [
+        0.04,
+        1
+      ],
+      "unit": "无量纲",
+      "edit": null,
+      "recommended": "0.25 至 0.7"
+    },
+    {
+      "group": "Face Principled",
+      "name": "Specular",
+      "label": "镜面反射级",
+      "type": "float",
+      "initial": "0.035f",
+      "meaning": "控制正视表面处的镜面反射率。",
+      "range": [
+        0,
+        0.08
+      ],
+      "unit": "反射率",
+      "edit": null,
+      "recommended": "0.02 至 0.06"
+    },
+    {
+      "group": "Face Principled",
+      "name": "Gloss",
+      "label": "光泽",
+      "type": "float",
+      "initial": "0.5f",
+      "meaning": "调节面部镜面的造型集中程度。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "艺术标尺",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "AO",
+      "label": "环境遮蔽强度",
+      "type": "float",
+      "initial": "0.48f",
+      "meaning": "只调制环境项的遮蔽幅度。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "ReceiveShadow",
+      "label": "接收外部阴影",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "控制场景距离场对骨骼脸部主灯直射的遮挡。原生路径仍由 UE 处理漫反射阴影，此值控制额外的独立镜面项。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "FaceShadow",
+      "label": "脸部自阴影",
+      "type": "float",
+      "initial": "1.f",
+      "meaning": "控制脸部局部明暗的参与量。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "LocalDetail",
+      "label": "局部结构保护",
+      "type": "float",
+      "initial": "0.63f",
+      "meaning": "保护被局部结构遮罩覆盖的自身法线。",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "混合比例",
+      "edit": null,
+      "recommended": "从默认值开始调整"
+    },
+    {
+      "group": "Face Principled",
+      "name": "Ramp",
+      "label": "阴影渐变图",
+      "type": "TObjectPtr<UTexture2D>",
+      "initial": "nullptr",
+      "meaning": "按合成明暗权重查询一维颜色渐变。",
+      "range": null,
+      "unit": "贴图",
+      "edit": null,
+      "recommended": "按资产或项目配置选择"
+    }
+  ]
+}

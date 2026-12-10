@@ -1,0 +1,17 @@
+{
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "state": "captured",
+  "captures": {
+    "Original_1": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face.MI_Chen_Face",
+    "Wrap_1": "/Temp/Untitled_1.Untitled:PersistentLevel.SkeletalMeshActor_0.NPRStyleBindingComponent_0.MID_M_NPRFaceDirectional_0",
+    "Native_1": "/Temp/Untitled_1.Untitled:PersistentLevel.SkeletalMeshActor_0.NPRStyleBindingComponent_0.MID_M_NPRFaceNative_0",
+    "Burley_1": "/Temp/Untitled_1.Untitled:PersistentLevel.SkeletalMeshActor_0.NPRStyleBindingComponent_0.MID_M_NPRFaceBurley_0",
+    "Burley_2": "/Temp/Untitled_1.Untitled:PersistentLevel.SkeletalMeshActor_0.NPRStyleBindingComponent_0.MID_M_NPRFaceBurley_0",
+    "Native_2": "/Temp/Untitled_1.Untitled:PersistentLevel.SkeletalMeshActor_0.NPRStyleBindingComponent_0.MID_M_NPRFaceNative_1",
+    "Wrap_2": "/Temp/Untitled_1.Untitled:PersistentLevel.SkeletalMeshActor_0.NPRStyleBindingComponent_0.MID_M_NPRFaceDirectional_1",
+    "Original_2": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face.MI_Chen_Face"
+  },
+  "slot": 6,
+  "blocker_distance_cm": 120,
+  "blocker_width_cm": 60
+}

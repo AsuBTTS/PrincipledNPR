@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "NPREyeBinding.h"
+#include "NPRFaceBinding.h"
 #include "NPRModulationEditorLibrary.generated.h"
 
 class AActor;
@@ -45,5 +46,8 @@ public:
     /** Configure an existing slot binding, or add a persistent component to its actor. */
     UFUNCTION(BlueprintCallable, Category="NPR|Editor|Eye")
     static UNPRStyleBindingComponent* InstallEyeBinding(const FNPREyeSlot& Settings, FString& OutError);
+    UFUNCTION(BlueprintCallable, Category="NPR|Editor|Face")
+    static UNPRStyleBindingComponent* InstallFaceBinding(const FNPRFaceSlot& Settings, FString& OutError);
+
     UFUNCTION(BlueprintPure, Category="NPR|Editor") static int32 GetPreviewMeshCount();
 };

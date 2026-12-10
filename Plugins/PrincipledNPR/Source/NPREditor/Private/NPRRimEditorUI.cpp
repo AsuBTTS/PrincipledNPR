@@ -142,7 +142,7 @@ struct SNPRRimEditor::FImpl : FNotifyHook
             if(!OnlyDefaults->ResolveRimParameters(Options->MaterialKind,Defaults,Error)){Message(Error,true);return;}}
         Options->OverrideMask=0;Show(Defaults);
         if(IsValid(Options->Mesh))Preview(false);
-        else Message(TEXT("已重置当前槽参数；尚未应用的槽不会因此替换材质。"));
+        else Message(TEXT("已重置当前槽参数。"));
     }
     bool HasOverride(int32 Index) const { return (Options->OverrideMask & (1 << Index)) != 0; }
     void SetOverride(int32 Index,bool Set) { if(Set) Options->OverrideMask |= 1 << Index; else Options->OverrideMask &= ~(1 << Index); }
@@ -235,7 +235,7 @@ struct SNPRRimEditor::FImpl : FNotifyHook
             }
         }
         Show(Resolved);
-        Message(TEXT("风格参数已读取。可在对应材质槽启用 Rim。"));
+        Message(TEXT("已读取风格参数。"));
         if(bPreview) Preview(false);
     }
     void ReadSelection()
@@ -345,7 +345,7 @@ struct SNPRRimEditor::FImpl : FNotifyHook
             Show(Draft->Parameters);PreviewMesh=Mesh;PreviewSlot=Slot;
         }
         RefreshDetails();CharacterPreview->SetRimTarget(Mesh,Slot);SetIsolation(nullptr,INDEX_NONE);BuildTargets();
-        Message(TEXT("已选择材质槽。启用 Rim 后直接调节边缘光；原材质贴图保持。"));
+        Message(TEXT("已选择材质槽。启用 Rim 后即可调节。"));
     }
     bool Preview(bool Recompose, bool ExplicitApply=false)
     {
@@ -364,7 +364,7 @@ struct SNPRRimEditor::FImpl : FNotifyHook
         UNPRStyleBindingComponent* Component = EnsureBinding();
         if (!Component) { return Fail(TEXT("Could not create the actor binding.")); }
         if(!ExplicitApply && Component->HasTrackedMaterials() && !Component->OwnsBoundMaterials())
-        { return Fail(TEXT("目标材质已被其他系统替换；已保留外部材质。需要覆盖时请在该槽重新勾选启用 Rim。")); }
+        { return Fail(TEXT("此槽材质已被其他系统替换，已保留。需要覆盖时请重新启用 Rim。")); }
         if (ExplicitApply && Component->HasTrackedMaterials() && !Component->OwnsBoundMaterials()) Options->GeneratedMaterial=nullptr;
         auto* Owned = Component->GetOwnedMaterial(Options->Mesh,Options->SlotIndex);
         const bool bCombined = Owned && Component->FindMatCap(Options->Mesh, Options->SlotIndex);
@@ -388,7 +388,7 @@ struct SNPRRimEditor::FImpl : FNotifyHook
         CharacterPreview->SetRimTarget(Options->Mesh,Options->SlotIndex);
         CharacterPreview->Refresh();
         BuildTargets();
-        Message(TEXT("本槽 Rim 正在实时预览，原表面已保留。保存角色 Rim 可持久化。"));
+        Message(TEXT("正在预览本槽 Rim。"));
         return true;
     }
     void Changed(const FPropertyChangedEvent& Event)
@@ -476,8 +476,8 @@ struct SNPRRimEditor::FImpl : FNotifyHook
         const bool Saved=FEditorFileUtils::SaveLevel(Selected->GetLevel());
         for(auto& Draft:Drafts) Draft.Component->ApplySavedEffects();
         bPreview=Binding.IsValid()&&Binding->OwnsBoundMaterials();BuildTargets();
-        Message(Saved?TEXT("角色各材质槽的 Rim 已保存。原材质和贴图未改写。"):
-            TEXT("关卡未保存；Rim 仍在预览，请重新保存。"),!Saved);
+        Message(Saved?TEXT("Rim 已保存。"):
+            TEXT("关卡未保存，请重试。"),!Saved);
     }
     void BuildTargets()
     {
@@ -502,7 +502,7 @@ struct SNPRRimEditor::FImpl : FNotifyHook
             }
             auto* Material=SourceMaterial(Mesh.Get(),Slot);const bool Opaque=Material&&(Material->GetBlendMode()==BLEND_Opaque||Material->GetBlendMode()==BLEND_Masked);
             const FString MaterialName=Material?Material->GetName():TEXT("未指定材质");
-            const FString Capability=Opaque?TEXT("保留原材质和贴图 · 仅追加 Rim"):
+            const FString Capability=Opaque?TEXT("保留原材质，追加 Rim"):
                 Material&&Material->GetBlendMode()==BLEND_Translucent?TEXT("Translucent（半透明） · 当前 Rim 材质派生未适配"):TEXT("此混合模式需专用表面 · 不自动转换");
             auto Controls=MakeSlotDetails();
             Groups.FindChecked(Mesh)->AddSlot().AutoHeight().Padding(0,3)[SNew(SBorder).BorderImage(FAppStyle::GetBrush("WhiteBrush"))
@@ -513,7 +513,7 @@ struct SNPRRimEditor::FImpl : FNotifyHook
                     + SVerticalBox::Slot().AutoHeight().Padding(0,2,0,6)[SNew(STextBlock).Text(FText::FromString(Capability)).ColorAndOpacity(Opaque?FLinearColor(.55f,.70f,.64f):FLinearColor(.86f,.63f,.34f)).AutoWrapText(true)]
                     + SVerticalBox::Slot().AutoHeight()[SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(10,5))
                         + SWrapBox::Slot()[SNew(SCheckBox).IsEnabled(Opaque).IsChecked_Lambda([this,Mesh,Slot]{return SlotEnabled(Mesh.Get(),Slot)?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
-                            .ToolTipText(FText::FromString(TEXT("启用或关闭本材质槽的 Rim。保留原材质；颜色、宽度、柔和度和强度实时更新。")))
+                            .ToolTipText(FText::FromString(TEXT("开关本槽 Rim，参数实时更新。")))
                             .OnCheckStateChanged_Lambda([this,Mesh,Slot](ECheckBoxState S){if(Mesh.IsValid())ToggleSlot(Mesh.Get(),Slot,S==ECheckBoxState::Checked);})[SNew(STextBlock).Text(FText::FromString(TEXT("启用 Rim")))]]
                         + SWrapBox::Slot()[SNew(SCheckBox).IsChecked_Lambda([this,Mesh,Slot]{return IsolatedMesh==Mesh&&IsolatedSlot==Slot?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
                             .OnCheckStateChanged_Lambda([this,Mesh,Slot](ECheckBoxState S){SetIsolation(S==ECheckBoxState::Checked?Mesh.Get():nullptr,Slot);})[SNew(STextBlock).Text(FText::FromString(TEXT("隔离")))]]
@@ -567,7 +567,7 @@ void SNPRRimEditor::Construct(const FArguments&)
     ChildSlot[SNew(SSplitter)
         + SSplitter::Slot().Value(.36f)[SNew(SBorder).Padding(10)[SNew(SScrollBox)+SScrollBox::Slot()
         [SNew(SVerticalBox)
-            + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(TEXT("Rim Light · 角色与材质槽"))).Font(FCoreStyle::GetDefaultFontStyle("Bold",16))]
+            + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(TEXT("Rim 边缘光"))).Font(FCoreStyle::GetDefaultFontStyle("Bold",16))]
             + SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(STextBlock)
                 .Text_Lambda([this]{return FText::FromString(Impl->Status);})
                 .ColorAndOpacity_Lambda([this]{return Impl->bError?FSlateColor(FLinearColor(.9f,.25f,.2f)):FSlateColor::UseForeground();})
@@ -582,7 +582,7 @@ void SNPRRimEditor::Construct(const FArguments&)
                 .BodyContent()[SNew(SVerticalBox)
                     + SVerticalBox::Slot().AutoHeight().Padding(0,8)[Impl->Details.ToSharedRef()]
                 ]]
-            + SVerticalBox::Slot().AutoHeight().Padding(0,12,0,4)[SNew(STextBlock).Text(FText::FromString(TEXT("Mesh / 材质槽 · 已应用效果"))).Font(FCoreStyle::GetDefaultFontStyle("Bold",14))]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,12,0,4)[SNew(STextBlock).Text(FText::FromString(TEXT("网格与材质槽"))).Font(FCoreStyle::GetDefaultFontStyle("Bold",14))]
             + SVerticalBox::Slot().AutoHeight()[SAssignNew(Impl->MeshList,SVerticalBox)]
         ]]]
         + SSplitter::Slot().Value(.64f)[SNew(SVerticalBox)

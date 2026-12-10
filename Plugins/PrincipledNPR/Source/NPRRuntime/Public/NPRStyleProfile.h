@@ -7,6 +7,7 @@
 #include "NPRToonParameters.h"
 #include "NPRMatCapParameters.h"
 #include "NPREyeParameters.h"
+#include "NPRFaceParameters.h"
 #include "NPRStyleProfile.generated.h"
 
 class UCurveFloat;
@@ -54,6 +55,13 @@ public:
     /** Eye appearance, independent of model-specific UVs and skeleton data. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Eye")
     FNPREyeParameters Eye;
+
+    /** Typed Face style. Old assets default to all Face effects off. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Face")
+    FNPRFaceParameters Face;
+
+    UFUNCTION(BlueprintCallable, Category = "NPR|Face")
+    bool ResolveFaceParameters(const FNPRFaceOverride& Local, FNPRFaceParameters& OutParameters, FString& OutError) const;
 
     UFUNCTION(BlueprintCallable, Category = "NPR|Eye")
     bool ResolveEyeParameters(const FNPREyeOverride& Local, FNPREyeParameters& OutParameters, FString& OutError) const;

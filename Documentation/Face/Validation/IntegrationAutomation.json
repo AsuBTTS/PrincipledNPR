@@ -1,0 +1,187 @@
+{
+  "devices": [
+    {
+      "deviceName": "NEONGLOBLE01",
+      "instance": "DC33EAC1494BA05E33547881CCCD9D6F",
+      "instanceName": "NEONGLOBLE01-42524",
+      "platform": "WindowsEditor",
+      "oSVersion": "Windows 11 (26H2) [10.0.26300.9974] ",
+      "model": "Default",
+      "gPU": "Intel(R) UHD Graphics",
+      "cPUModel": "Intel(R) Core(TM) i7-14650HX",
+      "rAMInGB": 32,
+      "renderMode": "SM6",
+      "rHI": "",
+      "appInstanceLog": ""
+    }
+  ],
+  "reportCreatedOn": "2026.12.09-11.25.13",
+  "succeeded": 8,
+  "succeededWithWarnings": 0,
+  "failed": 1,
+  "notRun": 0,
+  "inProcess": 0,
+  "totalDuration": 0.2772297263145447,
+  "comparisonExported": false,
+  "comparisonExportDirectory": "",
+  "tests": [
+    {
+      "testDisplayName": "Contract",
+      "fullTestPath": "NPR.Eye.Contract",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "DC33EAC1494BA05E33547881CCCD9D6F"
+      ],
+      "duration": 0.0026995018124580383,
+      "dateTime": "2026.12.09-11.25.13",
+      "entries": [],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "ProfileOverrides",
+      "fullTestPath": "NPR.Eye.ProfileOverrides",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "DC33EAC1494BA05E33547881CCCD9D6F"
+      ],
+      "duration": 0.015639901161193848,
+      "dateTime": "2026.12.09-11.25.13",
+      "entries": [],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "DistanceGrid",
+      "fullTestPath": "NPR.Face.DistanceGrid",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "DC33EAC1494BA05E33547881CCCD9D6F"
+      ],
+      "duration": 0.0157880000770092,
+      "dateTime": "2026.12.09-11.25.13",
+      "entries": [],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "DistanceTransform",
+      "fullTestPath": "NPR.Face.DistanceTransform",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "DC33EAC1494BA05E33547881CCCD9D6F"
+      ],
+      "duration": 0.016961298882961273,
+      "dateTime": "2026.12.09-11.25.13",
+      "entries": [],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "StyleParameters",
+      "fullTestPath": "NPR.Face.StyleParameters",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "DC33EAC1494BA05E33547881CCCD9D6F"
+      ],
+      "duration": 0.016863401979207993,
+      "dateTime": "2026.12.09-11.25.13",
+      "entries": [],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "LiveBinding",
+      "fullTestPath": "NPR.Rim.LiveBinding",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "DC33EAC1494BA05E33547881CCCD9D6F"
+      ],
+      "duration": 0.031064901500940323,
+      "dateTime": "2026.12.09-11.25.13",
+      "entries": [],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "StyleProfile",
+      "fullTestPath": "NPR.Rim.StyleProfile",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "DC33EAC1494BA05E33547881CCCD9D6F"
+      ],
+      "duration": 0.01684209704399109,
+      "dateTime": "2026.12.09-11.25.13",
+      "entries": [],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "Contract",
+      "fullTestPath": "NPR.Toon.Contract",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "DC33EAC1494BA05E33547881CCCD9D6F"
+      ],
+      "duration": 0.01559639722108841,
+      "dateTime": "2026.12.09-11.25.13",
+      "entries": [],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "RuntimeBinding",
+      "fullTestPath": "NPR.Toon.RuntimeBinding",
+      "tags": [],
+      "state": "Fail",
+      "deviceInstance": [
+        "DC33EAC1494BA05E33547881CCCD9D6F"
+      ],
+      "duration": 0.14577420055866241,
+      "dateTime": "2026.12.09-11.25.13",
+      "entries": [
+        {
+          "event": {
+            "type": "Warning",
+            "message": "LogUObjectGlobals: 未找到Object“NPRBackendStylePackage ”",
+            "context": "log",
+            "artifact": "00000000000000000000000000000000"
+          },
+          "filename": "",
+          "lineNumber": -1,
+          "timestamp": "2026.12.09-11.25.13"
+        },
+        {
+          "event": {
+            "type": "Error",
+            "message": "Expected 'Editor-baked package loads in this process' to be not null.",
+            "context": "",
+            "artifact": "00000000000000000000000000000000"
+          },
+          "filename": "LOCAL_ONLY/NPRToonBindingTests.cpp",
+          "lineNumber": 27,
+          "timestamp": "2026.12.09-11.25.13"
+        }
+      ],
+      "warnings": 1,
+      "errors": 1,
+      "artifacts": []
+    }
+  ]
+}

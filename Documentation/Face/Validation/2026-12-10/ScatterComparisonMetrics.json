@@ -1,0 +1,30 @@
+{
+  "region": [
+    188,
+    243,
+    325,
+    329
+  ],
+  "measurements": {
+    "Native_8": {
+      "mean_absolute_rgb_8bit": 14.739376449951903,
+      "repeat_off_mean_absolute_rgb_8bit": 0.04970859503196967,
+      "p95_absolute_rgb_8bit": 54.0
+    },
+    "Burley_8": {
+      "mean_absolute_rgb_8bit": 43.933457817009,
+      "repeat_off_mean_absolute_rgb_8bit": 0.010750862898206303,
+      "p95_absolute_rgb_8bit": 103.0
+    },
+    "Native_30": {
+      "mean_absolute_rgb_8bit": 24.188762519096926,
+      "repeat_off_mean_absolute_rgb_8bit": 0.04025915237933571,
+      "p95_absolute_rgb_8bit": 72.75
+    },
+    "Burley_30": {
+      "mean_absolute_rgb_8bit": 16.261415718893225,
+      "repeat_off_mean_absolute_rgb_8bit": 0.031771629038646526,
+      "p95_absolute_rgb_8bit": 61.0
+    }
+  }
+}

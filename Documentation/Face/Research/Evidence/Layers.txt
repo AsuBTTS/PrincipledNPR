@@ -1,0 +1,21 @@
+/Engine/Transient.FaceLayerAuditCarrier CLASS Material
+  ShadingModel=MSM_DefaultLit
+  ShadingModels=(ShadingModelField=2)
+  OpacityMaskClipValue=0.333300
+  bTangentSpaceNormal=True
+/Engine/Transient.FaceLayerAuditCarrier:MaterialExpressionMaterialFunctionCall_0 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunctionMaterialLayer'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None'
+  FunctionInputs=((ExpressionInputId=C51E60324C9265A2D79830BE08F85E40,Input=(OutputIndex=-1,InputName="Material Attributes")))
+  FunctionOutputs=((ExpressionOutputId=8022438F4FA2C1E75B972A912D39FF50,Output=(OutputName="Material Attributes")))
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None CLASS MaterialFunctionMaterialLayer
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionMaterialLayerOutput_0 CLASS MaterialExpressionMaterialLayerOutput
+  OutputName=Material Attributes
+  A=(Expression="/Script/Engine.MaterialExpressionSetMaterialAttributes'/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionSetMaterialAttributes_0'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionMaterialLayerOutput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionSetMaterialAttributes_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=Material Attributes
+  InputType=FunctionInput_MaterialAttributes
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionSetMaterialAttributes_0 CLASS MaterialExpressionSetMaterialAttributes
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionSetMaterialAttributes_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None.ML_None:MaterialExpressionFunctionInput_0[0]

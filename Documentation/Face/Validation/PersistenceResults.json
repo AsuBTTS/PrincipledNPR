@@ -1,0 +1,10 @@
+{
+  "state": "passed",
+  "slot": 6,
+  "map": "/Game/NPR/Validation/FaceBinding_20c011524643/L_FaceBinding",
+  "atlas": "/Game/NPR/Validation/FaceBake_dcaaa16ad0d4/Mesh.Mesh",
+  "face_mid_restored": true,
+  "workspace_view_opened": true,
+  "preview_isolation": true,
+  "external_replacement_preserved": true
+}

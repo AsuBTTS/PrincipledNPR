@@ -1,0 +1,221 @@
+/Game/EndfieldRender/Character/Common/Materials/MI_Hair_Shadow.MI_Hair_Shadow CLASS MaterialInstanceConstant
+  Parent=/Script/Engine.Material'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow'
+  ScalarParameterValues=((ParameterInfo=(Name="Depth"),ParameterValue=3325.750732,ExpressionGUID=83ECDE1C447CB0D69E286F93D9FB101E),(ParameterInfo=(Name="Offset"),ParameterValue=-0.218745,ExpressionGUID=91F78DDD429AF85738804A8D45CC3351),(ParameterInfo=(Name="Opacity"),ParameterValue=0.528000,ExpressionGUID=F9931EFF4F275A60B91907A745730E83),(ParameterInfo=(Name="OpacityEm"),ExpressionGUID=B22C22FF422A024A7A6F5CB95E049E6E),(ParameterInfo=(Name="Smooth"),ParameterValue=0.816000,ExpressionGUID=EC160FC04A7C03F01F65C9B8E2E55AC9),(ParameterInfo=(Name="Texcoord_Strengh"),ParameterValue=1.000000,ExpressionGUID=262221EC4F7F4F641F928FA17652D0E3),(ParameterInfo=(Name="RefractionDepthBias")))
+  VectorParameterValues=((ParameterInfo=(Name="BackHSV"),ParameterValue=(R=1.000000,G=12.945719,B=2.255107,A=0.000000),ExpressionGUID=5911393241C9EA02CFDBCDAB3E1B2F15),(ParameterInfo=(Name="Color"),ParameterValue=(R=0.171875,G=0.171875,B=0.171875,A=1.000000),ExpressionGUID=92D23380422A7306FBFAA1B6D7E289E9))
+  BasePropertyOverrides=(BlendMode=BLEND_Translucent,OpacityMaskClipValue=0.333300,DisplacementScaling=(Magnitude=4.000000,Center=0.500000),DisplacementFadeRange=(StartSizePixels=4.000000,EndSizePixels=1.000000),UsageFlags=37748737)
+  StaticParametersRuntime=(MaterialLayers=())
+  StaticParameters=(EditorOnly=(MaterialLayers=()),MaterialLayers=())
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow CLASS Material
+  BlendMode=BLEND_Translucent
+  ShadingModels=(ShadingModelField=1)
+  OpacityMaskClipValue=0.333300
+  bTangentSpaceNormal=True
+  ROOT_OUTPUT 0 -> /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_3[0]
+  ROOT_OUTPUT 1 -> /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_3 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionHsvToRgb'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionHsvToRgb_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionVectorParameter_0'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_3.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionHsvToRgb_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_3.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionVectorParameter_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_4 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSaturate_0'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_4.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_4.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSaturate_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_1 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionOneMinus'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionOneMinus_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionMultiply'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_0'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionOneMinus_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionVectorParameter_0 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=0.000000)
+  ParameterName=Color
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_0 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Opacity
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionTextureCoordinate_0 CLASS MaterialExpressionTextureCoordinate
+  UTiling=1.000000
+  VTiling=1.000000
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionStaticComponentMaskParameter_0 CLASS MaterialExpressionStaticComponentMaskParameter
+  ParameterName=Mask
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionStaticComponentMaskParameter_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionTextureCoordinate_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_1 CLASS MaterialExpressionScalarParameter
+  ParameterName=Texcoord_Strengh
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionLinearInterpolate_0 CLASS MaterialExpressionLinearInterpolate
+  A=(Expression="/Script/Engine.MaterialExpressionMaterialFunctionCall'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMaterialFunctionCall_0'")
+  B=()
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionLinearInterpolate_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMaterialFunctionCall_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionLinearInterpolate_0.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_0 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionLinearInterpolate_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_0'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionLinearInterpolate_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMaterialFunctionCall_0 CLASS MaterialExpressionMaterialFunctionCall
+  MaterialFunction=/Script/Engine.MaterialFunction'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped'
+  FunctionInputs=((ExpressionInputId=E333558A4682F63E9589C59C486DB79C,Input=(Expression="/Script/Engine.MaterialExpressionOneMinus'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionOneMinus_0'",InputName="Mask_Input")),(ExpressionInputId=4DB6CE20459E84C8E946C68D0D65817B,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_3'",InputName="Smooth")),(ExpressionInputId=2414864340A39AFDB24DDB96BAF2A74F,Input=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_4'",InputName="Offset")),(ExpressionInputId=1AD3A0374D36A9BB018D088F4A6B11A6,Input=(OutputIndex=-1,InputName="Strengh")))
+  FunctionOutputs=((ExpressionOutputId=B176D3A84A36E5FA00475799D4AA1D50,Output=(OutputName="Result")))
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMaterialFunctionCall_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionOneMinus_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMaterialFunctionCall_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_3[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMaterialFunctionCall_0.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_4[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped CLASS MaterialFunction
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionOutput_0 CLASS MaterialExpressionFunctionOutput
+  OutputName=Result
+  A=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5'")
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionOutput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0 CLASS MaterialExpressionFunctionInput
+  InputName=Mask_Input
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_0 CLASS MaterialExpressionConstant
+  R=1.000000
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0 CLASS MaterialExpressionDivide
+  A=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1'")
+  ConstA=1.000000
+  ConstB=2.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1 CLASS MaterialExpressionFunctionInput
+  InputName=Smooth
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_1.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2 CLASS MaterialExpressionFunctionInput
+  InputName=Offset
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_1[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_1 CLASS MaterialExpressionConstant
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0 CLASS MaterialExpressionSubtract
+  A=(Expression="/Script/Engine.MaterialExpressionDivide'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionFunctionInput'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2'")
+  ConstA=1.000000
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionDivide_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_2[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSubtract_0[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_3 CLASS MaterialExpressionFunctionInput
+  InputName=Strengh
+  PreviewValue=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000)
+  bUsePreviewValueAsDefault=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_3.0 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_2[0]
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionConstant_2 CLASS MaterialExpressionConstant
+  R=1.000000
+/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5 CLASS MaterialExpressionLinearInterpolate
+  A=()
+  B=(Expression="/Script/Engine.MaterialExpressionSaturate'/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0'")
+  ConstA=1.000000
+  ConstB=1.000000
+  ConstAlpha=0.500000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5.1 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionSaturate_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionLinearInterpolate_5.2 <- /Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped.MF_MaskRemapped:MaterialExpressionFunctionInput_3[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_3 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=Smooth
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_4 CLASS MaterialExpressionScalarParameter
+  ParameterName=Offset
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionOneMinus_0 CLASS MaterialExpressionOneMinus
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionOneMinus_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionStaticComponentMaskParameter_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSceneColor_0 CLASS MaterialExpressionSceneColor
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSceneColor_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScreenPosition_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScreenPosition_0 CLASS MaterialExpressionScreenPosition
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionRgbToHsv_0 CLASS MaterialExpressionRgbToHsv
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionRgbToHsv_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSceneColor_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSceneDepth_0 CLASS MaterialExpressionSceneDepth
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSceneDepth_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScreenPosition_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSaturate_1 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSaturate_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionDivide_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionDivide_0 CLASS MaterialExpressionDivide
+  A=(Expression="/Script/Engine.MaterialExpressionSceneDepth'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSceneDepth_0'",Mask=1,MaskR=1)
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_5'")
+  ConstA=1.000000
+  ConstB=1000.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionDivide_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSceneDepth_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionDivide_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_5[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_5 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1000.000000
+  ParameterName=Depth
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionOneMinus_1 CLASS MaterialExpressionOneMinus
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionOneMinus_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSaturate_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_2 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionFeatureLevelSwitch'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionVectorParameter'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionVectorParameter_1'",Mask=1,MaskR=1,MaskG=1,MaskB=1)
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_2.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_2.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionVectorParameter_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionVectorParameter_1 CLASS MaterialExpressionVectorParameter
+  DefaultValue=(R=1.000000,G=1.000000,B=1.000000,A=0.000000)
+  ParameterName=BackHSV
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionHsvToRgb_0 CLASS MaterialExpressionHsvToRgb
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionHsvToRgb_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSceneTexture_0 CLASS MaterialExpressionSceneTexture
+  SceneTextureId=PPI_SceneDepth
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionComponentMask_0 CLASS MaterialExpressionComponentMask
+  R=True
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionComponentMask_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSceneTexture_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSubtract_0 CLASS MaterialExpressionSubtract
+  A=(Expression="/Script/Engine.MaterialExpressionComponentMask'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionComponentMask_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionPixelDepth'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionPixelDepth_0'",Mask=1,MaskR=1)
+  ConstA=1.000000
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSubtract_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionComponentMask_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSubtract_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionPixelDepth_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionPixelDepth_0 CLASS MaterialExpressionPixelDepth
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionDivide_1 CLASS MaterialExpressionDivide
+  A=(Expression="/Script/Engine.MaterialExpressionSubtract'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSubtract_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_2'")
+  ConstA=1.000000
+  ConstB=2.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionDivide_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSubtract_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionDivide_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_2[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_2 CLASS MaterialExpressionScalarParameter
+  DefaultValue=0.100000
+  ParameterName=OpacityWidth
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionAdd_0 CLASS MaterialExpressionAdd
+  A=(Expression="/Script/Engine.MaterialExpressionDivide'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionDivide_1'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_6'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionAdd_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionDivide_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionAdd_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_6[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_6 CLASS MaterialExpressionScalarParameter
+  ParameterName=Strengh
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSaturate_0 CLASS MaterialExpressionSaturate
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionSaturate_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionAdd_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_0 CLASS MaterialExpressionFeatureLevelSwitch
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_0.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_5[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_0.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_5[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_0.3 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_0.4 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_0.5 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_0 CLASS MaterialExpressionReroute
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_0.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_1 CLASS MaterialExpressionFeatureLevelSwitch
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_1.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionConstant_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_1.2 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionConstant_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_1.3 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_1.4 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_1[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionFeatureLevelSwitch_1.5 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_1[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_1 CLASS MaterialExpressionReroute
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionReroute_1.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionRgbToHsv_0[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_7 CLASS MaterialExpressionScalarParameter
+  DefaultValue=1.000000
+  ParameterName=OpacityEm
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_5 CLASS MaterialExpressionMultiply
+  A=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionLinearInterpolate_0'")
+  B=(Expression="/Script/Engine.MaterialExpressionScalarParameter'/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_7'")
+  ConstB=1.000000
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_5.0 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionLinearInterpolate_0[0]
+  INPUT /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionMultiply_5.1 <- /Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionScalarParameter_7[0]
+/Game/EndfieldRender/Character/Common/Materials/M_Shadow.M_Shadow:MaterialExpressionConstant_0 CLASS MaterialExpressionConstant
+  R=1.000000

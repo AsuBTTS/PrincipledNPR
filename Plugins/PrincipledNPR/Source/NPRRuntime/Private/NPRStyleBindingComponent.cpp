@@ -66,7 +66,9 @@ bool UNPRStyleBindingComponent::OwnsBoundMaterials() const
 
 UMaterialInstanceDynamic* UNPRStyleBindingComponent::GetOwnedMaterial(const UMeshComponent* Mesh, int32 SlotIndex) const
 {
-    UMaterialInstanceDynamic* MID = BoundMesh == Mesh ? ActiveMaterials.FindRef(SlotIndex).Get() : nullptr;
+    const FNPRActiveFaceSlot* Face = FindActiveFace(Mesh, SlotIndex);
+    UMaterialInstanceDynamic* MID = Face ? Face->Instance.Get()
+        : BoundMesh == Mesh ? ActiveMaterials.FindRef(SlotIndex).Get() : nullptr;
     return IsValid(Mesh) && IsValid(MID) && SlotIndex >= 0 && SlotIndex < Mesh->GetNumMaterials() &&
         Mesh->GetMaterial(SlotIndex) == MID ? MID : nullptr;
 }
@@ -74,7 +76,9 @@ UMaterialInstanceDynamic* UNPRStyleBindingComponent::GetOwnedMaterial(const UMes
 UMaterialInterface* UNPRStyleBindingComponent::GetSourceMaterial(const UMeshComponent* Mesh, int32 SlotIndex) const
 {
     if (!IsValid(Mesh) || SlotIndex < 0 || SlotIndex >= Mesh->GetNumMaterials()) return nullptr;
-    return GetOwnedMaterial(Mesh, SlotIndex) ? OriginalMaterials.FindRef(SlotIndex).Get() : Mesh->GetMaterial(SlotIndex);
+    if (!GetOwnedMaterial(Mesh, SlotIndex)) return Mesh->GetMaterial(SlotIndex);
+    if (const auto* Face = FindActiveFace(Mesh, SlotIndex)) return Face->Original;
+    return OriginalMaterials.FindRef(SlotIndex);
 }
 
 bool UNPRStyleBindingComponent::ApplyRimPreview(UMeshComponent* Mesh, int32 SlotIndex,
@@ -210,6 +214,7 @@ void UNPRStyleBindingComponent::ApplySavedEffects()
 #if WITH_EDITOR
     bHadMatCapConfiguration = HasMatCapSettings();
     bHadEyeConfiguration = HasEyeSettings();
+    bHadFaceConfiguration = HasFaceSettings();
 #endif
     if(IsValid(ToonMesh)&&IsValid(ToonPackage))
     {
@@ -232,6 +237,11 @@ void UNPRStyleBindingComponent::ApplySavedEffects()
     if (!ApplyConfiguredEye(EyeError))
     {
         UE_LOG(LogTemp, Warning, TEXT("NPR Eye binding on '%s' was not restored: %s"), *GetNameSafe(GetOwner()), *EyeError);
+    }
+    FString FaceError;
+    if (!ApplyConfiguredFace(FaceError))
+    {
+        UE_LOG(LogTemp, Warning, TEXT("NPR Face binding on '%s' was not restored: %s"), *GetNameSafe(GetOwner()), *FaceError);
     }
 }
 
@@ -259,7 +269,7 @@ bool UNPRStyleBindingComponent::ApplyPackage(UMeshComponent* Mesh, const UNPRBac
     for (const FNPRBackendMaterialSlot& Slot : Package->MaterialSlots)
     {
         if (Slot.SlotIndex < 0 || Slot.SlotIndex >= Mesh->GetNumMaterials() ||
-            !IsValid(Slot.Material) || Slots.Contains(Slot.SlotIndex))
+            !IsValid(Slot.Material) || Slots.Contains(Slot.SlotIndex) || FindActiveFace(Mesh, Slot.SlotIndex))
         {
             OutError = FString::Printf(TEXT("Invalid, missing or duplicate material slot %d."), Slot.SlotIndex);
             return false;
@@ -326,7 +336,7 @@ bool UNPRStyleBindingComponent::ApplyPackage(UMeshComponent* Mesh, const UNPRBac
         }
     }
 
-    RestoreMaterials();
+    RestoreBaseMaterials();
     BoundMesh = Mesh;
     for (const auto& Entry : NewMaterials)
     {
@@ -341,7 +351,7 @@ bool UNPRStyleBindingComponent::ApplyPackage(UMeshComponent* Mesh, const UNPRBac
     }
     ActiveMaterials = MoveTemp(NewMaterials);
     PreEyeMaterials = MoveTemp(RetainedEyeBases);
-    SetComponentTickEnabled(!PreEyeMaterials.IsEmpty());
+    SetComponentTickEnabled(!PreEyeMaterials.IsEmpty() || !ActiveFaceSlots.IsEmpty());
     return true;
 }
 
@@ -375,6 +385,11 @@ bool UNPRStyleBindingComponent::ApplyMatCapSlot(const FNPRMatCapSlot& Settings, 
     OutError.Reset();
     auto* Mesh = Settings.Mesh.Get();
     const int32 Slot = Settings.Slot;
+    if (FindActiveFace(Mesh, Slot))
+    {
+        OutError = TEXT("该槽已绑定 Face 材质。");
+        return false;
+    }
     if (!IsValid(Mesh) || Mesh->GetOwner() != GetOwner() || Slot < 0 || Slot >= Mesh->GetNumMaterials() ||
         (IsValid(BoundMesh) && BoundMesh != Mesh) || !IsValid(Settings.Source) || !FNPRMatCapParameters::IsSupported(Settings.Material))
     {
@@ -551,6 +566,12 @@ bool UNPRStyleBindingComponent::WriteRimParameters(const FNPRRimParameters& Para
 
 void UNPRStyleBindingComponent::RestoreMaterials()
 {
+    RestoreFace();
+    RestoreBaseMaterials();
+}
+
+void UNPRStyleBindingComponent::RestoreBaseMaterials()
+{
     if (IsValid(BoundMesh))
     {
         for (const auto& Entry : OriginalMaterials)
@@ -565,7 +586,7 @@ void UNPRStyleBindingComponent::RestoreMaterials()
     }
     ActiveMaterials.Reset();
     PreEyeMaterials.Reset();
-    SetComponentTickEnabled(false);
+    SetComponentTickEnabled(!ActiveFaceSlots.IsEmpty());
     OriginalMaterials.Reset();
     BoundMesh = nullptr;
 #if WITH_EDITOR
@@ -582,6 +603,15 @@ void UNPRStyleBindingComponent::EndPlay(const EEndPlayReason::Type EndPlayReason
 #if WITH_EDITOR
 void UNPRStyleBindingComponent::SuspendRuntimeMaterialsForSave()
 {
+    for (int32 Index = 0; Index < ActiveFaceSlots.Num(); ++Index)
+    {
+        const auto& A = ActiveFaceSlots[Index];
+        if (IsValid(A.Settings.Mesh) && A.Settings.Mesh->GetMaterial(A.Settings.Slot) == A.Instance)
+        {
+            SuspendedFaceSaveSlots.Add(Index);
+            A.Settings.Mesh->SetMaterial(A.Settings.Slot, A.Original);
+        }
+    }
     if ((!HasMatCapSettings() && !HasEyeSettings()) || !IsValid(BoundMesh)) return;
     for (const auto& Entry : OriginalMaterials)
     {
@@ -595,6 +625,14 @@ void UNPRStyleBindingComponent::SuspendRuntimeMaterialsForSave()
 
 void UNPRStyleBindingComponent::ResumeRuntimeMaterialsAfterSave()
 {
+    for (int32 Index : SuspendedFaceSaveSlots)
+    {
+        if (!ActiveFaceSlots.IsValidIndex(Index)) continue;
+        const auto& A = ActiveFaceSlots[Index];
+        if (IsValid(A.Settings.Mesh) && A.Settings.Mesh->GetMaterial(A.Settings.Slot) == A.Original)
+            A.Settings.Mesh->SetMaterial(A.Settings.Slot, A.Instance);
+    }
+    SuspendedFaceSaveSlots.Reset();
     if (IsValid(BoundMesh))
     {
         for (int32 Slot : SuspendedSaveSlots)
@@ -608,7 +646,8 @@ void UNPRStyleBindingComponent::ResumeRuntimeMaterialsAfterSave()
 
 void UNPRStyleBindingComponent::PostEditUndo()
 {
-    if (!HasMatCapSettings() && !bHadMatCapConfiguration && !HasEyeSettings() && !bHadEyeConfiguration)
+    if (!HasMatCapSettings() && !bHadMatCapConfiguration && !HasEyeSettings() && !bHadEyeConfiguration
+        && !HasFaceSettings() && !bHadFaceConfiguration)
     {
         Super::PostEditUndo();
         return;

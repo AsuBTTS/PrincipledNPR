@@ -1,0 +1,14 @@
+{
+  "device": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+  "wrap_integrals": [
+    0.5,
+    0.5,
+    0.5000000596046448,
+    0.5,
+    0.5
+  ],
+  "expected_integral": 0.5,
+  "normal_unit_error": 1.1920928955078125e-07,
+  "hemisphere_adjacent_difference": 0.0,
+  "ellipsoid_example_normal_z": 0.913623034954071
+}

@@ -4,6 +4,7 @@
 
 #include "Components/PoseableMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Editor.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
@@ -203,6 +204,8 @@ bool FNPRCaptureEyeWorkspace::Update()
         }
     }
     State->Preview->LoadActor(nullptr);
+    // EditEffect selected an actor from the private preview scene; release it before that scene is destroyed.
+    GEditor->SelectNone(false, true, false);
     return true;
 }
 

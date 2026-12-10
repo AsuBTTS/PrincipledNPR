@@ -16,7 +16,30 @@ const eyeHeaderPath = 'Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPREyePara
 const cppPath = 'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlinePreset.cpp'
 const builderPath = 'Tools/create_outline_backend_assets.py'
 const contract = json(contractPath)
+const faceHeaderPath = 'Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRFaceParameters.h'
+const faceContractPath = 'Documentation/Face/FaceParameters.v1.json'
 const sourcePaths = [contractPath, headerPath, cppPath, builderPath, eyeHeaderPath,
+  faceHeaderPath, faceContractPath,
+  'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRFaceParameters.cpp',
+  'Tools/Face/verify_face_atlas_sampling.py',
+  'Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRFaceDistanceAtlas.h',
+  'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRFaceDistanceAtlas.cpp',
+  'Plugins/PrincipledNPR/Source/NPREditor/Public/NPRFaceBakeLibrary.h',
+  'Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceBakeLibrary.cpp',
+  'Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceDistanceTransform.cpp',
+  'Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceMeshBake.cpp',
+  'Tools/Face/verify_face_bake.py',
+  'Tools/Face/build_face_shadow_function.py',
+  'Tools/Face/build_face_sdf_response.py',
+  'Tools/Face/build_face_material.py',
+  'Tools/Face/FaceNormal.hlsl',
+  'Tools/Face/FaceLighting.hlsl',
+  'Tools/Face/verify_face_character.py',
+  'Tools/Face/verify_face_persistence.py',
+  'Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRFaceBinding.h',
+  'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingFace.cpp',
+  'Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceEditorUI.cpp',
+  'openspec/changes/add-face-specialization/tasks.md',
   'Documentation/Eye/EyeParameters.v1.md',
   'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeParameters.cpp',
   'Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeBinding.cpp',
@@ -261,6 +284,29 @@ for (const [,structName,body] of eyeStructs) {
   }
 }
 if (parsedEyeFields.size !== Object.keys(eyePurposes).length) throw Error('Stale Eye parameter annotation')
+const faceFields=json(faceContractPath).fields
+const faceBody=read(faceHeaderPath).match(/struct NPRRUNTIME_API FNPRFaceParameters\s*\{([\s\S]*?)\n\};/)?.[1] ?? ''
+const faceDeclarations=[...faceBody.matchAll(/UPROPERTY\(([\s\S]*?)\)\s*([\w:<>]+)\s+(\w+)\s*=\s*([^;]+);/g)]
+if(faceDeclarations.length!==faceFields.length || faceDeclarations.length!==(faceBody.match(/UPROPERTY\(/g)||[]).length) {
+  throw Error('Face 参数声明与契约字段数不同')
+}
+const faceDescriptions=new Map(faceFields.map(field=>[field.name,field]))
+generated+='\n## Face 强类型设置\n\nFace 参数可在 Style Profile 中保存和继承，并在当前角色材质槽做局部覆盖。已验证范围和待接通的参数见 [Face 验收状态](../reference/face-validation.md)。\n\n| 字段 | 中文名称 | 单位 | 默认值 | 硬域 | 建议 | 启用条件 | 说明 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n'
+for(const [,meta,type,name,initial] of faceDeclarations) {
+  const field=faceDescriptions.get(name)
+  const value=key=>meta.match(new RegExp(key+'\\s*=\\s*"([^"]*)"'))?.[1]??null
+  if(!field?.meaning || !field.unit || !field.recommended || field.type!==type || field.initial!==initial.trim()
+    || field.label!==value('DisplayName') || field.edit!==value('EditCondition')) {
+    throw Error('Face 参数契约需要同步 '+name)
+  }
+  if(field.range && ['float','int32'].includes(type)
+    && (value('ClampMin')!==String(field.range[0]) || value('ClampMax')!==String(field.range[1]))) {
+    throw Error('Face 声明硬域与契约不同 '+name)
+  }
+  generated+='| '+[code(name),field.label,field.unit,code(field.initial),field.range?.join('–')??'见资源或类型',
+    field.recommended,field.edit??'—',field.meaning].map(esc).join(' | ')+' |\n'
+}
+
 generated+='\n## S58 候选映射\n\n实现与验证按参数分别记录。Toon Light 已接入五个 Generic 参数，其他专用能力仍保留原状态，见 [Toon Light](../features/toon-shading.md)。`Exact` 只用于列出的条件和范围，`Approximate` 表示近似对应，`Unsupported` 表示当前接口不支持；`Partial` 仅表示限定条件已验证。原始条件保留在最后一列供开发核对。\n\n| 语义 ID | 中文说明 | 目标 | 对应程度 / 范围 | 实现 / 验证 | 原始条件 |\n| --- | --- | --- | --- | --- | --- |\n'
 if(Object.keys(mappingNotes).length!==contract.backends.S58.mappingEntries.length || contract.backends.S58.mappingEntries.some(m=>!mappingNotes[m.semanticId])) throw Error('Chinese mapping annotations must cover every S58 mapping entry')
 for(const m of contract.backends.S58.mappingEntries) {
@@ -271,7 +317,7 @@ for(const m of contract.backends.S58.mappingEntries) {
   generated+='| '+[code(m.semanticId),mappingNotes[m.semanticId],m.target??'无',`${quality} / ${scope} (${m.level} / ${m.scope})`,`${implementation} / ${validation} (${m.implementation} / ${m.renderValidation})`,m.condition].map(esc).join(' | ')+' |\n'
 }
 generated+='\n## 来源指纹\n\n构建检查覆盖以下文本源；改变后需重新生成并人工审查相关说明。不能证明 .uasset 与脚本一致。\n\n| 来源 | SHA256（UTF8 LF） |\n| --- | --- |\n'
-const assetPath = p => /\.(json|png|jpe?g|csv|npz|zip|pdf)$/i.test(p) ? p : p+'.txt'
+const assetPath = p => /\.(json|png|jpe?g|svg|csv|npz|zip|pdf)$/i.test(p) ? p : p+'.txt'
 // The five standalone originals live in Documentation. These are their website reading views.
 const documentationPages = [
  ['Documentation/项目架构设计.md', 'docs/architecture/项目架构设计.md'],
@@ -292,6 +338,9 @@ const documentationPages = [
  ['Documentation/MatCap/Research/Phase1.md', 'docs/research/matcap-phase1.md'],
  ['Documentation/MatCap/MaterialFunction.md', 'docs/features/matcap-material-function.md'],
  ['Documentation/Eye/Implementation.md', 'docs/features/eye.md'],
+ ['Documentation/Face/Implementation.md', 'docs/features/face.md'],
+ ['Documentation/Face/Acceptance.md', 'docs/reference/face-validation.md'],
+ ['Documentation/Face/WorkLog-2026-12-10.md', 'docs/reference/face-worklog.md'],
  ['Documentation/Eye/EyeParameters.v1.md', 'docs/developer/eye-parameters.md'],
  ['Documentation/Eye/Validation/OpticsProbe.md', 'docs/reference/eye-optics.md'],
  ['Documentation/Eye/Validation/Demo.md', 'docs/reference/eye-demo.md'],
@@ -331,6 +380,7 @@ else if(!fs.existsSync(path.join(root,target)) || read(target)!==generated) thro
 
 // Recreate a small set of original evidence/source files for offline static hosting.
 const resources=[...sourcePaths,
+ ...files(path.join(root,'Documentation/Face')).map(p=>toPosix(path.relative(root,p))),
  'Documentation/Eye/Validation/OpticsProbe/Readback.json',
  'Documentation/Eye/Validation/OpticsProbe/Comparison.png',
  'Documentation/Eye/Validation/Demo/EyeDemoReadback.json',

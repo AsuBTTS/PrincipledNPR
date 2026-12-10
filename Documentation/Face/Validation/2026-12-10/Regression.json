@@ -1,0 +1,42 @@
+{
+  "engine": "5.8.3-58210709 (Windows, DX12 SM6)",
+  "date": "2026-12-10",
+  "command": "Automation RunTests NPR.Face+NPR.Eye+NPR.Toon+NPR.Rim+NPR.MatCap+NPR.Surface",
+  "note": "在打开的 UE 编辑器中通过 Live Coding 编译后运行；同一编辑器进程中连续运行，用于检查测试之间是否互相影响。",
+  "results": {
+    "NPR.Eye.BoneMotion": "Success",
+    "NPR.Eye.Contract": "Success",
+    "NPR.Eye.MaterialIntegration": "Success",
+    "NPR.Eye.ProfileOverrides": "Success",
+    "NPR.Eye.Workspace": "Success",
+    "NPR.Face.DistanceGrid": "Success",
+    "NPR.Face.DistanceTransform": "Success",
+    "NPR.Face.DualPoseWorkspace": "Success",
+    "NPR.Face.StyleParameters": "Success",
+    "NPR.MatCap.CreateDemoMap": "Success",
+    "NPR.MatCap.EditorWorkflow": "Success",
+    "NPR.MatCap.GuideCapture": "Success",
+    "NPR.MatCap.OutlineGPU": "Success",
+    "NPR.MatCap.ProjectionGPU": "Success",
+    "NPR.MatCap.Window": "Success",
+    "NPR.Rim.LiveBinding": "Success",
+    "NPR.Rim.MaterialContract": "Success",
+    "NPR.Rim.ProfileBinding": "Success",
+    "NPR.Rim.RenderBinding": "Success",
+    "NPR.Rim.StyleProfile": "Success",
+    "NPR.Surface.Composer": "Success",
+    "NPR.Surface.RenderComposition": "Success",
+    "NPR.Toon.Adapter": "Success",
+    "NPR.Toon.Contract": "Success",
+    "NPR.Toon.EditorWorkflow": "Success",
+    "NPR.Toon.Persistence": "Success",
+    "NPR.Toon.Render": "Success",
+    "NPR.Toon.RuntimeBinding": "Success",
+    "NPR.Toon.WidgetRender": "Fail"
+  },
+  "passed": 28,
+  "total": 29,
+  "known_failure": {
+    "NPR.Toon.WidgetRender": "窄窗口曲线宽度检查。把 Toon 页文字恢复成原版后仍失败，判断为既有问题，未在本轮处理。"
+  }
+}

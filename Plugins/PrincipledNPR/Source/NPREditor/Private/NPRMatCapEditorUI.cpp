@@ -209,7 +209,7 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
                     {
                         Isolation.Set(*Preview, Target.Get(), Index, State == ECheckBoxState::Checked);
                     })
-                    .ToolTipText(FText::FromString(TEXT("只显示此材质槽；取消勾选恢复全部材质。隔离只影响预览副本。")))
+                    .ToolTipText(FText::FromString(TEXT("只在预览中显示此材质槽")))
                     [SNew(STextBlock).Text(FText::FromString(TEXT("隔离")))]]];
         }
         if (!Rows.IsEmpty()) Select(Rows[0].Mesh, Rows[0].SlotIndex);
@@ -238,7 +238,7 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
         Details->SetObject(Draft.Options.Get());
         RefreshThumbnail();
         Preview->SelectRegion(Target, Index);
-        Status = TEXT("请选择光泽贴图，勾选启用，再调整混合权重。");
+        Status = TEXT("选择光泽贴图并勾选启用。");
         bError = false;
     }
 
@@ -298,7 +298,7 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
         if (auto* MID = Cast<UMaterialInstanceDynamic>(Source)) Draft->PreviewMID->CopyParameterOverrides(MID);
         if (!Values.Apply(*Draft->PreviewMID, Status)) { bError = true; return false; }
         Preview->SetMaterialOverride(Target, Slot, Draft->PreviewMID.Get());
-        Status = Values.bEnabled ? TEXT("正在预览当前槽的 MatCap。点击应用后再保存关卡。") : TEXT("当前预览已关闭 MatCap。点击应用可保存关闭状态。");
+        Status = Values.bEnabled ? TEXT("正在预览 MatCap。应用后请保存关卡。") : TEXT("当前预览已关闭 MatCap。点击应用可保存关闭状态。");
         bError = false;
         return true;
     }
@@ -381,7 +381,7 @@ struct SNPRMatCapEditor::FImpl : FNotifyHook
         Draft->PreviewMID.Reset();
         Preview->SetMaterialOverride(Target, Slot, nullptr);
         Preview->Refresh();
-        Status = TEXT("已应用到所选槽。保存关卡后可在重新打开或运行游戏时恢复。");
+        Status = TEXT("已应用，请保存关卡。");
         bError = false;
         return true;
     }

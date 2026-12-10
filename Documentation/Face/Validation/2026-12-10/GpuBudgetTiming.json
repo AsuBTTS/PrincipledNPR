@@ -1,0 +1,66 @@
+{
+  "FaceGpuBudget_Burley_1": {
+    "frames": 120,
+    "median_ms": {
+      "FrameTime": 18.883,
+      "GPU/Basepass": 0.368,
+      "GPU/SubsurfaceScattering": 0.133
+    }
+  },
+  "FaceGpuBudget_Burley_2": {
+    "frames": 120,
+    "median_ms": {
+      "FrameTime": 18.818,
+      "GPU/Basepass": 0.187,
+      "GPU/SubsurfaceScattering": 0.132
+    }
+  },
+  "FaceGpuBudget_Native_1": {
+    "frames": 120,
+    "median_ms": {
+      "FrameTime": 18.922,
+      "GPU/Basepass": 0.41,
+      "GPU/SubsurfaceScattering": 0.124
+    }
+  },
+  "FaceGpuBudget_Native_2": {
+    "frames": 120,
+    "median_ms": {
+      "FrameTime": 18.533,
+      "GPU/Basepass": 0.192,
+      "GPU/SubsurfaceScattering": 0.122
+    }
+  },
+  "FaceGpuBudget_Original_1": {
+    "frames": 120,
+    "median_ms": {
+      "GPU/Basepass": 0.27,
+      "GPU/SubsurfaceScattering": 0.11,
+      "FrameTime": 21.044
+    }
+  },
+  "FaceGpuBudget_Original_2": {
+    "frames": 120,
+    "median_ms": {
+      "FrameTime": 18.632,
+      "GPU/Basepass": 0.184,
+      "GPU/SubsurfaceScattering": 0.102
+    }
+  },
+  "FaceGpuBudget_Wrap_1": {
+    "frames": 120,
+    "median_ms": {
+      "FrameTime": 18.134,
+      "GPU/Basepass": 0.394,
+      "GPU/SubsurfaceScattering": 0.102
+    }
+  },
+  "FaceGpuBudget_Wrap_2": {
+    "frames": 120,
+    "median_ms": {
+      "FrameTime": 18.858,
+      "GPU/Basepass": 0.191,
+      "GPU/SubsurfaceScattering": 0.102
+    }
+  }
+}

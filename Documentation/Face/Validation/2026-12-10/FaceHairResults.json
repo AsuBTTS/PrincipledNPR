@@ -1,0 +1,33 @@
+{
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "state": "captured",
+  "captures": {
+    "FaceOff_HairOff": [
+      168.2,
+      137.6,
+      121.73333333333333
+    ],
+    "FaceOff_HairOn": [
+      168.0,
+      137.26666666666668,
+      121.66666666666667
+    ],
+    "FaceOn_HairOff": [
+      186.73333333333332,
+      139.46666666666667,
+      135.26666666666668
+    ],
+    "FaceOn_HairOn": [
+      186.8,
+      139.53333333333333,
+      135.26666666666668
+    ]
+  },
+  "hair_materials": {
+    "9": "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair.MI_Chen_Hair",
+    "10": "/Game/EndfieldRender/Character/Common/Materials/MI_Hair_Shadow.MI_Hair_Shadow"
+  },
+  "slot": 6,
+  "blocker_distance_cm": 120,
+  "blocker_width_cm": 60
+}

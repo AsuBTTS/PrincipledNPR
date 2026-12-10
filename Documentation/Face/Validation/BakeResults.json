@@ -1,0 +1,28 @@
+{
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "root": "/Game/NPR/Validation/FaceBake_cbe273bee1c7",
+  "painted": {
+    "asset": "/Game/NPR/Validation/FaceBake_cbe273bee1c7/Painted.Painted",
+    "texture": "/Game/NPR/Validation/FaceBake_cbe273bee1c7/Painted.Painted:Distances",
+    "resolution": [
+      16,
+      8
+    ],
+    "slice_count": 15
+  },
+  "seam_error": "第 10 层与同一行的首张图不同。背向首尾和极点须使用相同明暗区域。",
+  "overlap_error": "Face UV 在 (138, 188) 覆盖了多个表面。请选择不重叠的 UV 或开启保留最靠前表面。",
+  "mesh": {
+    "asset": "/Game/NPR/Validation/FaceBake_cbe273bee1c7/Mesh.Mesh",
+    "texture": "/Game/NPR/Validation/FaceBake_cbe273bee1c7/Mesh.Mesh:Distances",
+    "resolution": [
+      192,
+      192
+    ],
+    "slice_count": 15,
+    "source": "/Game/EndfieldRender/Character/Qianyu/SKM_Chen.SKM_Chen",
+    "slot": "M_actor_chen_face_01_002",
+    "head_frame_yaw_degrees": 90
+  },
+  "state": "passed"
+}

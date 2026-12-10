@@ -1,0 +1,620 @@
+{
+  "device": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+  "gl_version": "3.3.0 - Build 32.0.101.7088",
+  "resolution": 320,
+  "uv_resolution": 192,
+  "yaw_degrees": [
+    -180,
+    -115,
+    -70,
+    -40,
+    0,
+    40,
+    70,
+    115,
+    180
+  ],
+  "pitch_degrees": [
+    -90,
+    -72,
+    -40,
+    0,
+    40,
+    72,
+    90
+  ],
+  "threshold_angles": [
+    0,
+    15,
+    30,
+    45,
+    65,
+    85,
+    110,
+    135,
+    180
+  ],
+  "mesh_sha256": "f9626316abb1b38ee176ceeae2d8d476f54bd367d686a07b66b35b19694e69dd",
+  "texture_sha256": {
+    "T_Face.png": "4e0d7736e4e48374e8570b1aefa3705f0bb6c549f65e692bc1dbe6992ec50e8d",
+    "T_actor_common_female_face_01_cm_M.png": "540cc3cdc81b10ed0ed1d22a3a76fba4806c30001a3bb60bebbe74acf920e79b"
+  },
+  "bake": {
+    "Neutral": {
+      "uv_pixels": 24747,
+      "nonmonotone_texels": [
+        6240,
+        6394
+      ],
+      "nonempty_lit_per_direction": [
+        10808,
+        10808,
+        10808,
+        10808,
+        10808,
+        10808,
+        10808,
+        10808,
+        10808,
+        7525,
+        8884,
+        11400,
+        13124,
+        14798,
+        12978,
+        11082,
+        8623,
+        7525,
+        5103,
+        8742,
+        13877,
+        17760,
+        19046,
+        17237,
+        13420,
+        8435,
+        5103,
+        3060,
+        7022,
+        13005,
+        17196,
+        14762,
+        16645,
+        12389,
+        6713,
+        3060,
+        2112,
+        5852,
+        11559,
+        14451,
+        14604,
+        13955,
+        11080,
+        5568,
+        2112,
+        3891,
+        5306,
+        7740,
+        9212,
+        9916,
+        9058,
+        7574,
+        5261,
+        3891,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215
+      ]
+    },
+    "Narrow": {
+      "uv_pixels": 24747,
+      "nonmonotone_texels": [
+        6144,
+        6291
+      ],
+      "nonempty_lit_per_direction": [
+        10503,
+        10503,
+        10503,
+        10503,
+        10503,
+        10503,
+        10503,
+        10503,
+        10503,
+        7263,
+        9033,
+        11317,
+        12794,
+        14458,
+        12572,
+        10995,
+        8758,
+        7263,
+        4837,
+        8914,
+        13291,
+        17047,
+        18449,
+        16494,
+        12842,
+        8659,
+        4837,
+        2638,
+        8117,
+        12757,
+        16939,
+        14545,
+        16384,
+        12141,
+        7799,
+        2638,
+        1879,
+        6910,
+        11595,
+        14137,
+        14332,
+        13647,
+        11068,
+        6599,
+        1879,
+        3715,
+        5055,
+        7831,
+        9005,
+        9734,
+        8796,
+        7600,
+        4982,
+        3715,
+        6000,
+        6000,
+        6000,
+        6000,
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ]
+    },
+    "Jaw": {
+      "uv_pixels": 24747,
+      "nonmonotone_texels": [
+        5901,
+        6030
+      ],
+      "nonempty_lit_per_direction": [
+        10807,
+        10807,
+        10807,
+        10807,
+        10807,
+        10807,
+        10807,
+        10807,
+        10807,
+        7427,
+        8748,
+        11289,
+        12994,
+        14733,
+        12841,
+        10985,
+        8510,
+        7427,
+        5069,
+        8569,
+        13665,
+        17794,
+        18759,
+        17235,
+        13226,
+        8277,
+        5069,
+        2603,
+        7111,
+        12898,
+        17010,
+        15021,
+        16468,
+        12302,
+        6796,
+        2603,
+        2226,
+        5865,
+        11732,
+        14603,
+        14628,
+        14114,
+        11241,
+        5581,
+        2226,
+        3890,
+        5306,
+        7740,
+        9212,
+        9916,
+        9057,
+        7573,
+        5261,
+        3890,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215,
+        6215
+      ]
+    }
+  },
+  "32_combinations": {
+    "0": {
+      "linear_mae_from_baseline": 0.0,
+      "fallback_max_abs": 0.0
+    },
+    "1": {
+      "linear_mae_from_baseline": 0.0908503383398056,
+      "fallback_max_abs": 0.0
+    },
+    "2": {
+      "linear_mae_from_baseline": 0.047275885939598083,
+      "fallback_max_abs": 0.0
+    },
+    "3": {
+      "linear_mae_from_baseline": 0.10354253649711609,
+      "fallback_max_abs": 0.0
+    },
+    "4": {
+      "linear_mae_from_baseline": 0.013413473032414913,
+      "fallback_max_abs": 0.0
+    },
+    "5": {
+      "linear_mae_from_baseline": 0.09795904904603958,
+      "fallback_max_abs": 0.0
+    },
+    "6": {
+      "linear_mae_from_baseline": 0.052800972014665604,
+      "fallback_max_abs": 0.0
+    },
+    "7": {
+      "linear_mae_from_baseline": 0.10689286142587662,
+      "fallback_max_abs": 0.0
+    },
+    "8": {
+      "linear_mae_from_baseline": 0.007784574292600155,
+      "fallback_max_abs": 0.0
+    },
+    "9": {
+      "linear_mae_from_baseline": 0.0898423120379448,
+      "fallback_max_abs": 0.0
+    },
+    "10": {
+      "linear_mae_from_baseline": 0.04257142171263695,
+      "fallback_max_abs": 0.0
+    },
+    "11": {
+      "linear_mae_from_baseline": 0.09528231620788574,
+      "fallback_max_abs": 0.0
+    },
+    "12": {
+      "linear_mae_from_baseline": 0.007784574292600155,
+      "fallback_max_abs": 0.0
+    },
+    "13": {
+      "linear_mae_from_baseline": 0.0898423120379448,
+      "fallback_max_abs": 0.0
+    },
+    "14": {
+      "linear_mae_from_baseline": 0.04257142171263695,
+      "fallback_max_abs": 0.0
+    },
+    "15": {
+      "linear_mae_from_baseline": 0.09528231620788574,
+      "fallback_max_abs": 0.0
+    },
+    "16": {
+      "linear_mae_from_baseline": 0.0421391986310482,
+      "fallback_max_abs": 0.0
+    },
+    "17": {
+      "linear_mae_from_baseline": 0.05797309800982475,
+      "fallback_max_abs": 0.0
+    },
+    "18": {
+      "linear_mae_from_baseline": 0.05666293948888779,
+      "fallback_max_abs": 0.0
+    },
+    "19": {
+      "linear_mae_from_baseline": 0.06652262806892395,
+      "fallback_max_abs": 0.0
+    },
+    "20": {
+      "linear_mae_from_baseline": 0.05536920204758644,
+      "fallback_max_abs": 0.0
+    },
+    "21": {
+      "linear_mae_from_baseline": 0.07031784951686859,
+      "fallback_max_abs": 0.0
+    },
+    "22": {
+      "linear_mae_from_baseline": 0.06304267048835754,
+      "fallback_max_abs": 0.0
+    },
+    "23": {
+      "linear_mae_from_baseline": 0.07381144165992737,
+      "fallback_max_abs": 0.0
+    },
+    "24": {
+      "linear_mae_from_baseline": 0.04741683229804039,
+      "fallback_max_abs": 0.0
+    },
+    "25": {
+      "linear_mae_from_baseline": 0.05650186166167259,
+      "fallback_max_abs": 0.0
+    },
+    "26": {
+      "linear_mae_from_baseline": 0.052543602883815765,
+      "fallback_max_abs": 0.0
+    },
+    "27": {
+      "linear_mae_from_baseline": 0.059945207089185715,
+      "fallback_max_abs": 0.0
+    },
+    "28": {
+      "linear_mae_from_baseline": 0.04741683229804039,
+      "fallback_max_abs": 0.0
+    },
+    "29": {
+      "linear_mae_from_baseline": 0.05650186166167259,
+      "fallback_max_abs": 0.0
+    },
+    "30": {
+      "linear_mae_from_baseline": 0.052543602883815765,
+      "fallback_max_abs": 0.0
+    },
+    "31": {
+      "linear_mae_from_baseline": 0.059945207089185715,
+      "fallback_max_abs": 0.0
+    }
+  },
+  "preset_weight_overrides": {
+    "Hybrid": [
+      1,
+      0.8,
+      0.75,
+      0.55,
+      0
+    ]
+  },
+  "Single_Multi_transition_linear_mae": [
+    0.003949292004108429,
+    0.004805868025869131,
+    0.005662444978952408,
+    0.006519020535051823
+  ],
+  "head_light_view_corotation": {
+    "linear_rgb_mae": 2.1456935783703557e-08,
+    "coverage_difference_pixels": 0
+  },
+  "specular_normal_isolation": 0.0,
+  "normal_correction_preserves_albedo": 0.0,
+  "zero_scatter_distance": 5.960464477539063e-08,
+  "sss_preserves_specular": 0.0,
+  "sss_preserves_shadow_field": 0.0,
+  "zero_visibility_zero_diffuse": 0.0,
+  "sss_with_sdf_linear_mae": 0.0256670955568552,
+  "matched_pose_field_effect": 0.0001559502852614969,
+  "pole_yaw_pair_mae": 0.0,
+  "near_front_seam_mae": 0.004763927310705185,
+  "rear_seam_mae": 7.84140320320148e-06,
+  "mirror_vs_independent_mae": 0.008168823085725307,
+  "encoding": {
+    "R16F": {
+      "field_mae": 1.0219847354164813e-05,
+      "sign_half_disagreement_pct": 0.006212723658051689
+    },
+    "R8_UNORM": {
+      "field_mae": 0.0004191008338239044,
+      "sign_half_disagreement_pct": 0.037276341948310136
+    },
+    "mean_mip": {
+      "field_mae": 0.0019601238891482353,
+      "sign_half_disagreement_pct": 0.19052352551358515
+    },
+    "level_set_rebuild": {
+      "field_mae": 0.0189138725399971,
+      "sign_half_disagreement_pct": 1.8928098078197482
+    }
+  },
+  "timings": {
+    "Baseline": {
+      "gpu_us_median": 419.4412857142857,
+      "gpu_us_samples": [
+        419.7885714285714,
+        418.95471428571426,
+        419.2964285714286,
+        420.78957142857143,
+        419.4412857142857
+      ],
+      "draws_per_query": 28
+    },
+    "Texture": {
+      "gpu_us_median": 507.36771428571427,
+      "gpu_us_samples": [
+        745.1135714285714,
+        486.72742857142856,
+        645.8697142857143,
+        507.36771428571427,
+        501.2781428571429
+      ],
+      "draws_per_query": 28
+    },
+    "Normal": {
+      "gpu_us_median": 420.017,
+      "gpu_us_samples": [
+        420.08757142857144,
+        420.52957142857144,
+        419.8647142857143,
+        419.458,
+        420.017
+      ],
+      "draws_per_query": 28
+    },
+    "SDF": {
+      "gpu_us_median": 479.0741428571429,
+      "gpu_us_samples": [
+        479.25614285714283,
+        480.6415714285714,
+        478.972,
+        478.8327142857143,
+        479.0741428571429
+      ],
+      "draws_per_query": 28
+    },
+    "Multi-SDF": {
+      "gpu_us_median": 542.0944285714286,
+      "gpu_us_samples": [
+        542.0387142857143,
+        542.1594285714285,
+        542.2058571428571,
+        541.9644285714286,
+        542.0944285714286
+      ],
+      "draws_per_query": 28
+    },
+    "Hybrid": {
+      "gpu_us_median": 692.7458571428572,
+      "gpu_us_samples": [
+        692.0531428571428,
+        692.8312857142857,
+        692.7458571428572,
+        693.03,
+        692.0921428571429
+      ],
+      "draws_per_query": 28
+    },
+    "SkinLit": {
+      "gpu_us_median": 485.4664285714286,
+      "gpu_us_samples": [
+        484.9594285714286,
+        485.5277142857143,
+        485.0467142857143,
+        485.4664285714286,
+        485.485
+      ],
+      "draws_per_query": 28
+    },
+    "All": {
+      "gpu_us_median": 693.2602857142857,
+      "gpu_us_samples": [
+        692.8981428571428,
+        789.4324285714285,
+        693.2547142857143,
+        712.3851428571429,
+        693.2602857142857
+      ],
+      "draws_per_query": 28
+    }
+  },
+  "raw_capture_png_sha256": {
+    "Chen_Hybrid": "14490a6eaf78e8567aa10cfb256e3f13cc968ab86a839ee581d49a02c62d9f65",
+    "Chen_MultiSDF": "3f9dabce1e94bd65dfb5e80326abb635caef54e3800b99a8cd4bc18e24bb9f83",
+    "Chen_HeadRotation": "f0ecdb22aac2bacebf4146f94510de0f29b4b97f08e9360270c14032fd23e6bb",
+    "Chen_JawPose": "f4a8af3f4867571ede76f3b5f187686b2a7f53e79a9e86fb2cc47e8ca95734b9",
+    "Chen_SDF_WithSkin": "57cf6411f28a7638102e6f44315915ad1c1d5cec06d00a8d2e20e2f51e85f19c",
+    "Chen_SDF_WithoutSkin": "d359ea47f0741a58b42731d9ca2a11b029a03a2aa2f23140c91feeee69e7ae4a"
+  },
+  "coverage_cpu_gpu_max_abs": 1.1920928955078125e-07,
+  "texture_missing_both": 0.0,
+  "albedo_missing_keeps_fallback": 0.0,
+  "albedo_missing_keeps_masks": 0.0096619613468647,
+  "preset_masks": {
+    "Texture": 1,
+    "Normal": 2,
+    "SDF": 4,
+    "Multi-SDF": 8,
+    "Hybrid": 15,
+    "SkinLit": 19
+  },
+  "single_outside_range_equals_normal": 0.0,
+  "single_bias_effect": 0.0246137622743845,
+  "single_softness_effect": 0.0003269674489274621,
+  "held_out_uv": {
+    "Neutral": {
+      "-62/23": {
+        "iou_lit": 0.9331302474180846,
+        "lit_area_fraction": 0.5383278781266416,
+        "predicted_fraction": 0.5130318826524427
+      },
+      "62/-30": {
+        "iou_lit": 0.9251916833598122,
+        "lit_area_fraction": 0.570210530569362,
+        "predicted_fraction": 0.5560269931708894
+      },
+      "25/78": {
+        "iou_lit": 0.879226480009491,
+        "lit_area_fraction": 0.33757627187133793,
+        "predicted_fraction": 0.30250131329049984
+      },
+      "175/10": {
+        "iou_lit": 0.3935795954265611,
+        "lit_area_fraction": 0.09007152382106923,
+        "predicted_fraction": 0.03798440214975553
+      }
+    },
+    "Narrow": {
+      "-62/23": {
+        "iou_lit": 0.9533984996590135,
+        "lit_area_fraction": 0.5270133753586294,
+        "predicted_fraction": 0.5146886491291873
+      },
+      "62/-30": {
+        "iou_lit": 0.9422710622710623,
+        "lit_area_fraction": 0.5443084010183052,
+        "predicted_fraction": 0.5270133753586294
+      },
+      "25/78": {
+        "iou_lit": 0.8651576000973591,
+        "lit_area_fraction": 0.32900957691841437,
+        "predicted_fraction": 0.29029781387642944
+      },
+      "175/10": {
+        "iou_lit": 0.3320964749536178,
+        "lit_area_fraction": 0.08465672606780619,
+        "predicted_fraction": 0.03139774518123409
+      }
+    },
+    "Jaw": {
+      "-62/23": {
+        "iou_lit": 0.9227209285242048,
+        "lit_area_fraction": 0.5462884390027074,
+        "predicted_fraction": 0.5113751161756981
+      },
+      "62/-30": {
+        "iou_lit": 0.9357364559819413,
+        "lit_area_fraction": 0.5638259182931264,
+        "predicted_fraction": 0.5450357619105346
+      },
+      "25/78": {
+        "iou_lit": 0.879226480009491,
+        "lit_area_fraction": 0.33757627187133793,
+        "predicted_fraction": 0.30250131329049984
+      },
+      "175/10": {
+        "iou_lit": 0.39534075104311545,
+        "lit_area_fraction": 0.1148017941568675,
+        "predicted_fraction": 0.04735927587182285
+      }
+    }
+  }
+}
