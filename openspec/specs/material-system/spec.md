@@ -106,3 +106,52 @@ Rim 编辑器 MUST 将显示值和稀疏覆盖意图一起撤销；已保存目�
 #### Scenario: Switch away after another system replaces the material
 - **WHEN** 外部替换当前槽后，使用者读取另一个角色
 - **THEN** 旧角色保留外部材质，清理不能重新应用保存配置覆盖它
+
+### Requirement: Per-slot Hair Texture appearance
+
+兼容的头发槽位可以使用 Texture 模型。渲染时独立读取根梢坐标、发丝方向、暗缝遮蔽和两层绘制高光，保留源着色模型及其他材质槽。配置支持 Style Profile、局部覆写、重新应用和恢复源材质。
+
+#### Scenario: Local Hair weight is zero
+- **WHEN** 某槽将共享风格中非零的高光权重覆写为零并保存关卡
+- **THEN** 在运行时恢复零值，另一个槽继续使用自己的配置
+
+### Requirement: Kajiya–Kay directional Hair highlights
+
+Kajiya–Kay 模型使用共享发轴计算 0–4 层方向高光。每层独立控制颜色、强度、半高宽度、偏移、形状、遮罩、Ramp 和扰动。切换模型须保留 Texture 与 Kajiya–Kay 的独立设置。
+
+#### Scenario: Authoring switches the active Hair model
+- **WHEN** 编辑者在原槽从 Texture 切换到 Kajiya–Kay 并应用
+- **THEN** 从应用 Hair 前的材质派生新图并保留原 Texture 设置，其他材质槽不受影响
+- **AND** Cook 后恢复已选模型与局部覆写，允许在已生成的模型 MID 更新参数
+
+### Requirement: Marschner-inspired fiber scattering on Hair surfaces
+
+Marschner 模型使用共享发轴，独立计算 R、TT 和 TRT。逐路径零增益有效。TT 和 TRT 分别使用一段和两段有效光程。使用色素时从色素取得消光系数，否则由所选的表面色估计或手动吸收提供系数。
+
+#### Scenario: Marschner local overrides are restored
+- **WHEN** 编辑者保存带有局部零 TT 增益的 Marschner 槽位并 Cook
+- **THEN** 游戏加载时恢复零权重和其他参数，可在同一个已生成模型的 MID 热更新
+
+### Requirement: Yan Fur double-cylinder approximation
+
+Yan Fur 在外层 R、TT、TRT 上另计算髓质的 TTˢ 和 TRTˢ。其独立皮质与髓质参数可通过 Style Profile 及逐槽覆写序列化。髓质半径为零时与相同外层参数的 Marschner 输出一致。
+
+#### Scenario: Medulla parameters change on an assigned fur slot
+- **WHEN** 运行时更新已生成 Yan Fur 槽的髓质半径、吸收、散射或散射叶瓣权重
+- **THEN** 同一 MID 接收控制值，重新应用时恢复保存的显式零值与髓质参数
+
+### Requirement: Shared Hair color and model-specific transmission
+
+四种模型共享发轴材质函数、底色、根梢、色素和逐束色差。低成本主光背光与透射只适用于 Texture 和 Kajiya–Kay。纤维模型直接以各自的散射路径计算透射，保留另一模型的参数数据供切换时恢复。
+
+#### Scenario: Switch from stylized backlight to fiber scattering
+- **WHEN** 编辑者先在 Texture 槽位设置背光和透射强度，再切换到 Marschner
+- **THEN** 新图沿用共享颜色和方向，透射来自纤维光路。切回 Texture 时恢复先前的背光和透射强度
+
+### Requirement: Independent bangs coverage and face shadow
+
+Masked Hair 可根据遮罩将残留覆盖与原始 Opacity Mask 相交。面部发影使用显式选择的传统 Unlit 半透明覆盖槽。它将色调和遮罩应用到覆盖槽的原自发光和透明度。
+
+#### Scenario: The two coverage slots are restored from a cooked level
+- **WHEN** 编辑者在一个 Masked 头发槽保存刘海透显，并在独立覆盖槽保存发影，再 Cook 该关卡
+- **THEN** 各自动恢复自己的持久化值，覆盖调整不改变接收面部或其他头发槽的配置

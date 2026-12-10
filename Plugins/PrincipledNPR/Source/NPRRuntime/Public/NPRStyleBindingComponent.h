@@ -6,6 +6,7 @@
 #include "NPRMatCapParameters.h"
 #include "NPRSemanticTypes.h"
 #include "NPREyeBinding.h"
+#include "NPRHairParameters.h"
 #include "NPRStyleBindingComponent.generated.h"
 
 class UMeshComponent;
@@ -168,6 +169,21 @@ public:
     bool ApplyConfiguredEye(FString& OutError);
 
     const FNPREyeSlot* FindEye(const UMeshComponent* Mesh, int32 SlotIndex) const;
+    UFUNCTION(BlueprintCallable, Category="NPR|Hair")
+    bool ConfigureHair(const FNPRHairSlot& Settings, FString& Error);
+
+    UFUNCTION(BlueprintCallable, Category="NPR|Hair")
+    bool ApplyConfiguredHair(FString& Error);
+
+    UFUNCTION(BlueprintCallable, Category="NPR|Hair")
+    bool SetHairParameters(UMeshComponent* Mesh, int32 Slot, const FNPRHairParameters& Parameters, FString& Error);
+
+    UFUNCTION(BlueprintCallable, Category="NPR|Hair")
+    bool RemoveHair(UMeshComponent* Mesh, int32 Slot, FString& Error);
+
+    const FNPRHairSlot* FindHair(const UMeshComponent* Mesh, int32 Slot) const;
+    bool HasHairSettings() const { return !HairSlots.IsEmpty(); }
+
     bool HasEyeSettings() const { return !EyeSlots.IsEmpty(); }
 
     bool HasMatCapSettings() const { return !MatCapSlots.IsEmpty(); }
@@ -190,6 +206,14 @@ protected:
 #endif
 
 private:
+    bool ApplyHairConfigurations(TConstArrayView<FNPRHairSlot> Settings, FString& Error);
+
+    UPROPERTY(EditAnywhere, Category="NPR|Hair")
+    TArray<FNPRHairSlot> HairSlots;
+
+    UPROPERTY(Transient)
+    TMap<int32, TObjectPtr<UMaterialInstanceDynamic>> PreHairMaterials;
+
     bool ApplyEyeConfigurations(TConstArrayView<FNPREyeSlot> Settings, FString& OutError);
 
     UPROPERTY()
@@ -216,5 +240,6 @@ private:
     TSet<int32> SuspendedSaveSlots;
     bool bHadMatCapConfiguration = false;
     bool bHadEyeConfiguration = false;
+    bool bHadHairConfiguration = false;
 #endif
 };

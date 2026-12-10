@@ -144,6 +144,56 @@
     ]
   },
   {
+    "id": "hair-texture",
+    "page": "features/hair-texture.md",
+    "status": "已实现并验证",
+    "evidence": [
+      "Documentation/Hair/Texture.md",
+      "Documentation/Hair/Evidence/Metrics.json"
+    ]
+  },
+  {
+    "id": "hair-kajiya",
+    "page": "features/hair-kajiya-kay.md",
+    "status": "已实现并验证",
+    "evidence": [
+      "Documentation/Hair/KajiyaKay.md",
+      "Documentation/Hair/Evidence/KajiyaMetrics.json",
+      "Documentation/Hair/Evidence/KajiyaChenQianyuHighlights.png"
+    ]
+  },
+  {
+    "id": "hair-marschner",
+    "page": "features/hair-marschner.md",
+    "status": "已实现并验证",
+    "evidence": [
+      "Documentation/Hair/Marschner.md",
+      "Documentation/Hair/Evidence/MarschnerMetrics.json",
+      "Documentation/Hair/Evidence/MarschnerChenQianyuFiber.png"
+    ]
+  },
+  {
+    "id": "hair-yan-fur",
+    "page": "features/hair-yan-fur.md",
+    "status": "已实现并验证",
+    "evidence": [
+      "Documentation/Hair/YanFur.md",
+      "Documentation/Hair/Evidence/YanFurMetrics.json",
+      "Documentation/Hair/Evidence/YanFurTuftWithMedulla.png"
+    ]
+  },
+  {
+    "id": "hair-integration",
+    "page": "features/hair-integration.md",
+    "status": "已实现并验证",
+    "evidence": [
+      "Documentation/Hair/Integration.md",
+      "Documentation/Hair/Evidence/IntegrationMetrics.json",
+      "Documentation/Hair/Evidence/IntegrationBangsHalf.png",
+      "Documentation/Hair/Evidence/IntegrationFaceShadow.png"
+    ]
+  },
+  {
     "id": "rim-original-surface",
     "page": "rim/rim_light_introduction.md",
     "status": "已实现并验证",

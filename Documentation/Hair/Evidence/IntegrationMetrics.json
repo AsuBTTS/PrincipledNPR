@@ -1,0 +1,11 @@
+{
+  "bangsKept": 3266, "bangsDropped": 13118,
+  "faceShadowDeltaR": 0.111938,
+  "sourceCaptureMs": {"plane": 7.0820, "sphere": 7.4860},
+  "unlitShaderMap": {
+    "TextureV1": {"maxPixelInstructions": 1299, "samplers": 7, "planeMs": 8.7070, "sphereMs": 7.6770},
+    "KajiyaV1": {"maxPixelInstructions": 1714, "samplers": 6, "planeMs": 7.6510, "sphereMs": 8.2210},
+    "MarschnerV1": {"maxPixelInstructions": 1021, "samplers": 4, "planeMs": 6.8400, "sphereMs": 7.4000},
+    "YanFurV1": {"maxPixelInstructions": 1217, "samplers": 4, "planeMs": 6.8720, "sphereMs": 6.3530}
+  }
+}

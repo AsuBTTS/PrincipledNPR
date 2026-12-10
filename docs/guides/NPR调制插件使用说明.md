@@ -38,7 +38,7 @@ Outline 的“转换”只建立描边所需绑定，不会自动把整个人物
 
 `Meshes` 表示角色包含的网格组件；材质槽是其中一部分表面使用材质的位置。预览里点击模型不会自动替换关卡大纲的选中对象。
 
-顶部有 NPR 调制、General NPR 和 Specialized NPR。General NPR 下可切换 Outline、Rim Light、Toon Shading 和 MatCap；Specialized NPR 下 Eye 可打开眼睛专用编辑器，Face、Hair、Skin、Cloth 和 Metal 仍为占位页面。
+顶部有 NPR 调制、General NPR 和 Specialized NPR。General NPR 下可切换 Outline、Rim Light、Toon Shading 和 MatCap；Specialized NPR 下可打开 Eye 和 Hair 专用编辑器，Face、Skin、Cloth 和 Metal 仍为占位页面。
 
 ![2026-10-20 Outline 材质槽操作的历史实机截图](/generated/source/Documentation/Outline/MaterialSlotUI/NPRModulation-Outline-UE5.8.3.jpg)
 
@@ -112,6 +112,10 @@ Rim 页按 Mesh 分组显示具名材质槽，在卡片内启用和调整边缘�
 当前主要支持普通不透明静态网格和骨骼网格。透明、裁切、复杂动画、多 LOD 区域控制、打包与性能需要分别确认。预览使用参考姿势，不能证明角色运动时没有问题。
 
 相关界面和渲染验证各有日期与范围，见[状态记录](../reference/status.md)。窗口、菜单或保存方式改变时，要同步更新本文；若后续功能状态变化，应同步修改入口说明与验证范围。
+
+### Hair 头发特化
+
+在 **Specialized NPR → Hair · 头发** 选择材质槽后开启 Texture 模型。可独立调整两层绘制高光、根梢染色和发束遮蔽。风格可通过 Style Profile 读取与保存。也可选 Kajiya–Kay 编辑多层方向高光，或选 Marschner 调整反射、透射和吸收。[Texture 操作](../features/hair-texture.md) · [Kajiya–Kay 操作](../features/hair-kajiya-kay.md) · [Marschner 操作](../features/hair-marschner.md) · [Yan Fur 操作](../features/hair-yan-fur.md)
 
 ### Eye 眼睛特化
 

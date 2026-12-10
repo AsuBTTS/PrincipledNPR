@@ -1,0 +1,13 @@
+{
+  "noCoreFrontError": 0.000000,
+  "noCoreBackError": 0.000000,
+  "TTs": 0.271484,
+  "expectedTTs": 0.271545,
+  "TRTs": 0.020508,
+  "expectedTRTs": 0.020466,
+  "TTsColoredR": 0.255859,
+  "TTsColoredB": 0.176758,
+  "ballisticTTWithCore": 0.123291,
+  "ballisticTTWithoutCore": 0.194824,
+  "tuftChangedPixels": 16293
+}

@@ -1,0 +1,13 @@
+{
+  "R": 0.046509,
+  "expectedR": 0.046562,
+  "TT": 0.194824,
+  "expectedTT": 0.194786,
+  "TRT": 0.036743,
+  "expectedTRT": 0.036723,
+  "TTAbsorbedR": 0.091309,
+  "TRTAbsorbedR": 0.008057,
+  "keyFrontR": 0.046509,
+  "keyBackR": 0.000000,
+  "characterChangedPixels": 6171
+}

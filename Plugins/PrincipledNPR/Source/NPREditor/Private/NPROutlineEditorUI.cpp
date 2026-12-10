@@ -3,6 +3,7 @@
 #include "NPRToonEditorUI.h"
 #include "NPRMatCapEditorUI.h"
 #include "NPREyeEditorUI.h"
+#include "NPRHairEditorUI.h"
 #include "NPRCharacterPreview.h"
 #include "NPRModulationEditorLibrary.h"
 #include "NPRStyleBindingComponent.h"
@@ -441,6 +442,11 @@ public:
         Invalidate();
     }
 
+    FVector SurfaceToLight() const
+    {
+        return -Scene->GetLightDirection().Vector();
+    }
+
     void SetLightDirection(const FRotator& Direction)
     {
         Scene->SetLightDirection(Direction);
@@ -661,6 +667,11 @@ public:
         bPendingFocus = false;
         Current->AimNear(Center, Forward, Distance);
         Original->AimNear(Center, Forward, Distance);
+    }
+
+    virtual FVector PreviewSurfaceToLight() const override
+    {
+        return Current->SurfaceToLight();
     }
 
     virtual void SetPreviewLightDirection(const FRotator& Direction) override
@@ -1227,7 +1238,7 @@ public:
 private:
     TSharedRef<SWidget> CategoryEntry(const TCHAR* Label,FName Effect)
     {return SNew(SButton).Text(FText::FromString(Label)).OnClicked_Lambda([this,Effect]
-        {if(Effect==TEXT("RimLight"))FNPROutlineEditorUI::SelectFeature(TEXT("Rim"));else if(Effect==TEXT("Toon")||Effect==TEXT("MatCap")||Effect==TEXT("Eye"))FNPROutlineEditorUI::SelectFeature(Effect);else FilterEffect(Effect);return FReply::Handled();});}
+        {if(Effect==TEXT("RimLight"))FNPROutlineEditorUI::SelectFeature(TEXT("Rim"));else if(Effect==TEXT("Toon")||Effect==TEXT("MatCap")||Effect==TEXT("Eye")||Effect==TEXT("Hair"))FNPROutlineEditorUI::SelectFeature(Effect);else FilterEffect(Effect);return FReply::Handled();});}
     void BuildRows()
     {
         const auto Rows=UNPRModulationEditorLibrary::GetMeshEffects(Actor.Get());
@@ -1244,8 +1255,8 @@ private:
             {
                 Buttons->AddSlot()[SNew(SButton).Text(FText::FromString(TEXT("只看 ")+Effect.ToString()))
                     .OnClicked_Lambda([this,Mesh,Slot,Effect]{Filter=Effect;Preview->SetRimTarget(Mesh.Get(),Slot);Preview->SetEffectFilter(Effect);Preview->Isolate(Mesh.Get(),Slot);return FReply::Handled();})];
-                if(Effect==TEXT("RimLight")||Effect==TEXT("Toon")||Effect==TEXT("MatCap")||Effect==TEXT("Eye")||Effect==TEXT("HullOutline")||Effect==TEXT("ScreenOutline"))
-                    Buttons->AddSlot()[SNew(SButton).Text(FText::FromString(Effect==TEXT("RimLight")?TEXT("编辑 Rim Light"):Effect==TEXT("Toon")?TEXT("编辑 Toon"):Effect==TEXT("MatCap")?TEXT("编辑 MatCap"):Effect==TEXT("Eye")?TEXT("编辑 Eye"):TEXT("编辑描边")))
+                if(Effect==TEXT("RimLight")||Effect==TEXT("Toon")||Effect==TEXT("MatCap")||Effect==TEXT("Eye")||Effect==TEXT("Hair")||Effect==TEXT("HullOutline")||Effect==TEXT("ScreenOutline"))
+                    Buttons->AddSlot()[SNew(SButton).Text(FText::FromString(Effect==TEXT("RimLight")?TEXT("编辑 Rim Light"):Effect==TEXT("Toon")?TEXT("编辑 Toon"):Effect==TEXT("MatCap")?TEXT("编辑 MatCap"):Effect==TEXT("Eye")?TEXT("编辑 Eye"):Effect==TEXT("Hair")?TEXT("编辑 Hair"):TEXT("编辑描边")))
                         .OnClicked_Lambda([Mesh,Slot,Effect]{FNPROutlineEditorUI::EditEffect(Mesh.Get(),Slot,Effect);return FReply::Handled();})];
             }
             RowsBox->AddSlot().AutoHeight().Padding(0,4)[SNew(SBorder).Padding(8)[SNew(SVerticalBox)
@@ -1302,7 +1313,7 @@ public:
             [SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(8, 6))
                 .Visibility_Lambda([this] { return NavigationVisibility(ESection::Specialized); })
                 + SWrapBox::Slot()[NavigationEntry(TEXT("Face"), EPage::Face)]
-                + SWrapBox::Slot()[NavigationEntry(TEXT("Hair"), EPage::Hair)]
+                + SWrapBox::Slot()[NavigationEntry(TEXT("Hair · 头发"), EPage::Hair)]
                 + SWrapBox::Slot()[NavigationEntry(TEXT("Eye · 眼睛"), EPage::Eye)]
                 + SWrapBox::Slot()[NavigationEntry(TEXT("Skin"), EPage::Skin)]
                 + SWrapBox::Slot()[NavigationEntry(TEXT("Cloth"), EPage::Cloth)]
@@ -1315,7 +1326,7 @@ public:
                 + SWidgetSwitcher::Slot()[SAssignNew(Rim, SNPRRimEditor)]
                 + SWidgetSwitcher::Slot()[SAssignNew(MatCap, SNPRMatCapEditor)]
                 + SWidgetSwitcher::Slot()[Placeholder(TEXT("Face"))]
-                + SWidgetSwitcher::Slot()[Placeholder(TEXT("Hair"))]
+                + SWidgetSwitcher::Slot()[SAssignNew(HairEditor, SNPRHairEditor)]
                 + SWidgetSwitcher::Slot()[SAssignNew(EyeEditor, SNPREyeEditor)]
                 + SWidgetSwitcher::Slot()[Placeholder(TEXT("Skin"))]
                 + SWidgetSwitcher::Slot()[Placeholder(TEXT("Cloth"))]
@@ -1332,6 +1343,7 @@ public:
         if(Effect==TEXT("RimLight")){Show(EPage::Rim);Rim->EditTarget(Mesh,Slot);return true;}
         if(Effect==TEXT("Toon")){Show(EPage::Toon);Toon->EditTarget(Mesh,Slot);return true;}
         if(Effect==TEXT("MatCap")){Show(EPage::MatCap);MatCap->EditTarget(Mesh,Slot);return true;}
+        if(Effect==TEXT("Hair")){Show(EPage::Hair);HairEditor->EditTarget(Mesh,Slot);return true;}
         if(Effect==TEXT("Eye")){Show(EPage::Eye);EyeEditor->EditTarget(Mesh,Slot);return true;}
         if(Effect==TEXT("HullOutline")||Effect==TEXT("ScreenOutline")){ShowOutline();return true;}
         return false;
@@ -1342,6 +1354,7 @@ public:
         if(Feature==TEXT("Rim")){Show(EPage::Rim);return true;}
         if(Feature==TEXT("Toon")){Show(EPage::Toon);return true;}
         if(Feature==TEXT("MatCap")){Show(EPage::MatCap);return true;}
+        if(Feature==TEXT("Hair")){Show(EPage::Hair);return true;}
         if(Feature==TEXT("Eye")){Show(EPage::Eye);return true;}
         if(Feature==TEXT("Outline")){ShowOutline();return true;}
         if(Feature==TEXT("Surface")||Feature==TEXT("HullOutline")||Feature==TEXT("ScreenOutline")){ShowOverview();Overview->FilterEffect(Feature);return true;}
@@ -1355,6 +1368,7 @@ public:
         case EPage::Toon: return Toon->GetPreview();
         case EPage::Rim: return Rim->GetPreview();
         case EPage::MatCap: return MatCap->GetPreview();
+        case EPage::Hair: return HairEditor->GetPreview();
         case EPage::Eye: return EyeEditor->GetPreview();
         default: return nullptr;
         }
@@ -1375,6 +1389,7 @@ private:
         case EPage::Outline: Outline->SyncSelection(); break;
         case EPage::Rim: Rim->SyncSelection(); break;
         case EPage::MatCap: MatCap->SyncSelection(); break;
+        case EPage::Hair: HairEditor->SyncSelection(); break;
         case EPage::Eye: EyeEditor->SyncSelection(); break;
         default: break;
         }
@@ -1428,6 +1443,7 @@ private:
     TSharedPtr<SNPRToonEditor> Toon;
     TSharedPtr<SNPRMatCapEditor> MatCap;
     TSharedPtr<SNPREyeEditor> EyeEditor;
+    TSharedPtr<SNPRHairEditor> HairEditor;
     TSharedPtr<SNPRActorEffects> Overview;
 };
 TWeakPtr<SNPRModulationEditor> ActiveWorkspace;

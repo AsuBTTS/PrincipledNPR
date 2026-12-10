@@ -1,5 +1,17 @@
 # 渲染管线
 
+## Hair Texture
+
+`NPRHairMaterialBuilder` 在派生材质的底色与自发光引脚上组合根梢染色和两层绘制高光。材质节点负责纹理采样、乘色和插值，小段 HLSL 负责方向退化、UV 变换和混合枚举。通用光泽继续使用独立的 MatCap。[Hair Texture](../features/hair-texture.md)
+
+Kajiya–Kay 使用同一发丝方向与颜色输入，派生独立的材质图，将最多四层角域高光加到自发光。预览灯方向写入临时 MID，关卡主光从 UE Atmosphere Sun Light 0 读取。[Hair Kajiya–Kay](../features/hair-kajiya-kay.md)
+
+Marschner 使用同一发丝方向，并通过纵向和方位分布、Fresnel 和 Beer–Lambert 吸收计算 R、TT、TRT。派生图使用独立的材质标记和 MID 参数，保留源着色模型。[Hair Marschner](../features/hair-marschner.md)
+
+Yan Fur 复用外层纤维散射的角度与 Fresnel 计算，在自己的派生图中加入髓质的消光与两条较宽的散射路径。髓质半径为零时只计算原三条外层光路。[Hair Yan Fur](../features/hair-yan-fur.md)
+
+Hair 从网格切线平面解码共用发轴，将色素和逐束色差应用到四个模型的底色。Texture 和 Kajiya–Kay 的材质自定义节点分别计算单灯背光与 Beer–Lambert 透射。Masked 槽在源裁切上接入引擎 DitherTemporalAA，独立半透明发影槽保留原图的自发光和透明度输入。普通不透明发束没有刘海遮罩采样。[颜色、透射与覆盖](../features/hair-integration.md)
+
 ## MatCap
 
 `NPREditor/Private/NPRMatCapGraph.cpp` 从普通表面或直接连接的 Substrate BSDF 取得法线，转到相机空间后调用插件资产 `MF_MatCap`。复用函数使用 UE 原生节点计算 UV、纹理采样、颜色与混合。`NPRMatCapMaterialBuilder` 把函数的 `Contribution` 输出加到传统或兼容 Substrate 根节点的 Emissive，也可将 `BlendedColor` 接到兼容表面的颜色输入。着色运行在 Surface 材质内，`NPRRuntime` 加载并校验每槽的材质与持久化参数，同时支持从 Style Profile 重新应用风格。[函数接口与 GPU 验证](../features/matcap-material-function.md)

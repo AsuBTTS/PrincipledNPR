@@ -7,6 +7,7 @@
 #include "NPRToonParameters.h"
 #include "NPRMatCapParameters.h"
 #include "NPREyeParameters.h"
+#include "NPRHairParameters.h"
 #include "NPRStyleProfile.generated.h"
 
 class UCurveFloat;
@@ -54,6 +55,9 @@ public:
     /** Eye appearance, independent of model-specific UVs and skeleton data. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Eye")
     FNPREyeParameters Eye;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Hair")
+    FNPRHairParameters Hair;
 
     UFUNCTION(BlueprintCallable, Category = "NPR|Eye")
     bool ResolveEyeParameters(const FNPREyeOverride& Local, FNPREyeParameters& OutParameters, FString& OutError) const;

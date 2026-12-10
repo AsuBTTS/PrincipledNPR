@@ -70,7 +70,7 @@ bool UNPRStyleBindingComponent::ApplyEyeConfigurations(TConstArrayView<FNPREyeSl
             return false;
         }
         UMeshComponent* Mesh = Config.Mesh;
-        if ((IsValid(TargetMesh) && TargetMesh != Mesh) || Slots.Contains(Config.Slot))
+        if ((IsValid(TargetMesh) && TargetMesh != Mesh) || Slots.Contains(Config.Slot) || FindHair(Mesh, Config.Slot))
         {
             OutError = TEXT("单个 Style Binding 组件只接管一个网格，Eye 材质槽不能重复。");
             return false;

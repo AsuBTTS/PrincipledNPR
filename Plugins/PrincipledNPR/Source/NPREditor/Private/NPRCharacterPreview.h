@@ -23,6 +23,7 @@ public:
     /** Optional eye authoring hooks operate in the shared preview worlds. */
     virtual UMeshComponent* FindPreviewMesh(UMeshComponent* Source) const { return nullptr; }
     virtual void AimNear(const FVector& Center, const FVector& Forward, float Distance) {}
+    virtual FVector PreviewSurfaceToLight() const { return FVector::ZeroVector; }
     virtual void SetPreviewLightDirection(const FRotator& Direction) {}
     virtual int32 MeshCount() const = 0;
     virtual bool Export(const FString& Directory) = 0;

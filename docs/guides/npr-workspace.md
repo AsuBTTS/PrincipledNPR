@@ -11,11 +11,11 @@
 工具栏和 **窗口 → NPR 调制** 打开角色效果总览。顶栏可回到 **NPR 调制**，也可切换到下面两个分类。
 
 - **General NPR · NPR 通用**：Toon Shading、Outline、Rim Light 和 MatCap。进入时打开 Outline；MatCap 可打开逐材质槽编辑面板。
-- **Specialized NPR · NPR 特化**：Eye 已接入专用眼睛编辑器；Face、Hair、Skin、Cloth 和 Metal 暂为占位页面。进入时打开 Face。
+- **Specialized NPR · NPR 特化**：Eye 和 Hair 已接入专用编辑器，Face、Skin、Cloth 和 Metal 暂为占位页面。进入时打开 Face。
 
 总览内仍可按执行方式查看已登记的效果。非后处理包括 Rim Light、反向壳几何描边和 Surface 表面组合。后处理包括 Screen 屏幕空间描边。需要修改描边方式时，进入 General NPR 的 Outline 编辑页。
 
-总览按 Mesh 和材质槽列出实际登记的绑定，可以直接跳转到对应的 Rim、Toon、MatCap、Eye 或描边编辑器；已支持的跳转会定位到该 Mesh 的该槽。切换顶部页面不会清空同一角色尚未保存的 Rim 编辑。Rim 强度为 0 时仍会列出这份绑定，并显示强度 0；这不表示亮边正在发光。没有登记的第三方材质功能显示为未登记，不推断它已经被转换或支持独立开关。
+总览按 Mesh 和材质槽列出实际登记的绑定，可以直接跳转到对应的 Rim、Toon、MatCap、Eye、Hair 或描边编辑器；已支持的跳转会定位到该 Mesh 的该槽。切换顶部页面不会清空同一角色尚未保存的 Rim 编辑。Rim 强度为 0 时仍会列出这份绑定，并显示强度 0；这不表示亮边正在发光。没有登记的第三方材质功能显示为未登记，不推断它已经被转换或支持独立开关。
 
 ![UE 5.8.3 最终总览：顶部三个入口，分类位于页面内](/generated/source/Documentation/Editor/WorkspaceEvidence/Final/Overview.jpg)
 
@@ -29,7 +29,7 @@ Toon 页面左侧显示艺术参数和小曲线，中央复用角色视口，右
 
 MatCap 页面复用下方的角色预览。选中槽位并指定光泽贴图后，可以独立计算光泽、预览染色及遮罩，再应用到所选槽。 [MatCap 操作](../features/matcap.md)
 
-Toon、Eye 和 MatCap 的材质槽列表在行尾提供 **隔离** 复选框。勾选后只显示这个槽；取消勾选或点击“显示全部材质”恢复整角预览。隔离只作用于预览副本。
+Toon、Eye、Hair 和 MatCap 的材质槽列表在行尾提供 **隔离** 复选框。勾选后只显示这个槽；取消勾选或点击“显示全部材质”恢复整角预览。隔离只作用于预览副本。
 
 选择关卡角色后点“使用关卡选中角色”。右侧显示真实网格和当前材质的预览副本；骨骼网格采用参考姿势。
 
