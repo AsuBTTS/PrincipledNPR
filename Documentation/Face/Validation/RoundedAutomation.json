@@ -1,0 +1,19 @@
+{
+  "createdUtc": "2026.12.09-11.16.55",
+  "succeeded": 3,
+  "failed": 0,
+  "tests": [
+    {
+      "fullTestPath": "NPR.Face.DistanceGrid",
+      "state": "Success"
+    },
+    {
+      "fullTestPath": "NPR.Face.DistanceTransform",
+      "state": "Success"
+    },
+    {
+      "fullTestPath": "NPR.Face.StyleParameters",
+      "state": "Success"
+    }
+  ]
+}

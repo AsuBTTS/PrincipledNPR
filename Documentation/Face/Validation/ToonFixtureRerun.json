@@ -1,0 +1,83 @@
+{
+  "devices": [
+    {
+      "deviceName": "NEONGLOBLE01",
+      "instance": "F95BCB084EE77DA4B935CAA9AB61CA43",
+      "instanceName": "NEONGLOBLE01-57684",
+      "platform": "WindowsEditor",
+      "oSVersion": "Windows 11 (26H2) [10.0.26300.9974] ",
+      "model": "Default",
+      "gPU": "Intel(R) UHD Graphics",
+      "cPUModel": "Intel(R) Core(TM) i7-14650HX",
+      "rAMInGB": 32,
+      "renderMode": "SM6",
+      "rHI": "",
+      "appInstanceLog": ""
+    }
+  ],
+  "reportCreatedOn": "2026.12.09-11.27.49",
+  "succeeded": 2,
+  "succeededWithWarnings": 0,
+  "failed": 0,
+  "notRun": 0,
+  "inProcess": 0,
+  "totalDuration": 0.2868357002735138,
+  "comparisonExported": false,
+  "comparisonExportDirectory": "",
+  "tests": [
+    {
+      "testDisplayName": "Adapter",
+      "fullTestPath": "NPR.Toon.Adapter",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "F95BCB084EE77DA4B935CAA9AB61CA43"
+      ],
+      "duration": 0.2697966992855072,
+      "dateTime": "2026.12.09-11.27.49",
+      "entries": [
+        {
+          "event": {
+            "type": "Info",
+            "message": "Baked package /Game/NPR/ToonValidation/BP_ToonStyle7.BP_ToonStyle7",
+            "context": "",
+            "artifact": "00000000000000000000000000000000"
+          },
+          "filename": "",
+          "lineNumber": -1,
+          "timestamp": "2026.12.09-11.27.49"
+        }
+      ],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    },
+    {
+      "testDisplayName": "RuntimeBinding",
+      "fullTestPath": "NPR.Toon.RuntimeBinding",
+      "tags": [],
+      "state": "Success",
+      "deviceInstance": [
+        "F95BCB084EE77DA4B935CAA9AB61CA43"
+      ],
+      "duration": 0.017039000988006592,
+      "dateTime": "2026.12.09-11.27.49",
+      "entries": [
+        {
+          "event": {
+            "type": "Info",
+            "message": "Immutable runtime bundle /Game/NPR/ToonValidation/BP_ToonStyle7.BP_ToonStyle7; world=Editor",
+            "context": "",
+            "artifact": "00000000000000000000000000000000"
+          },
+          "filename": "",
+          "lineNumber": -1,
+          "timestamp": "2026.12.09-11.27.49"
+        }
+      ],
+      "warnings": 0,
+      "errors": 0,
+      "artifacts": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source": "SKM_Chen LOD0 / MI_Chen_Face, slot 6",
+  "fbx_sha256": "006df56cbe55b6e16e3738855d0c539eaff2736e58f50168dbf60c888f20a74f",
+  "triangles": 2800,
+  "jaw_vertices_with_weights": 489,
+  "jaw_max_vertex_translation_mm": 8.9911,
+  "columns": [
+    "right_m",
+    "up_m",
+    "front_m",
+    "normal_R",
+    "normal_U",
+    "normal_F",
+    "uv0_u",
+    "uv0_v"
+  ],
+  "head_calibration": "Blender world (X,Z-1.528,-Y) in meters, right/up/front",
+  "variants": {
+    "Neutral": "original mesh corner normals and UV0",
+    "Narrow": "width × 0.79, inverse-transpose normals",
+    "Jaw": "existing jaw/lower-lip skin weights with controlled effective joint translations"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "reportCreatedOnUtc": "2026.12.09-07.54.46",
+  "succeeded": 3,
+  "failed": 0,
+  "tests": [
+    {
+      "fullTestPath": "NPR.Face.DistanceGrid",
+      "state": "Success",
+      "duration": 0.015805799514055252
+    },
+    {
+      "fullTestPath": "NPR.Face.DistanceTransform",
+      "state": "Success",
+      "duration": 0.01659189909696579
+    },
+    {
+      "fullTestPath": "NPR.Face.StyleParameters",
+      "state": "Success",
+      "duration": 0.016394801437854767
+    }
+  ]
+}

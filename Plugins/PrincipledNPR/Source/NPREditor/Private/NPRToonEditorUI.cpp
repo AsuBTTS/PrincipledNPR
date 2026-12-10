@@ -118,7 +118,7 @@ struct SNPRToonEditor::FImpl
     TSharedPtr<IDetailsView> NativeDetails;
     TUniquePtr<FScopedTransaction> Transaction;
     FDelegateHandle Undo;
-    FString Status=TEXT("选择关卡角色，再在模型或区域列表中指定材质槽。");
+    FString Status=TEXT("请在关卡中选中角色，再选材质槽。");
     bool Pending=false,Rebuild=false,Error=false;
     FString AssetRoot=TEXT("/Game/NPR/Generated/Toon");
     FString SemanticRoot=TEXT("/Game/NPR/Styles");
@@ -221,7 +221,7 @@ struct SNPRToonEditor::FImpl
         }
         Options.Reset(Draft.Get());Resolve();Preview->SelectRegion(Mesh,Slot);
         NativeDetails->SetObject(Options->PrivateProfile);BuildTargets();
-        Status=FString::Printf(TEXT("当前：%s · 材质槽 %d。预览只影响独立副本；应用后写入角色绑定。"),*Mesh->GetName(),Slot);Error=false;
+        Status=FString::Printf(TEXT("当前：%s · 槽 %d"),*Mesh->GetName(),Slot);Error=false;
     }
     bool Update()
     {
@@ -255,7 +255,7 @@ struct SNPRToonEditor::FImpl
         }
         Generated.Add(Options->PrivateProfile,FGenerated{Options->Parameters,Options->Response});
         Preview->SetMaterialOverride(Options->Mesh,Options->SlotIndex,Options->PreviewMaterial);
-        Status=TEXT("私有预览已更新。拖动使用 Profile 刷新；首次选择材质家族需准备 Shader。高光为参考近似。");Error=false;return true;
+        Status=TEXT("预览已更新。首次切换材质家族需要编译 Shader。");Error=false;return true;
     }
     bool Apply()
     {
@@ -273,7 +273,7 @@ struct SNPRToonEditor::FImpl
         if(!B->ApplyConfiguredToon(Status)){Error=true;return false;}
         Actor->MarkPackageDirty();
         Preview->SetMaterialOverride(Options->Mesh,Options->SlotIndex,nullptr);Preview->Refresh();BuildTargets();
-        Status=TEXT("已应用并保存不可变 Toon 材质包。请保存关卡以持久化角色绑定；其他系统的外部材质修改会被保留。");Error=false;return true;
+        Status=TEXT("Toon 材质已应用，请保存关卡。");Error=false;return true;
     }
     bool SaveStyle()
     {
@@ -328,7 +328,7 @@ struct SNPRToonEditor::FImpl
             +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6,0)[SNew(SCheckBox)
                 .IsChecked_Lambda([this,Weak,Slot]{return Isolation.IsIsolated(Weak.Get(),Slot)?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
                 .OnCheckStateChanged_Lambda([this,Weak,Slot](ECheckBoxState Value){Isolation.Set(*Preview,Weak.Get(),Slot,Value==ECheckBoxState::Checked);})
-                .ToolTipText(FText::FromString(TEXT("只显示此材质槽；取消勾选恢复全部材质。隔离只影响预览副本。")))
+                .ToolTipText(FText::FromString(TEXT("只在预览中显示此材质槽")))
                 [SNew(STextBlock).Text(FText::FromString(TEXT("隔离")))]]];
     }
     TSharedRef<SWidget> Scalar(const TCHAR* Label,int32 Index,double Min,double Max,double SliderMax)
@@ -411,7 +411,7 @@ void SNPRToonEditor::Construct(const FArguments&)
     auto Title=[](const TCHAR* Label){return SNew(STextBlock).Text(FText::FromString(Label)).AutoWrapText(true).Font(FCoreStyle::GetDefaultFontStyle("Bold",13));};
     ChildSlot[SNew(SVerticalBox)
         +SVerticalBox::Slot().AutoHeight().Padding(10,8)[SNew(SHorizontalBox)
-            +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Title(TEXT("Toon Light · 角色与区域"))]
+            +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Title(TEXT("Toon 光照"))]
             +SHorizontalBox::Slot().FillWidth(1).Padding(20,0)[Impl->Choice([this]{return Impl->Options.IsValid()?StaticEnum<ENPRShadingModel>()->GetDisplayNameTextByValue(int64(Impl->Options->ShadingModel)).ToString():FString(TEXT("着色模型"));},
                 {TEXT("继承原模型"),TEXT("Default Lit"),TEXT("Substrate Toon")},[this](int32 I){Impl->Options->ShadingModel=ENPRShadingModel(I);Impl->Schedule(true);})]
             +SHorizontalBox::Slot().AutoWidth().Padding(5,0)[SNew(SButton).Text(FText::FromString(TEXT("应用到所选槽"))).OnClicked_Lambda([this]{Impl->Apply();return FReply::Handled();})]
@@ -447,11 +447,11 @@ void SNPRToonEditor::Construct(const FArguments&)
                 +SVerticalBox::Slot().AutoHeight().Padding(0,4)[Impl->Scalar(TEXT("峰值倍率"),4,0,TNumericLimits<float>::Max(),2)]
                 +SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(SButton).Text(FText::FromString(TEXT("创建 / 刷新私有预览"))).OnClicked_Lambda([this]{Impl->Schedule();Impl->Update();return FReply::Handled();})]
                 +SVerticalBox::Slot().AutoHeight().Padding(0,6)[SNew(SExpandableArea).InitiallyCollapsed(true)
-                    .HeaderContent()[Title(TEXT("后端高级 · 保留原始 Profile 控制"))]
+                    .HeaderContent()[Title(TEXT("高级：原始 Profile"))]
                     .BodyContent()[SNew(SVerticalBox)
                         +SVerticalBox::Slot().AutoHeight()[SNew(SCheckBox).IsChecked_Lambda([this]{return Impl->Options.IsValid()&&Impl->Options->Response.bUseArtisticDiffuse?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
                             .OnCheckStateChanged_Lambda([this](ECheckBoxState S){if(Impl->Options.IsValid()){Impl->BeginEdit();Impl->Options->Response.bUseArtisticDiffuse=S==ECheckBoxState::Checked;Impl->EndEdit();Impl->Schedule();}})
-                            [SNew(STextBlock).Text(FText::FromString(TEXT("艺术参数生成漫反射（取消后直接编辑曲线）")))]]
+                            [SNew(STextBlock).Text(FText::FromString(TEXT("由艺术参数生成曲线")))]]
                         +SVerticalBox::Slot().AutoHeight()[SNew(SCheckBox).IsChecked_Lambda([this]{return Impl->Options.IsValid()&&Impl->Options->Response.bUseArtisticSpecular?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})
                             .OnCheckStateChanged_Lambda([this](ECheckBoxState S){if(Impl->Options.IsValid()){Impl->BeginEdit();Impl->Options->Response.bUseArtisticSpecular=S==ECheckBoxState::Checked;Impl->EndEdit();Impl->Schedule(true);}})
                             [SNew(STextBlock).Text(FText::FromString(TEXT("艺术参数生成高光（近似）")))]]
@@ -459,8 +459,8 @@ void SNPRToonEditor::Construct(const FArguments&)
             ]]]
             +SSplitter::Slot().Value(.57f)[Impl->Preview->Widget()]
             +SSplitter::Slot().Value(.17f)[SNew(SBorder).Padding(10)[SNew(SVerticalBox)
-                +SVerticalBox::Slot().AutoHeight()[Title(TEXT("区域选择 / Submesh"))]
-                +SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(STextBlock).AutoWrapText(true).Text(FText::FromString(TEXT("在预览模型上点选，或选择下方 Section。应用以材质槽为单位；共用槽的区域同步变化。")))]
+                +SVerticalBox::Slot().AutoHeight()[Title(TEXT("区域"))]
+                +SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(STextBlock).AutoWrapText(true).Text(FText::FromString(TEXT("在预览中点选，或从下方选择 Section。")))]
                 +SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(6,4))
                     +SWrapBox::Slot()[SNew(SCheckBox)
                         .IsChecked_Lambda([this]{return Impl->Options.IsValid()&&Impl->Isolation.IsIsolated(Impl->Options->Mesh,Impl->Options->SlotIndex)?ECheckBoxState::Checked:ECheckBoxState::Unchecked;})

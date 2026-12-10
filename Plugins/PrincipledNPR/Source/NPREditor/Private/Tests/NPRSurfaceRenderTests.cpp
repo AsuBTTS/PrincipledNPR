@@ -258,7 +258,7 @@ bool RunSurfaceProbe(FAutomationTestBase& Test, bool bMatCap)
     F.Target->InitAutoFormat(512,512);F.Target->UpdateResourceImmediate(true);F.Capture->TextureTarget=F.Target;
     F.Scene.AddComponent(F.Capture,FTransform(FRotator::ZeroRotator,FVector(-200,0,0)));
     F.Directory = bMatCap ? FPaths::ProjectSavedDir() / TEXT("NPR/MatCap/Outline") :
-        FPaths::ConvertRelativePathToFull(FPaths::ProjectDir()/TEXT("Documentation/Surface/Validation"));
+        FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Automation/SurfaceValidation"));
     IFileManager::Get().MakeDirectory(*F.Directory,true);
     FAssetCompilingManager::Get().FinishAllCompilation();if(GShaderCompilingManager)GShaderCompilingManager->FinishAllCompilation();
     FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FSurfaceFrames>(&Test,Fixture));return true;

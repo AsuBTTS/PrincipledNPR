@@ -124,6 +124,73 @@ Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。
 | FNPREyeParameters.EmissionColor | 虹膜附加发光 | FLinearColor | FLinearColor::White | 见 Validate / 类型约束 | — | 指定虹膜额外发光颜色。 |
 | FNPREyeParameters.EmissionStrength | 虹膜附加发光强度 | float | 0.f | [0, 8] | — | 在场景线性空间缩放虹膜额外发光。 |
 
+## Face 强类型设置
+
+Face 参数可在 Style Profile 中保存和继承，并在当前角色材质槽做局部覆盖。已验证范围和待接通的参数见 [Face 验收状态](../reference/face-validation.md)。
+
+| 字段 | 中文名称 | 单位 | 默认值 | 硬域 | 建议 | 启用条件 | 说明 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bEnableTexture` | 启用纹理 | 无量纲 | `false` | 见资源或类型 | 按资产或项目配置选择 | — | 决定本槽是否使用纹理。 |
+| `TextureWeight` | 纹理权重 | 混合比例 | `1.f` | 0–1 | 从默认值开始调整 | bEnableTexture | 从基础画面连续混入纹理，0 与关闭等价。 |
+| `bEnableNormal` | 启用法线修正 | 无量纲 | `false` | 见资源或类型 | 按资产或项目配置选择 | — | 决定本槽是否使用法线修正。 |
+| `NormalWeight` | 法线修正权重 | 混合比例 | `1.f` | 0–1 | 从默认值开始调整 | bEnableNormal | 从基础画面连续混入法线修正，0 与关闭等价。 |
+| `bEnableSingle` | 启用单方向阴影 | 无量纲 | `false` | 见资源或类型 | 按资产或项目配置选择 | — | 决定本槽是否使用单方向阴影。 |
+| `SingleWeight` | 单方向阴影权重 | 混合比例 | `1.f` | 0–1 | 从默认值开始调整 | bEnableSingle | 从基础画面连续混入单方向阴影，0 与关闭等价。 |
+| `bEnableMulti` | 启用多方向阴影 | 无量纲 | `false` | 见资源或类型 | 按资产或项目配置选择 | — | 决定本槽是否使用多方向阴影。 |
+| `MultiWeight` | 多方向阴影权重 | 混合比例 | `1.f` | 0–1 | 从默认值开始调整 | bEnableMulti | 从基础画面连续混入多方向阴影，0 与关闭等价。 |
+| `bEnableSkin` | 启用皮肤散射 | 无量纲 | `false` | 见资源或类型 | 按资产或项目配置选择 | — | 决定本槽是否使用皮肤散射。 |
+| `SkinWeight` | 皮肤散射权重 | 混合比例 | `1.f` | 0–1 | 从默认值开始调整 | bEnableSkin | 从基础画面连续混入皮肤散射，0 与关闭等价。 |
+| `BaseMap` | 底色贴图 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableTexture | 在线性光域混入底色，缺图时保留常量底色。 |
+| `PaintMap` | 手绘阴影 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableTexture | 白色表示需要压暗，缺图时无影响。 |
+| `TintMask` | 局部染色遮罩 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableTexture | 选择局部腮红区域，白色完全响应。 |
+| `AOMap` | 环境遮蔽遮罩 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableTexture | 白色表示环境漫反射受遮挡。 |
+| `StructureMask` | 局部结构遮罩 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableTexture | 通过遮罩保留鼻梁、眼窝和嘴唇等局部细节。 |
+| `TextureUVChannel` | 纹理 UV 通道 | 通道序号 | `0` | 0–7 | 从默认值开始调整 | bEnableTexture | 选择用于表达这些贴图的网格 UV 集。 |
+| `TextureUVScale` | 纹理 UV 缩放 | UV 比例 | `FVector2D(1.0, 1.0)` | 0.0001–100 | 从默认值开始调整 | bEnableTexture | 分别调整纹理横纵采样尺度。 |
+| `TextureUVOffset` | 纹理 UV 偏移 | UV | `FVector2D::ZeroVector` | -100–100 | 从默认值开始调整 | bEnableTexture | 平移纹理采样位置。 |
+| `PaintStrength` | 手绘阴影强度 | 混合比例 | `0.55f` | 0–1 | 从默认值开始调整 | bEnableTexture | 单独调节手绘阴影的压暗比例。 |
+| `NormalProxy` | 法线代理 | 枚举 | `ENPRFaceNormalProxy::Original` | 见资源或类型 | 按资产或项目配置选择 | bEnableNormal | 选择原法线、球形、椭球形或自定义贴图。 |
+| `ProxyCenter` | 代理中心 | cm | `FVector::ZeroVector` | -100000–100000 | 从角色头部的中心开始标定 | bEnableNormal | 头部局部空间内的球心或椭球中心。 |
+| `ProxyRadii` | 椭球半径 | cm | `FVector(8.0, 7.0, 10.0)` | 0.001–100000 | 按头部形状和尺寸标定 | bEnableNormal && NormalProxy == ENPRFaceNormalProxy::Ellipsoid | 三个头部局部轴上的半径，椭球代理按半径平方修正法线。 |
+| `CustomNormal` | 自定义法线图 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableNormal && NormalProxy == ENPRFaceNormalProxy::Custom | 给出需要插值的切线空间法线。 |
+| `DiffuseRedirect` | 漫反射重定向 | 混合比例 | `1.f` | 0–1 | 从默认值开始调整 | bEnableNormal | 独立调节法线代理对漫反射的参与量。 |
+| `SpecularRedirect` | 镜面重定向 | 混合比例 | `0.f` | 0–1 | 从默认值开始调整 | bEnableNormal | 独立调节代理法线对高光方向的参与量。 |
+| `SingleContract` | 图像合同 | 枚举 | `ENPRFaceSingleContract::AngleThreshold` | 见资源或类型 | 按资产或项目配置选择 | bEnableSingle | 选择方向阈值图或单行 UV 距离场。 |
+| `SingleLeft` | 左侧阈值图 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableSingle && SingleContract == ENPRFaceSingleContract::AngleThreshold | 存储左侧从正面转向背面时的首次入暗角。 |
+| `SingleRight` | 右侧阈值图 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableSingle && SingleContract == ENPRFaceSingleContract::AngleThreshold | 存储右侧从正面转向背面时的首次入暗角。 |
+| `SingleDistance` | 水平距离图集 | 图集 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableSingle && SingleContract == ENPRFaceSingleContract::UVDistance | 读取水平角的正负 UV 距离样本。 |
+| `bMirrorSingle` | 镜像 U | 开关 | `false` | 见资源或类型 | 按资产或项目配置选择 | bEnableSingle | 由左侧资源镜像取得对侧样本。 |
+| `SeamDegrees` | 正面接缝半宽 | 度 | `6.f` | 0–180 | 从默认值开始调整 | bEnableSingle | 控制左右脸在正面多大的角范围内过渡。 |
+| `AngleFadeStart` | 开始回退角 | 度 | `150.f` | 0–180 | 从 150° 开始回退 | bEnableSingle | 从这个绝对水平角开始回到基础照明。 |
+| `AngleFadeEnd` | 完全回退角 | 度 | `180.f` | 0–180 | 在 180° 完成回退 | bEnableSingle | 到这个绝对水平角时完全恢复基础照明。 |
+| `MultiAtlas` | 多方向距离图集 | 图集 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableMulti | 读取头部局部水平和俯仰角对应的距离层。 |
+| `PoseBlend` | 表情权重 | 混合比例 | `0.f` | 0–1 | 从默认值开始调整 | bEnableMulti | 在兼容姿态的距离值之间插值。 |
+| `PoleFallback` | 极点回退比例 | 混合比例 | `0.65f` | 0–1 | 0.3 至 0.8 | bEnableMulti | 指定接近上下极点时混回基础照明的最大比例。 |
+| `SkinMode` | 散射模式 | 枚举 | `ENPRFaceSkinMode::WrapDiffuse` | 见资源或类型 | 按资产或项目配置选择 | bEnableSkin | 选择包裹漫反射、Burley 或 UE 原生散射。 |
+| `ScatterColor` | 散射颜色 | 线性 RGB | `FLinearColor(1.f, 0.78f, 0.64f)` | 0–1 | 从默认值开始调整 | bEnableSkin | 设置传入漫反射散射的线性颜色。 |
+| `ScatterDistanceMm` | 扩散距离 | mm | `1.2f` | 0–100 | 从 1.2 mm 开始标定 | bEnableSkin | 控制皮肤中的光程，原生厘米接口需除以 10。 |
+| `ThicknessMm` | 厚度 | mm | `1.f` | 0–100 | 从默认值开始调整 | bEnableSkin | 描述散射需要穿过的局部厚度。 |
+| `ThicknessMap` | 厚度图 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableSkin | 以红通道乘上厚度值。 |
+| `SkinMask` | 散射遮罩 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | bEnableSkin | 白色区域减弱散射。 |
+| `BaseColor` | 底色 | 线性 RGB | `FLinearColor(0.48f, 0.24f, 0.22f)` | 0–1 | 从默认值开始调整 | — | 底图不可用时使用的线性表面色。 |
+| `LitTint` | 亮面染色 | 线性 RGB | `FLinearColor::White` | 0–4 | 从默认值开始调整 | — | 分别调节亮侧面部颜色。 |
+| `ShadowTint` | 暗面染色 | 线性 RGB | `FLinearColor(0.58f, 0.45f, 0.44f)` | 0–4 | 从默认值开始调整 | — | 分别调节暗侧面部颜色。 |
+| `Blush` | 腮红颜色 | 线性 RGB | `FLinearColor(0.65f, 0.28f, 0.30f)` | 0–4 | 从默认值开始调整 | — | 局部遮罩内混入这份线性色。 |
+| `SpecularTint` | 镜面染色 | 线性 RGB | `FLinearColor::White` | 0–4 | 从默认值开始调整 | — | 独立调节镜面反射的颜色。 |
+| `EmissiveColor` | 自发光颜色 | 线性 HDR RGB | `FLinearColor::Black` | 0–4 | 默认黑色，按镜头曝光调整 | — | 独立加到最终画面的线性自发光，Alpha 不参与。黑色表示关闭。 |
+| `BlushWeight` | 腮红权重 | 混合比例 | `0.f` | 0–1 | 从默认值开始调整 | — | 控制局部染色的混合比例。 |
+| `ShadowBias` | 阴影偏移 | 艺术标尺 | `0.f` | -1–1 | −0.2 至 0.2 | — | 偏移明暗分界，各后端转换到本身的单位。 |
+| `ShadowSoftness` | 阴影柔和度 | 艺术标尺 | `0.5f` | 0–1 | 0.25 至 0.75 | — | 控制三条明暗路径的过渡宽度。 |
+| `ShadowStrength` | 阴影强度 | 混合比例 | `1.f` | 0–1 | 从默认值开始调整 | — | 控制最终明暗分区的影响。 |
+| `Roughness` | 粗糙度 | 无量纲 | `0.48f` | 0.04–1 | 0.25 至 0.7 | — | 调节镜面反射的宽度。 |
+| `Specular` | 镜面反射级 | 反射率 | `0.035f` | 0–0.08 | 0.02 至 0.06 | — | 控制正视表面处的镜面反射率。 |
+| `Gloss` | 光泽 | 艺术标尺 | `0.5f` | 0–1 | 从默认值开始调整 | — | 调节面部镜面的造型集中程度。 |
+| `AO` | 环境遮蔽强度 | 混合比例 | `0.48f` | 0–1 | 从默认值开始调整 | — | 只调制环境项的遮蔽幅度。 |
+| `ReceiveShadow` | 接收外部阴影 | 混合比例 | `1.f` | 0–1 | 从默认值开始调整 | — | 控制场景距离场对骨骼脸部主灯直射的遮挡。原生路径仍由 UE 处理漫反射阴影，此值控制额外的独立镜面项。 |
+| `FaceShadow` | 脸部自阴影 | 混合比例 | `1.f` | 0–1 | 从默认值开始调整 | — | 控制脸部局部明暗的参与量。 |
+| `LocalDetail` | 局部结构保护 | 混合比例 | `0.63f` | 0–1 | 从默认值开始调整 | — | 保护被局部结构遮罩覆盖的自身法线。 |
+| `Ramp` | 阴影渐变图 | 贴图 | `nullptr` | 见资源或类型 | 按资产或项目配置选择 | — | 按合成明暗权重查询一维颜色渐变。 |
+
 ## S58 候选映射
 
 实现与验证按参数分别记录。Toon Light 已接入五个 Generic 参数，其他专用能力仍保留原状态，见 [Toon Light](../features/toon-shading.md)。`Exact` 只用于列出的条件和范围，`Approximate` 表示近似对应，`Unsupported` 表示当前接口不支持；`Partial` 仅表示限定条件已验证。原始条件保留在最后一列供开发核对。
@@ -155,13 +222,35 @@ Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlinePreset.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlinePreset.cpp.txt) | 255a84115036d5c324c7642d6ad7d698750906a82366d4f398618a19203aca0a |
 | [Tools/create_outline_backend_assets.py](/generated/source/Tools/create_outline_backend_assets.py.txt) | 86f5dafd678f755c7c33afd67d2d1ef4456a48d4708259973d177f891819f698 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPREyeParameters.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPREyeParameters.h.txt) | 98ce6a204c9876c4098873040d4998e73f7e592ab32bc86f8f27303d10dedbdb |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRFaceParameters.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRFaceParameters.h.txt) | 1680ece68c4db6a2c2c95c9d39bc1b7a07e2661edbd19ba027b0c793c6310069 |
+| [Documentation/Face/FaceParameters.v1.json](/generated/source/Documentation/Face/FaceParameters.v1.json) | 79695a8c2c49c66a2f4ca4f43fd568fe45635ec49497d627a9b535fb30dc070a |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRFaceParameters.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRFaceParameters.cpp.txt) | 27429fbd6b1cda5f667afeff5b87e383c30be3b2c78b2ae019869c09e092cffb |
+| [Tools/Face/verify_face_atlas_sampling.py](/generated/source/Tools/Face/verify_face_atlas_sampling.py.txt) | 3ce12b12a7635c271adc8ef34c3c49b0307c2c3410ce9562c5136c7a20582202 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRFaceDistanceAtlas.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRFaceDistanceAtlas.h.txt) | 3872b32b394938a5c6711b1abfa9d002b4385386c29827c7b9ca758f908f8705 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRFaceDistanceAtlas.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRFaceDistanceAtlas.cpp.txt) | 81a7f909cf2192f6fededc845189701fa0ae629f693b53a5ac59e5cd1ae63ee5 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Public/NPRFaceBakeLibrary.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Public/NPRFaceBakeLibrary.h.txt) | 928b20b8df77e63572444805cc6a39107974313a4b8cf4479ba29ba9725dc8cc |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceBakeLibrary.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceBakeLibrary.cpp.txt) | 823e762040043d022541aced5d414accf17435282bd8e66fa58dd048e5745045 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceDistanceTransform.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceDistanceTransform.cpp.txt) | afdc45848be34cd1d444e7776e4076382fe1eef88e9543b3b350f7cf7bb0f9f8 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceMeshBake.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceMeshBake.cpp.txt) | a831cff918f0cc1bf699b71ed43cecbfcd31d3ec2b0daf34250ce3addc612dea |
+| [Tools/Face/verify_face_bake.py](/generated/source/Tools/Face/verify_face_bake.py.txt) | 8c9950374b9df0d122e6410b43a908afd0875368b94c6bd3da01da7799cbfd77 |
+| [Tools/Face/build_face_shadow_function.py](/generated/source/Tools/Face/build_face_shadow_function.py.txt) | e740ae53c787475ba70b5085a9401fef7ac884cea96f5292c4f2686de038213c |
+| [Tools/Face/build_face_sdf_response.py](/generated/source/Tools/Face/build_face_sdf_response.py.txt) | cb771700f16bb9008375bdf3260f0afbde7e3c68963e5e190d51395f98d6a562 |
+| [Tools/Face/build_face_material.py](/generated/source/Tools/Face/build_face_material.py.txt) | 2b83c0e840881f78e24d5bb7d9dc5a474de4030cd6a55082c6edd5e1460c3aa6 |
+| [Tools/Face/FaceNormal.hlsl](/generated/source/Tools/Face/FaceNormal.hlsl.txt) | f898a576a1802241130db0bdba82ec50750e1f8313f41fc7fa1dee75986e0f8d |
+| [Tools/Face/FaceLighting.hlsl](/generated/source/Tools/Face/FaceLighting.hlsl.txt) | 6e9a24d4d3b9785dafd052b594b8ff34ce65ff3008f2fb6b5b1e1fe2bd91127d |
+| [Tools/Face/verify_face_character.py](/generated/source/Tools/Face/verify_face_character.py.txt) | 593acb0ac8a578b29eeb10b4af461d0376d661885dd2081d5a91c024f77b37ca |
+| [Tools/Face/verify_face_persistence.py](/generated/source/Tools/Face/verify_face_persistence.py.txt) | 3a6237f09902d745e0ebd5ee487b34bcc1de5f43373161da209407782ce95006 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRFaceBinding.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRFaceBinding.h.txt) | 80fa7376fb1786dc94d5a4443ece08010c806d90f2a822c69910817f7154d36a |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingFace.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingFace.cpp.txt) | 250b8b1564f2b96c5a34bed6df6c9793e6a060e69e4d45c3df7a0419a3952641 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceEditorUI.cpp.txt) | c6145f1d3d572b1f2731d510fb897bd826bf8aee9953b94f5fee63ae31adb244 |
+| [openspec/changes/add-face-specialization/tasks.md](/generated/source/openspec/changes/add-face-specialization/tasks.md.txt) | 515a56e230ec558a0ea198073bc90f0b059bc7df538fb807c136ea566973c9c3 |
 | [Documentation/Eye/EyeParameters.v1.md](/generated/source/Documentation/Eye/EyeParameters.v1.md.txt) | 1f7194e5296c3c1e3d2d950a303a832f82bce3273ee95a84325fb36f38e88daf |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeParameters.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeParameters.cpp.txt) | fa801020c3957a9ea65c6786516900e07030ddb9825ecdbbd920a802373c646e |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeBinding.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeBinding.cpp.txt) | 6dbcc52e59aa5d37a176aab8e5dd7f16e5865c7094c9a81b7b18ccd5cb5b15ab |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeMaterial.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPREyeMaterial.cpp.txt) | f1e87d0115ec978473f6e0dc781c64059ddf7b284d40644af63a8de515c8524f |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingEye.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingEye.cpp.txt) | 9d29e4dd2493cf13b98c4b49ee8d49e787018348ac2c3c03cd037fa688a1cf76 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingEye.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingEye.cpp.txt) | 87332ad7b72947386602885b99a4e14530738f0f813cbf968c886176ba54df66 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeMaterialBuilder.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeMaterialBuilder.cpp.txt) | a41eb895af03de030c00c9516652a9450c410ac30efb175d8e21f2c639b96383 |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp.txt) | 37dce170564a6eb08bb4f7c6cb676157224b051a14a40b3d66b2a331367ed79f |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPREyeEditorUI.cpp.txt) | 1eb46a96f1551d7dec326283dc3479230d206830f9a624875ef9323fdc8993dd |
 | [Tools/Eye/EyeOptics.hlsl](/generated/source/Tools/Eye/EyeOptics.hlsl.txt) | 95ff9b1a18b6dd986be70a0847c0e4a478bc40a6d5f2fe496c4d6fe214cbbd61 |
 | [Tools/Eye/create_eye_appearance.py](/generated/source/Tools/Eye/create_eye_appearance.py.txt) | d46ce245cf6ed53cf26d87ded045520d64dcca5bc24419f385846db8f53f4391 |
 | [Tools/Eye/verify_eye_optics.py](/generated/source/Tools/Eye/verify_eye_optics.py.txt) | 60d49f95baeb723ac0b582a358165f82c5d835112562d12f6fc192678e1312b6 |
@@ -174,14 +263,14 @@ Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonBackend.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonBackend.cpp.txt) | b5a0b131b831f958c0bc29caa19ca432317b3ec397c30e29ea144721eaf11021 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorOptions.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorOptions.h.txt) | ffaaa8a3883461d12da13a3706f20eff3ff6068d8c84f5396f80ae5ddd9b532a |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.h.txt) | 4800a38c99e3e390aa343193ce0a43f9474166312c8e0a765b52281fa653f22a |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.cpp.txt) | 82fe60afb122aefbc83be302660d88c69717ca2c34c4073b42f9f461059f9e04 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRToonEditorUI.cpp.txt) | 965fdd828938c3007d543772a97393382231c800f3afc8722890c0968158460b |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRToonBackendTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRToonBackendTests.cpp.txt) | c9714bd79388b351441aa947563bca1f9cb426a758ff759fc3b72ab737d305e4 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRToonRenderTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRToonRenderTests.cpp.txt) | 143803561715052be3a99f10ef8bff4cbdee32ef82907a9b6cbd99a38e7a4e8f |
 | [Documentation/Surface/SurfaceContract.v1.json](/generated/source/Documentation/Surface/SurfaceContract.v1.json) | 5927f6beae73f1f5f99dcb51a311e0a6c28d3721fb525b5214859dd66c5f8a0c |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRSurfaceRecipe.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRSurfaceRecipe.h.txt) | b8462a130467c6f460c2660f32142f97fdb99a31c871c4c402e8e9f7013d32c6 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRSurfaceRecipe.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRSurfaceRecipe.cpp.txt) | c6a9cc8e599335aa7a20179373926bce57b0f1be5379e7acb16aa9189504cd7e |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRSurfaceComposerTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRSurfaceComposerTests.cpp.txt) | adda3dbfaa32d2da73d885cb2ca6626af4b8a639d787f3f0463fc5c028bd392f |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRSurfaceRenderTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRSurfaceRenderTests.cpp.txt) | c69c541f391544cd3985983a5176c4ffff49faccc557c80893cc7d219e392b90 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRSurfaceRenderTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRSurfaceRenderTests.cpp.txt) | b1de31ba6f595975a5f80cbc601822d7f1abf624ee2d6adef5d4708f0ca493a9 |
 | [Tools/create_surface_master_assets.py](/generated/source/Tools/create_surface_master_assets.py.txt) | bb75289d0581724ffcd6d07eaf0c8da5e00335bd2b7c6d5e0b0c70441fded50d |
 | [Tools/audit_surface_master_assets.py](/generated/source/Tools/audit_surface_master_assets.py.txt) | 0c246ce6be821889f3b16dd3548d7a8639afab227bc1c709117fdd5d7b8cd051 |
 | [Tools/check_surface_validation.py](/generated/source/Tools/check_surface_validation.py.txt) | d9564c411004912c2a267cf42066068b467408596a9d54508a57f56acde70159 |
@@ -191,9 +280,9 @@ Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRRimParameters.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRRimParameters.h.txt) | 3cd8651d209d257651f1c1e5200d739bfb4078da8f7e807821af727c8a2159da |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRRimParameters.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRRimParameters.cpp.txt) | 93fc05aafe2d781cb4c163efc2d1d9819475b76c19389abd69f45fb845c1ea3d |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimContractTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimContractTests.cpp.txt) | 693d08e582f799523a7a51ce70c20d2d3608e595f937274c3fce012960816ae1 |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleBindingComponent.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleBindingComponent.h.txt) | 36725e0ef3e340cdc7c80d82e671af3450ea9f32c0cc54ce7b25f2b703a8ec23 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleBindingComponent.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleBindingComponent.h.txt) | b3ef49ffd7913b9ae8950a828562e1977e18412fa24f368f924e9139f8f3f0fd |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimBindingTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimBindingTests.cpp.txt) | 29c5a95e36810795e5bef578e157620717905ee7e7c74b13759df3c1ac09223b |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimRenderTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimRenderTests.cpp.txt) | 84b37db7ae88575ec7f29365f41e9f3376a382c92674d66bc4618a9f26dab6db |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimRenderTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimRenderTests.cpp.txt) | 201683e094c9498ba6fb15297e20e278f9522a1629333bd655155f2173bc78a5 |
 | [Tools/rim_light_contract.py](/generated/source/Tools/rim_light_contract.py.txt) | 02b1129071b3649c3e9deef375be7a76acf061ba0b33f676832592f761210f0d |
 | [Tools/verify_rim_light_contract.py](/generated/source/Tools/verify_rim_light_contract.py.txt) | 0af2d47101d86a7a71d4d781ab26536010341ef375b695d94ca8130754ee4825 |
 | [Tools/audit_rim_light_contract.py](/generated/source/Tools/audit_rim_light_contract.py.txt) | b4824d2ae793b75d5648a0afa53c7ea71ce03f016c84be01fda5d26d973bbdaa |
@@ -205,8 +294,8 @@ Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlineActorComponent.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlineActorComponent.cpp.txt) | f58a6d19bd69581f0ca7dceddba2205e5b64436c3c89777d064c2e943ea26ba5 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlineComponent.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPROutlineComponent.cpp.txt) | b75428432a5a2d5446d4791ab958f5e87415b49de6929b4076051c8af42ca721 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRSemanticTypes.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRSemanticTypes.h.txt) | 6483b2893a6112d9cfd3fabd4973aa87a04ca7184853eb3fb00792a3aa5e50d1 |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleProfile.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleProfile.h.txt) | 192112f14728834cf7944f418fdd274a169babff4e8dcedd287c35c3d3ceafcf |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleProfile.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleProfile.cpp.txt) | c76913eddcfb74f6093a76541f29aa9d818a4de7fb93378c2a0fe29ce06b7e4d |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleProfile.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRStyleProfile.h.txt) | 81aade8c2073f0cf0f00a5274b126661020e77436a9c86d4207a362805f7c441 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleProfile.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleProfile.cpp.txt) | aabf0517395413c41a198049ccb393fee3c3277458a67da4d20603ef903d66ca |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRStyleProfileTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRStyleProfileTests.cpp.txt) | 198e45275cd6bd493fa4bc6954d4a82719cb2b3346ab7109d7dc33a10dce082a |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimProfileBindingTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/Tests/NPRRimProfileBindingTests.cpp.txt) | 1083b43321c3e22e82ddd09a7b06b76810ddc09c254faa89a8b17f4d1d1bb6fd |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorOptions.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorOptions.h.txt) | e7292904efb4d8e4be8f8bcddf6cb1a99ceab78a994888d990f7abdfc0bbc641 |
@@ -214,16 +303,16 @@ Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.h.txt) | 84b57ec115d49a2b738252403cedc976ba186b04edd4e4f5659d2a253c75ae81 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimMaterialBuilder.cpp.txt) | 49cd7ceb9efb91f670705bd36c653779e31843f8793eff612f68e0688dd3eef2 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimOriginalMaterialTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimOriginalMaterialTests.cpp.txt) | c6069fa428413d5178c2e4c71c5e7b8114191e97afece4861f434305005ae945 |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorUI.cpp.txt) | 674c9f074256f7915cbb91e66e1b3c48082ff3f79eb462b3f69be8f0a24de074 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRRimEditorUI.cpp.txt) | e78a3cef7664616cb4a89277d1cc2ac39e9481a7bcd1c48a6913310bfd9d0305 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRCharacterPreview.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRCharacterPreview.h.txt) | ede245a0151bd1783e0697dbd3a6da7c16c9406a73a73af71a5d70d26037ea8b |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRModulationEditorLibrary.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRModulationEditorLibrary.cpp.txt) | 908456e4c1b3d42355d7e3ac38a1b8107bb66ddc35bb6b2e7ab73f554d317d31 |
-| [Plugins/PrincipledNPR/Source/NPREditor/Public/NPRModulationEditorLibrary.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Public/NPRModulationEditorLibrary.h.txt) | 830f9ed12849b0f82a66cf22c797778f66728b22180bfc143d1419e2bb1ac832 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPRModulationEditorLibrary.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRModulationEditorLibrary.cpp.txt) | dd36d54fd98218dfcb453090808cda14619c476ca114bfc62fb57d3df3149873 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Public/NPRModulationEditorLibrary.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Public/NPRModulationEditorLibrary.h.txt) | acd48b8644af0dcf5374998b87ec963b7bc71b33abfd72006ed0a70558b966f5 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimPreviewRenderTests.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/Tests/NPRRimPreviewRenderTests.cpp.txt) | 04297992750969ed65bb9a4cd9db2ef63611bc3f705fe738d76e2a5d7194c3c9 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.h](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.h.txt) | f2d5378ab22edd7c085ff7be14a96d3b158e6fd22500de28cfefe68f0b6788d2 |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRMaterialProfile.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRMaterialProfile.h.txt) | 4511f38960172db868d685c820f2609297fd4af98663c290b12d8add82e81f8b |
 | [Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRBackendStylePackage.h](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Public/NPRBackendStylePackage.h.txt) | 75d5858d802fa4aa0e89cc7155f393bb6363c5a6811ddadec51a5376fee73da3 |
-| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingComponent.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingComponent.cpp.txt) | 7312dac40e185953d781600e6fe25afc7af84efdecc0d88d83092112364a7827 |
-| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.cpp.txt) | 3e42d83e44888a75df6f52125fd4ece3a3cdd1ebe5459bf0523309ba8b735097 |
+| [Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingComponent.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingComponent.cpp.txt) | 5cff72d38fc5ad57e3281b83b11e366c76a6c1c7564fbc711c7a9cd2316ee2e0 |
+| [Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorUI.cpp.txt) | 99cff4c7bef19a8f3e8e2790d7d188653191f312a56a2bfa82502d3b18e8c562 |
 | [Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorLibrary.cpp](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPROutlineEditorLibrary.cpp.txt) | 191f98e0982b155495ce803c6454bab26f8b7aa8442961f4482c184027a5624f |
 
 ## Surface Backend 输入

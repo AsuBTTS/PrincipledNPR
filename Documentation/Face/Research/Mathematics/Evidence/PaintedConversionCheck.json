@@ -1,0 +1,16 @@
+{
+  "left": {
+    "valid_texels": 228,
+    "nonmonotone_texels": 0
+  },
+  "right": {
+    "valid_texels": 228,
+    "nonmonotone_texels": 1
+  },
+  "test": "synthetic 24x12 binary masks, CPU conversion",
+  "signed_uv_across_boundary": [
+    0.0416666679084301,
+    -0.0416666679084301
+  ],
+  "threshold_example": 0.125
+}

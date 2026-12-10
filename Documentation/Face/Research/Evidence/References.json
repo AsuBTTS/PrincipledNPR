@@ -1,0 +1,245 @@
+{
+  "referencers": {
+    "/Game/EndfieldRender/Character/BP_Render_Show": [
+      "/Game/EndfieldRender/LS_Main",
+      "/Game/EndfieldRender/LS_Show",
+      "/Game/EndfieldRender/Levels/Map_Main",
+      "/Game/NPR/QianyuValidation/L_Qianyu_NPR_Quick"
+    ],
+    "/Game/EndfieldRender/Character/Blueprints/BP_PointLight": [
+      "/Game/EndfieldRender/Levels/Map_Main",
+      "/Game/NPR/QianyuValidation/L_Qianyu_NPR_Quick"
+    ],
+    "/Game/EndfieldRender/Character/Common/Materials/M_Backface_Outline": [
+      "/Game/EndfieldRender/Character/Common/Materials/MI_BF_Outline_Simple"
+    ],
+    "/Game/EndfieldRender/Character/Common/Materials/M_Common_Face": [
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face"
+    ],
+    "/Game/EndfieldRender/Character/Common/Materials/MaterialTools/MPC_Render": [
+      "/Game/EndfieldRender/Character/BP_Render_Show",
+      "/Game/EndfieldRender/Character/Blueprints/BP_PointLight",
+      "/Game/EndfieldRender/Character/Common/Materials/M_Common_Hair",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Hair_Inst"
+    ],
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_face_01_RD": [],
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_cm_M": [
+      "/Game/EndfieldRender/Character/Common/Materials/M_Common_Face",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst1"
+    ],
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_SDF": [],
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_ST": [],
+    "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face": [
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst1",
+      "/Game/EndfieldRender/Character/Qianyu/SKM_Chen"
+    ],
+    "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst": [
+      "/Game/EndfieldRender/Character/Qianyu/SKM_Chen",
+      "/Game/NPR/QianyuValidation/L_Qianyu_NPR_Quick"
+    ],
+    "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst1": [],
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_face_01_D": [
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Eyebrow",
+      "/Game/NPR/Characters/ChenQianyu/Materials/MI_Chen_Slot07_A",
+      "/Game/NPR/Characters/ChenQianyu/Materials/MI_Chen_Slot07_B",
+      "/Game/NPR/Characters/ChenQianyu/Materials/SemiPBRStylized/MI_ChenQianyu_07_Initial"
+    ],
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_Face": [
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Qianyu_Skin_Inst_Inst",
+      "/Game/NPR/Characters/ChenQianyu/Materials/MI_Chen_Slot06_A",
+      "/Game/NPR/Characters/ChenQianyu/Materials/MI_Chen_Slot06_B",
+      "/Game/NPR/Characters/ChenQianyu/Materials/SemiPBRStylized/MI_ChenQianyu_06_Initial"
+    ]
+  },
+  "graph_reads": {
+    "/Game/EndfieldRender/Character/BP_Render_Show.BP_Render_Show:UserConstructionScript": [
+      {
+        "name": "K2Node_CallFunction_0",
+        "class": "K2Node_CallFunction"
+      },
+      {
+        "name": "K2Node_CallFunction_1",
+        "class": "K2Node_CallFunction"
+      },
+      {
+        "name": "K2Node_CallFunction_2",
+        "class": "K2Node_CallFunction"
+      },
+      {
+        "name": "K2Node_CallFunction_3",
+        "class": "K2Node_CallFunction"
+      },
+      {
+        "name": "K2Node_CallMaterialParameterCollectionFunction_0",
+        "class": "K2Node_CallMaterialParameterCollectionFunction"
+      },
+      {
+        "name": "K2Node_ExecutionSequence_0",
+        "class": "K2Node_ExecutionSequence"
+      },
+      {
+        "name": "K2Node_FunctionEntry_0",
+        "class": "K2Node_FunctionEntry"
+      },
+      {
+        "name": "K2Node_MakeStruct_0",
+        "class": "K2Node_MakeStruct"
+      }
+    ],
+    "/Game/EndfieldRender/Character/BP_Render_Show.BP_Render_Show:EventGraph": [
+      {
+        "name": "K2Node_Event_0",
+        "class": "K2Node_Event"
+      },
+      {
+        "name": "K2Node_Event_1",
+        "class": "K2Node_Event"
+      },
+      {
+        "name": "K2Node_Event_2",
+        "class": "K2Node_Event"
+      }
+    ],
+    "/Game/EndfieldRender/Character/Blueprints/BP_PointLight.BP_PointLight:UserConstructionScript": [
+      {
+        "name": "K2Node_CallFunction_0",
+        "class": "K2Node_CallFunction"
+      },
+      {
+        "name": "K2Node_CallFunction_1",
+        "class": "K2Node_CallFunction"
+      },
+      {
+        "name": "K2Node_CallMaterialParameterCollectionFunction_0",
+        "class": "K2Node_CallMaterialParameterCollectionFunction"
+      },
+      {
+        "name": "K2Node_FunctionEntry_0",
+        "class": "K2Node_FunctionEntry"
+      },
+      {
+        "name": "K2Node_MakeStruct_0",
+        "class": "K2Node_MakeStruct"
+      }
+    ],
+    "/Game/EndfieldRender/Character/Blueprints/BP_PointLight.BP_PointLight:EventGraph": [
+      {
+        "name": "K2Node_Event_0",
+        "class": "K2Node_Event"
+      },
+      {
+        "name": "K2Node_Event_1",
+        "class": "K2Node_Event"
+      },
+      {
+        "name": "K2Node_Event_2",
+        "class": "K2Node_Event"
+      }
+    ]
+  },
+  "dependencies": {
+    "/Game/EndfieldRender/Character/BP_Render_Show": [
+      "/Game/EndfieldRender/Character/Common/Materials/MaterialTools/MPC_Render",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_BFO_None",
+      "/Game/EndfieldRender/Character/Qianyu/SKM_Chen",
+      "/Game/EndfieldRender/Character/Qianyu/SKM_Chen_OutLine",
+      "/Game/EndfieldRender/Character/Qianyu/SKM_Qianyu_Anim"
+    ],
+    "/Game/EndfieldRender/Character/Blueprints/BP_PointLight": [
+      "/Engine/EditorResources/LightIcons/S_LightPointMove",
+      "/Game/EndfieldRender/Character/Common/Materials/MaterialTools/MPC_Render"
+    ],
+    "/Game/EndfieldRender/Character/Common/Materials/M_Backface_Outline": [
+      "/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped",
+      "/InterchangeAssets/gltf/Textures/T_White_Linear"
+    ],
+    "/Game/EndfieldRender/Character/Common/Materials/M_Common_Face": [
+      "/Engine/Functions/Engine_MaterialFunctions01/Texturing/FlattenNormal",
+      "/Engine/Functions/Engine_MaterialFunctions02/Utility/BlendAngleCorrectedNormals",
+      "/Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components",
+      "/Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat3Components",
+      "/Engine/Functions/Engine_MaterialFunctions02/Utility/MakeFloat3",
+      "/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Color_Blend",
+      "/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_MaskRemapped",
+      "/Game/EndfieldRender/Character/Common/Materials/MaterialFunction/MF_Tonemap",
+      "/Game/EndfieldRender/Character/Common/Materials/MaterialLayers/ML_None",
+      "/Game/EndfieldRender/Character/Common/Materials/SP_Common_Skin",
+      "/Game/EndfieldRender/Character/Common/Tex/MatCap/hair_s",
+      "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_cm_M",
+      "/InterchangeAssets/gltf/Textures/T_White_Linear"
+    ],
+    "/Game/EndfieldRender/Character/Common/Materials/MaterialTools/MPC_Render": [],
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_face_01_RD": [
+      "/Script/InterchangeEngine"
+    ],
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_cm_M": [
+      "/Script/InterchangeEngine"
+    ],
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_SDF": [
+      "/Script/InterchangeEngine"
+    ],
+    "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_ST": [
+      "/Script/InterchangeEngine"
+    ],
+    "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face": [
+      "/Game/EndfieldRender/Character/Common/Materials/M_Common_Face",
+      "/Game/EndfieldRender/Character/Common/Materials/SP_Common_Skin",
+      "/Game/EndfieldRender/Character/Common/Tex/MatCap/hair_s00",
+      "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_cm_M",
+      "/Game/EndfieldRender/Character/Qianyu/Tex/T_Face",
+      "/InterchangeAssets/gltf/Textures/T_White_Linear"
+    ],
+    "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst": [
+      "/Game/EndfieldRender/Character/Common/Materials/SP_Common_Skin",
+      "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_cm_M",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face",
+      "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_body_01_D",
+      "/InterchangeAssets/gltf/Textures/T_White_Linear"
+    ],
+    "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst1": [
+      "/Game/EndfieldRender/Character/Common/Materials/SP_Common_Skin",
+      "/Game/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_cm_M",
+      "/Game/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face",
+      "/InterchangeAssets/gltf/Textures/T_White_Linear"
+    ],
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_face_01_D": [
+      "/Script/InterchangeEngine"
+    ],
+    "/Game/EndfieldRender/Character/Qianyu/Tex/T_Face": [
+      "/Script/InterchangeEngine"
+    ]
+  },
+  "sha256": {
+    "Content/EndfieldRender/Character/BP_Render_Show.uasset": "b812329264fd1047f2e85018483881eb1cfb7c5cd6fec23caaa4566adc5ec187",
+    "Content/EndfieldRender/Character/Blueprints/BP_PointLight.uasset": "6867c9fd0c2351863d6e253c810f073c86f9da20fca707bdc82c995fdbb4d00c",
+    "Content/EndfieldRender/Character/Common/Materials/M_Backface_Outline.uasset": "f611b2f554ebd410d9d74819815035ba2b2298ba1561ce5ef1376e9c43ab6ec7",
+    "Content/EndfieldRender/Character/Common/Materials/M_Common_Face.uasset": "4a2c9af686ce095079a8fb8603b57b766d2554281bdae4aa6479074a819d6426",
+    "Content/EndfieldRender/Character/Common/Materials/MaterialTools/MPC_Render.uasset": "0c1b7778c9f5cd19a415cfa3e99116c47efaca20d029331f84ce07037a5cc9ec",
+    "Content/EndfieldRender/Character/Common/Tex/T_actor_common_face_01_RD.uasset": "cd7a28626f290a33ec4cdb73c6b5ef0309d845e5908f52acadad72564f810757",
+    "Content/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_cm_M.uasset": "3cdf638356c6cf5e043880c3df5eb1f9466d92637dcb24a1b92e82fdb5a6e207",
+    "Content/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_SDF.uasset": "13d4e2c4eb582de654773ec387ab9ab1f3a3e401826224834e1ddcf314577ba9",
+    "Content/EndfieldRender/Character/Common/Tex/T_actor_common_female_face_01_ST.uasset": "55b6ae5fd6d3df18aac1cf2e7df76b5b6a315f780e6aa3ea6ed8a13d14457abc",
+    "Content/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face.uasset": "1469179fd9c1745cbd50ecf15ea64580ddab93da7fa2ddc642ad994db5fd0822",
+    "Content/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst.uasset": "465379b7a2b7d7097c7b096fcff815c3ba511b7161b6a0af23e633eefbbd611d",
+    "Content/EndfieldRender/Character/Qianyu/Materials/MI_Chen_Face_Inst1.uasset": "04a99da85028d16805567fe9426b54e2d883314dd0fe9ae2e521c340b5bf2773",
+    "Content/EndfieldRender/Character/Qianyu/Tex/T_actor_chen_face_01_D.uasset": "4bf69d193129cb2bbdd2fc8faa7efbba77477cd6ee79e75321a58629f634cf00",
+    "Content/EndfieldRender/Character/Qianyu/Tex/T_Face.uasset": "27b2b9c002fb3c1f3341481920d78d192a4776c1f333c007df9c45e5523f01bb"
+  },
+  "mpc_vector_names": [
+    "PointLight_Location",
+    "CharacterLoaction"
+  ],
+  "profile": {
+    "enable_burley": "True",
+    "mean_free_path_distance": "0.10000000149011612",
+    "mean_free_path_color": "<Struct 'LinearColor' (0x000001B0EC3A4340) {r: 1.000000, g: 0.783868, b: 0.891310, a: 1.000000}>",
+    "world_unit_scale": "0.10000000149011612",
+    "surface_albedo": "<Struct 'LinearColor' (0x000001B0EC3A4330) {r: 0.910580, g: 0.338275, b: 0.271800, a: 1.000000}>",
+    "scatter_radius": "1.2000000476837158"
+  }
+}

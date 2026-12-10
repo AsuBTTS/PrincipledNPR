@@ -57,6 +57,10 @@ TArray<FNPRMeshEffectInfo> UNPRModulationEditorLibrary::GetMeshEffects(AActor* A
                         if (MID->GetScalarParameterValue(FHashedMaterialParameterInfo(NPRMatCapContract::Weight), Weight))
                             Add(TEXT("MatCap"), TEXT("NonPostProcess"), FString::Printf(TEXT("MatCap（权重 %.3g）"), Weight));
                     }
+                    if (Binding->FindFace(Mesh, Slot))
+                    {
+                        Add(TEXT("Face"), TEXT("NonPostProcess"), TEXT("Face / 面部特化"));
+                    }
                     if (Binding->FindEye(Mesh, Slot))
                     {
                         const FName EyeEnabled = NPREyeMaterial::Parameter(NPREyeMaterial::ESide::Primary, TEXT("Enabled"));
@@ -142,5 +146,45 @@ UNPRStyleBindingComponent* UNPRModulationEditorLibrary::InstallEyeBinding(const 
         Binding->RegisterComponent();
     }
     Owner->MarkPackageDirty();
+    return Binding;
+}
+
+UNPRStyleBindingComponent* UNPRModulationEditorLibrary::InstallFaceBinding(const FNPRFaceSlot& Settings, FString& OutError)
+{
+    UMeshComponent* Mesh = Settings.Mesh;
+    AActor* Actor = IsValid(Mesh) ? Mesh->GetOwner() : nullptr;
+    if (!IsValid(Actor) || !Actor->GetWorld() || Actor->GetWorld()->WorldType != EWorldType::Editor)
+    {
+        OutError = TEXT("请选择关卡中的 Face 网格。");
+        return nullptr;
+    }
+
+    UNPRStyleBindingComponent* Binding = nullptr;
+    for (auto* Candidate : TInlineComponentArray<UNPRStyleBindingComponent*>(Actor))
+    {
+        if (Candidate->FindFace(Mesh, Settings.Slot) || Candidate->GetOwnedMaterial(Mesh, Settings.Slot))
+        {
+            Binding = Candidate;
+            break;
+        }
+        if (!Binding) Binding = Candidate;
+    }
+
+    Actor->Modify();
+    Mesh->Modify();
+    const bool bNew = !Binding;
+    if (bNew)
+    {
+        Binding = NewObject<UNPRStyleBindingComponent>(Actor, NAME_None, RF_Transactional);
+        Actor->AddInstanceComponent(Binding);
+        Binding->RegisterComponent();
+    }
+    Binding->Modify();
+    if (!Binding->ConfigureFace(Settings, OutError))
+    {
+        if (bNew) Binding->DestroyComponent();
+        return nullptr;
+    }
+    Actor->MarkPackageDirty();
     return Binding;
 }

@@ -1,0 +1,156 @@
+{
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "material_function": "/PrincipledNPR/Face/MF_NPRFaceShadow.MF_NPRFaceShadow",
+  "samples": [
+    {
+      "single_weight": 0.0,
+      "multi_weight": 0.0,
+      "expected": 0.125,
+      "measured": 0.125
+    },
+    {
+      "single_weight": 0.0,
+      "multi_weight": 0.25,
+      "expected": 0.3125,
+      "measured": 0.3125
+    },
+    {
+      "single_weight": 0.0,
+      "multi_weight": 0.5,
+      "expected": 0.5,
+      "measured": 0.5
+    },
+    {
+      "single_weight": 0.0,
+      "multi_weight": 0.75,
+      "expected": 0.6875,
+      "measured": 0.6875
+    },
+    {
+      "single_weight": 0.0,
+      "multi_weight": 1.0,
+      "expected": 0.875,
+      "measured": 0.875
+    },
+    {
+      "single_weight": 0.25,
+      "multi_weight": 0.0,
+      "expected": 0.25,
+      "measured": 0.25
+    },
+    {
+      "single_weight": 0.25,
+      "multi_weight": 0.25,
+      "expected": 0.40625,
+      "measured": 0.40625
+    },
+    {
+      "single_weight": 0.25,
+      "multi_weight": 0.5,
+      "expected": 0.5625,
+      "measured": 0.5625
+    },
+    {
+      "single_weight": 0.25,
+      "multi_weight": 0.75,
+      "expected": 0.71875,
+      "measured": 0.71875
+    },
+    {
+      "single_weight": 0.25,
+      "multi_weight": 1.0,
+      "expected": 0.875,
+      "measured": 0.875
+    },
+    {
+      "single_weight": 0.5,
+      "multi_weight": 0.0,
+      "expected": 0.375,
+      "measured": 0.375
+    },
+    {
+      "single_weight": 0.5,
+      "multi_weight": 0.25,
+      "expected": 0.5,
+      "measured": 0.5
+    },
+    {
+      "single_weight": 0.5,
+      "multi_weight": 0.5,
+      "expected": 0.625,
+      "measured": 0.625
+    },
+    {
+      "single_weight": 0.5,
+      "multi_weight": 0.75,
+      "expected": 0.75,
+      "measured": 0.75
+    },
+    {
+      "single_weight": 0.5,
+      "multi_weight": 1.0,
+      "expected": 0.875,
+      "measured": 0.875
+    },
+    {
+      "single_weight": 0.75,
+      "multi_weight": 0.0,
+      "expected": 0.5,
+      "measured": 0.5
+    },
+    {
+      "single_weight": 0.75,
+      "multi_weight": 0.25,
+      "expected": 0.59375,
+      "measured": 0.59375
+    },
+    {
+      "single_weight": 0.75,
+      "multi_weight": 0.5,
+      "expected": 0.6875,
+      "measured": 0.6875
+    },
+    {
+      "single_weight": 0.75,
+      "multi_weight": 0.75,
+      "expected": 0.78125,
+      "measured": 0.78125
+    },
+    {
+      "single_weight": 0.75,
+      "multi_weight": 1.0,
+      "expected": 0.875,
+      "measured": 0.875
+    },
+    {
+      "single_weight": 1.0,
+      "multi_weight": 0.0,
+      "expected": 0.625,
+      "measured": 0.625
+    },
+    {
+      "single_weight": 1.0,
+      "multi_weight": 0.25,
+      "expected": 0.6875,
+      "measured": 0.6875
+    },
+    {
+      "single_weight": 1.0,
+      "multi_weight": 0.5,
+      "expected": 0.75,
+      "measured": 0.75
+    },
+    {
+      "single_weight": 1.0,
+      "multi_weight": 0.75,
+      "expected": 0.8125,
+      "measured": 0.8125
+    },
+    {
+      "single_weight": 1.0,
+      "multi_weight": 1.0,
+      "expected": 0.875,
+      "measured": 0.875
+    }
+  ]
+}

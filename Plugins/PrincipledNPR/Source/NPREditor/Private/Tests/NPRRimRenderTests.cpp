@@ -161,7 +161,7 @@ bool FNPRRimRenderBindingTest::RunTest(const FString& Arguments)
     Fixture->Original = Sphere->GetStaticMaterials()[0].MaterialInterface;
     Fixture->Capture = Capture;
     Fixture->Target = Target;
-    Fixture->Directory = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir()/TEXT("Documentation/RimLight/BindingValidation"));
+    Fixture->Directory = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Automation/RimBindingValidation"));
     IFileManager::Get().MakeDirectory(*Fixture->Directory, true);
     FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared<FRimCaptureFrames>(this, Fixture));
     return true;

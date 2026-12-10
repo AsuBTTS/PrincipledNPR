@@ -1,0 +1,11 @@
+{
+  "state": "passed",
+  "isolated_roles": 2,
+  "slots_checked": [
+    11,
+    26
+  ],
+  "explicit_zero_restores_original": true,
+  "reset_restores_inherited_weight": true,
+  "missing_atlas_restores_original": true
+}

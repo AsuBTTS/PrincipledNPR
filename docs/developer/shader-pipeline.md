@@ -1,5 +1,13 @@
 # 渲染管线
 
+## Face 三路阴影合成
+
+`Tools/Face/build_face_shadow_function.py` 构造 `MF_NPRFaceShadow`。我们用原生 Lerp 节点按基础法线、Single-SDF、Multi-SDF 的顺序混合统一明暗权重，方便在主材质复用。验证材质接 `Substrate Unlit BSDF → Front Material`，把单个明暗权重读回成线性数值。`MF_NPRFaceSDFResponse` 用节点计算 Single 的左右明暗，以及 Multi 的方向和姿态距离插值，再调用 `MF_NPRFaceShadow`。两份函数都随材质图执行。自动烘焙属于编辑器，生成的有符号纹理数组由 Runtime 数据资产描述。[Face 算法与验证范围](../features/face.md)
+
+### Face 主材质
+
+`UNPRStyleBindingComponent` 解析 Style Profile 和本槽覆盖，写入方向、角键和分支参数。Face 主材质用 UE 原生节点做 UV 变换、纹理采样、权重插值和 BSDF 输出。我们只把需要成组维护的法线投影、漫反射和镜面计算放到 `FaceNormal.hlsl` 和 `FaceLighting.hlsl`。生成器把两段代码放入材质 Custom 节点，和其他节点一起执行。三份主材质分别连接 Substrate Unlit、Slab Diffusion 和带 Burley Profile 的 Slab。[源码与验证](../features/face.md)
+
 ## MatCap
 
 `NPREditor/Private/NPRMatCapGraph.cpp` 从普通表面或直接连接的 Substrate BSDF 取得法线，转到相机空间后调用插件资产 `MF_MatCap`。复用函数使用 UE 原生节点计算 UV、纹理采样、颜色与混合。`NPRMatCapMaterialBuilder` 把函数的 `Contribution` 输出加到传统或兼容 Substrate 根节点的 Emissive，也可将 `BlendedColor` 接到兼容表面的颜色输入。着色运行在 Surface 材质内，`NPRRuntime` 加载并校验每槽的材质与持久化参数，同时支持从 Style Profile 重新应用风格。[函数接口与 GPU 验证](../features/matcap-material-function.md)

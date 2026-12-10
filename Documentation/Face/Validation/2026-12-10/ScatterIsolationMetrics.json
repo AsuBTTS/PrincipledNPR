@@ -1,0 +1,20 @@
+{
+  "Native_30": {
+    "Off_OffRepeat": 0.036,
+    "Disabled_OffRepeat": 0.037,
+    "Enabled_Off": 24.4778,
+    "SpecOff_Off": 13.6044,
+    "SpecOn_Enabled": 18.501,
+    "Clear_Enabled": 17.2247,
+    "spec_delta_pearson": 0.7539
+  },
+  "Burley_30": {
+    "Off_OffRepeat": 0.0324,
+    "Disabled_OffRepeat": 0.0322,
+    "Enabled_Off": 16.717,
+    "SpecOff_Off": 13.6145,
+    "SpecOn_Enabled": 16.661,
+    "Clear_Enabled": 16.4971,
+    "spec_delta_pearson": 0.8064
+  }
+}
