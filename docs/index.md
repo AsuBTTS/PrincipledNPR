@@ -4,7 +4,7 @@ aside: false
 hero:
   name: Principled NPR
   text: 用看得见的效果，调整角色风格
-  tagline: 我们正在为泛二次元角色制作一套 UE5 材质渲染编辑工具。我们希望先按画面想要的变化调整明暗、反光和轮廓，再由系统处理底层渲染参数。
+  tagline: 从脸上的明暗、头发的光泽到角色的轮廓，在 Unreal Engine 中为角色寻找属于自己的风格。
   image:
     src: /images/miku-hero.png
     alt: 青绿色调的初音未来插画，手边托着一颗青绿色光球
@@ -14,22 +14,23 @@ hero:
       link: /guide/overview
 ---
 
-## 从左侧目录开始
+## 项目介绍
 
-我们把文档按用途放在左侧分组里。第一次打开工程，可以先读[系统介绍](./guide/introduction.md)、[安装与环境](./guide/installation.md)和[总体介绍](./guide/overview.md)；需要调整描边、明暗或反光时，可以在“通用”找对应功能；面部、眼睛和头发的独立编辑流程放在“特化”。Face 的使用说明和验收图集从同一组进入。想了解插件实现，可以继续看“开发者”。点击分组标题可以展开或收起，点击页面名称即可跳转。
+选中角色和想调整的材质槽，在预览中试一试。改变明暗的交界，让眼睛多一层深度，或给头发换一种高光。满意后把设置应用到角色，也可以保存为风格，留给下一个角色继续用。
 
-## 我们做到哪一步了
+第一次使用可以从[系统介绍](./guide/introduction.md)和[安装与环境](./guide/installation.md)开始。[总体介绍](./guide/overview.md)会带你认识各个入口和保存方式。
 
-我们已经接通 Outline 的主要使用流程，可以对整角色和局部区域调整描边，并提供左右对比预览、预设保存和图片导出。[统一效果工作区](./guides/npr-workspace.md) 集中显示各 Mesh 和材质槽上的效果，可预览和保存 Rim、Toon 与 [MatCap](./features/matcap.md)。[Surface Master](./features/surface-material.md) 保留基础颜色、法线和自发光。各项功能的验证范围列在 [实现状态](./reference/status.md)。
+## 通用与特化
 
-[查看所有功能实拍图集](./features/gallery.md) · [查看实现状态与验证记录](./reference/status.md) · [查看更新记录](./changelog.md)
+**通用效果**适合角色的不同部位。[描边](./outline/outline_introduction.md)勾勒轮廓，[Toon Light](./features/toon-shading.md)调整明暗与色阶，[Rim Light](./rim/rim_light_introduction.md)点亮边缘，[MatCap](./features/matcap.md)添加材质光泽。基础颜色、法线和自发光由[表面材质](./features/surface-material.md)提供。
 
-## 五份当前说明
+**特化效果**为角色部位准备了更细的控制。[Face](./features/face.md)调整面部法线、灯向阴影和皮肤响应，[Eye](./features/eye.md)塑造眼内层次，[Hair](./features/hair.md)提供多种发丝高光、颜色和透射方法。
 
-- [项目架构设计](./architecture/项目架构设计.md)：先理解系统怎样分工。
-- [项目开发说明与约束](./developer/项目开发说明与约束.md)：开发前核对各模块要求。
-- [NPR调制插件使用说明](./guides/NPR调制插件使用说明.md)：按当前界面操作。
-- [outline_introduction](./outline/outline_introduction.md)：描边算法、引擎公式与使用。
-- [rim_light_introduction](./rim/rim_light_introduction.md)：角度 Rim 算法、节点公式与使用。
+每个功能页都从效果和选择开始，再介绍原理、参数和操作。想先看看画面，可以打开[功能实拍图集](./features/gallery.md)。
 
-旧说明的合并和迁移位置见[历史归档索引](./reference/legacy.md)。
+## Principled 参数
+
+我们把常用的美术控制组织成参数，再映射到材质和渲染实现。这样可以直接调节影边、光泽和颜色，也能在需要时深入查看背后的计算。[Principled 参数](./principled/overview.md)介绍设计和映射，[开发者文档](./architecture/项目架构设计.md)介绍模块如何协作。
+
+功能仍在持续开发。各功能的实现和验证范围见[实现状态](./reference/status.md)。
+

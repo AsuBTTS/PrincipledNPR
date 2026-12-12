@@ -1,11 +1,41 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import katex from 'katex'
 const docsBase = process.env.DOCS_BASE || '/'
 const docsBasePath = docsBase.endsWith('/') ? docsBase : `${docsBase}/`
 const section = (text: string, items: [string, string][]) => ({ text, collapsed: !['开始使用', '通用', '特化'].includes(text), items: items.map(([text, link]) => ({ text, link })) })
 export default withMermaid(defineConfig({
   lang: 'zh-CN', title: 'Principled NPR', description: '面向泛二次元角色的风格化材质渲染编辑系统',
   base: docsBasePath, lastUpdated: true,
+  markdown: {
+    config(md) {
+      md.inline.ruler.before('escape', 'inline-math', (state, silent) => {
+        if (state.src.slice(state.pos, state.pos + 2) !== '\\(') return false
+        const end = state.src.indexOf('\\)', state.pos + 2)
+        if (end < 0) return false
+        if (!silent) {
+          const token = state.push('inline_math', 'span', 0)
+          token.content = state.src.slice(state.pos + 2, end)
+        }
+        state.pos = end + 2
+        return true
+      })
+      md.renderer.rules.inline_math = (tokens, index) => katex.renderToString(tokens[index].content, { throwOnError: true })
+      md.block.ruler.before('fence', 'display-math', (state, start, end, silent) => {
+        const line = state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]).trim()
+        if (line !== '$$') return false
+        let next = start + 1
+        while (next < end && state.src.slice(state.bMarks[next] + state.tShift[next], state.eMarks[next]).trim() !== '$$') next++
+        if (next === end) return false
+        if (silent) return true
+        const token = state.push('display_math', 'div', 0)
+        token.content = state.getLines(start + 1, next, state.tShift[start], false)
+        state.line = next + 1
+        return true
+      })
+      md.renderer.rules.display_math = (tokens, index) => katex.renderToString(tokens[index].content, { displayMode: true, throwOnError: true })
+    }
+  },
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${docsBasePath}npr-mark.svg` }]],
   mermaid: {
     securityLevel: 'strict', startOnLoad: false, theme: 'base',
