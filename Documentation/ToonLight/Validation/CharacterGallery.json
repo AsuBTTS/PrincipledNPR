@@ -1,0 +1,121 @@
+{
+  "asset": "/Game/EndfieldRender/Character/Qianyu/SKM_Chen",
+  "slot": 2,
+  "engine": "UE 5.8.3",
+  "base_commit": "026cc34",
+  "automation": "NPR.Docs.CharacterGallery",
+  "capture_size": [
+    640,
+    480
+  ],
+  "cases": [
+    {
+      "angle_deg": 30,
+      "case": "CenterLow",
+      "values": [
+        -0.28,
+        0.08
+      ],
+      "source_sha256": "b43ccb7afaf5a9a3cc2a4231f740a3271f40eb7a8180097504d7aa45050b3b03"
+    },
+    {
+      "angle_deg": 30,
+      "case": "CenterMid",
+      "values": [
+        0,
+        0.08
+      ],
+      "source_sha256": "fce2f6a40b3c338289af0cd2ae93a135538e9957f8b7271db84ee19c5dd7ec2e"
+    },
+    {
+      "angle_deg": 30,
+      "case": "CenterHigh",
+      "values": [
+        0.28,
+        0.08
+      ],
+      "source_sha256": "b08480269c39111d6f648fbbb85c22b1fa1b7e25e1175a488b77d1ea4979362f"
+    },
+    {
+      "angle_deg": 45,
+      "case": "CenterLow",
+      "values": [
+        -0.28,
+        0.08
+      ],
+      "source_sha256": "5550ce14f69b60db4dc7bf32e3b113f372bac65241293e7a18a4fb5a9ac38893"
+    },
+    {
+      "angle_deg": 45,
+      "case": "CenterMid",
+      "values": [
+        0,
+        0.08
+      ],
+      "source_sha256": "a65df302033cdfc4ed2e7d1c9cc7b56572666e18348baa185833aa2c65b49e66"
+    },
+    {
+      "angle_deg": 45,
+      "case": "CenterHigh",
+      "values": [
+        0.28,
+        0.08
+      ],
+      "source_sha256": "fbacbd57335d3a32f00ab7288c82521a4def109f77b2900f448bfc9cca2919c2"
+    },
+    {
+      "angle_deg": 30,
+      "case": "EdgeHard",
+      "values": [
+        0,
+        0.015
+      ],
+      "source_sha256": "a5f1daa5c88ad821527338d0fdcf3d666a9648c9c3f9a3823c4254dcba504398"
+    },
+    {
+      "angle_deg": 30,
+      "case": "CenterMid",
+      "values": [
+        0,
+        0.08
+      ],
+      "source_sha256": "fce2f6a40b3c338289af0cd2ae93a135538e9957f8b7271db84ee19c5dd7ec2e"
+    },
+    {
+      "angle_deg": 30,
+      "case": "EdgeSoft",
+      "values": [
+        0,
+        0.24
+      ],
+      "source_sha256": "ed64f5046d8056d6b91a257362f2a937f9bd151ff9bf1607df70442d4611ee2b"
+    },
+    {
+      "angle_deg": 45,
+      "case": "EdgeHard",
+      "values": [
+        0,
+        0.015
+      ],
+      "source_sha256": "831c0abd3f5d5660624297a2875fd4793870d05f18ac799934c760de31b4b7ea"
+    },
+    {
+      "angle_deg": 45,
+      "case": "CenterMid",
+      "values": [
+        0,
+        0.08
+      ],
+      "source_sha256": "a65df302033cdfc4ed2e7d1c9cc7b56572666e18348baa185833aa2c65b49e66"
+    },
+    {
+      "angle_deg": 45,
+      "case": "EdgeSoft",
+      "values": [
+        0,
+        0.24
+      ],
+      "source_sha256": "f27bac987e164b6cb2e5de4823b0689f8318e5c68508517d1c6c0abddf2fd593"
+    }
+  ]
+}

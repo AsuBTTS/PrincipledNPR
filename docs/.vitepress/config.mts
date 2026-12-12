@@ -43,6 +43,7 @@ export default withMermaid(defineConfig({
           ]), link: '/features/hair' }
         ]
       },
+      { text: '功能实拍图集', link: '/features/gallery' },
       { text: '统一效果工作区', link: '/guides/npr-workspace' },
       section('开发者', [['项目架构设计','/architecture/项目架构设计'],['项目开发说明与约束','/developer/项目开发说明与约束'],['渲染管线','/developer/shader-pipeline'],['参数契约与校验','/developer/parameter-schema'],['文档写作原则','/developer/文档写作原则']]),
       section('参考资料', [['lilToon 源码对照','/reference/liltoon-comparison'],['既有技术资料','/reference/legacy'],['实现状态与证据','/reference/status'],['Toon Light 验证','/reference/toon-validation'],['MatCap 验证','/reference/matcap-validation'],['Eye GPU 原型验证','/reference/eye-optics'],['Eye 关卡实测','/reference/eye-demo'],['文档开发','/reference/documentation']])

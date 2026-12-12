@@ -95,7 +95,7 @@ Screen 的区域宽度还要换成当前内部渲染分辨率的采样半径：
 
 每个角度各拍两行。屏幕空间依次用 1、3、6 px，反向壳依次用 0.2、0.6、1.2 cm。每行只调宽度，使用陈千语的原材质、相同机位和描边颜色。描边只给支持的区域生成辅助轮廓，刘海、发影、眉和眼影继续使用原材质。较宽的反向壳在脸部交界处会露出额外线条。厘米是模型外扩量，像素是屏幕采样半径，两行各自用来观察宽度增加的效果。
 
-![固定球体和机位下的描边宽度矩阵](/generated/source/Documentation/Outline/Guide/OutlineWidthMatrix.png)
+![陈千语 30° 与 45° 侧视描边宽度矩阵](/generated/source/Documentation/Outline/Guide/OutlineWidthMatrix.png)
 
 来源：UE 5.8.3，Win64、DX12 SM6，Scene Capture。脚本 `Tools/verify_outline_width_gallery.py` 保存原始帧。[参数、哈希和像素统计](/generated/source/Documentation/Outline/Guide/OutlineWidthMatrix.json)
 

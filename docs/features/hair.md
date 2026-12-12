@@ -15,6 +15,8 @@
 
 ![Hair 共享参数与渲染路径](/images/parameters/hair.svg)
 
+各方法页都有实拍对照：[Texture](hair-texture.md)、[Kajiya–Kay](hair-kajiya-kay.md) 和 [Marschner](hair-marschner.md) 可看陈千语的原发束与应用后效果，[Yan Fur](hair-yan-fur.md) 可看短毛网格开关髓质散射，[颜色、透射与覆盖](hair-integration.md) 可看刘海覆盖和发影开关。
+
 ## 2. Hair Texture
 
 ### 2.1 原理

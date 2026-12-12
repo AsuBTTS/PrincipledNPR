@@ -130,6 +130,16 @@ Surface 最终自发光 = 原有自发光 + Rim 贡献 + 其他附加贡献
 
 来源：2026-10-22，UE 5.8.3 / DX12 SM6，512 × 512 受控球体的真实渲染导出，不是窗口截图，也不代表角色和阴影已全面验收。
 
+### 原表面叠加实拍
+
+同一 Toon 表面依次使用原材质、Rim 归零、绿色 Rim，以及更高的 Rim 强度。看亮边变化时，可同时比较中心色阶是否保留。
+
+| 原材质 | Rim 归零 | 绿色 Rim | 提高强度 |
+| --- | --- | --- | --- |
+| ![原 Toon 表面](/generated/source/Documentation/RimLight/OriginalSurface-2026-10-26/Toon/Original.png) | ![保留原表面的 Rim 归零](/generated/source/Documentation/RimLight/OriginalSurface-2026-10-26/Toon/Off.png) | ![绿色 Rim](/generated/source/Documentation/RimLight/OriginalSurface-2026-10-26/Toon/Green1.png) | ![较强绿色 Rim](/generated/source/Documentation/RimLight/OriginalSurface-2026-10-26/Toon/Green2.png) |
+
+[原表面实拍记录](/generated/source/Documentation/RimLight/OriginalSurface-2026-10-26.md.txt)
+
 ## 3. 使用：在对应材质槽启用 Rim
 
 1. 在关卡中选中角色，打开 **通用 → Rim 边缘光**，点击 **读取选中角色**。

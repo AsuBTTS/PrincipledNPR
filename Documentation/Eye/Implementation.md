@@ -55,6 +55,14 @@ Eye 可以改变眼睛内部的层次。虹膜与瞳孔共享内层位置，角�
 2. 打开 Eye 面板，选槽 8，指定 `SP_NPREyeChen` 风格。它直接读取原来的 `T_actor_chen_iris_01_D`，使用烘焙瞳孔，并把 `T_Eye.G` 作为高度输入。
 3. 根据试验关卡中角色朝向设置眼轴。参考场景正视相机从世界 +Y 观察，绑定轴应换算到组件或眼骨局部。用相同机位检查 POM、Flat 和保留原材质时的瞳孔及亮斑。先调整深度和图集范围，再校准明暗。
 
+## 角色实拍图集
+
+陈千语样例在 −40°、0° 和 +40° 对比原材质、Flat、Parallax、Refracted 和 POM。每个角度保留原眼影和头发，观察虹膜相对外层光斑的位移。
+
+![陈千语 Eye 多视角和五种设置](Validation/Character/ReferenceReuse.png)
+
+[角色读回](Validation/Character/CharacterReadback.json) · [五种后端与实体分层验证](Validation/Demo.md)
+
 ## 实现入口
 
 NPREyeParameters 声明语义，NPREyeBinding 保存角色数据，NPREyeMaterial 将语义写入实际 MID 参数。UNPRStyleBindingComponent 负责目标槽位和恢复。编辑器共享角色预览，用 NPREyeMaterialBuilder 派生兼容源图。MF_NPREyeAppearance 计算着色与合成；MF_NPREyeOptics 负责求交与高度迭代。它们在常规表面材质像素阶段执行。

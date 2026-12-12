@@ -14,6 +14,14 @@
 
 统一颜色控制为**规划中**。Surface 的 `NPR_BaseColorTexture × NPR_BaseColor` 已在静态球体上验证，与 Rim 同槽组合时 BaseColor 缓冲保持不变，真实图像见 [Surface](./surface-material.md)。角色原材质可以继续使用；统一换色 UI 与角色转换尚未接入，Outline 的颜色只控制描边。
 
+## 角色实拍
+
+陈千语 30°、45° 侧视。我们在服装槽用 Surface 材质读取同一张原服装贴图，再分别给出中性、暖色和冷色的线性 RGB 倍率。每组光位、机位和其他材质槽保持一致。
+
+![陈千语服装基础颜色倍率的两视角图集](/generated/source/Documentation/Surface/Validation/BaseColorGallery.png)
+
+[输入、角度和原始帧哈希](/generated/source/Documentation/Surface/Validation/BaseColorGallery.json)
+
 ## 参数说明
 
 | 输入 | 类型 | 默认值 / 范围 | 当前用途 |

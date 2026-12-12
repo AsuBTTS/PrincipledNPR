@@ -1,0 +1,73 @@
+{
+  "asset": "/Game/EndfieldRender/Character/Qianyu/SKM_Chen",
+  "slot": 2,
+  "engine": "UE 5.8.3",
+  "base_commit": "026cc34",
+  "automation": "NPR.Docs.CharacterGallery",
+  "capture_size": [
+    640,
+    480
+  ],
+  "cases": [
+    {
+      "angle_deg": 30,
+      "case": "Neutral",
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "source_sha256": "0a661f02c7f7fa5445868d44a6ba9fca0c619a27f0f5aead0a0b67b3e6f72cbf"
+    },
+    {
+      "angle_deg": 30,
+      "case": "Warm",
+      "values": [
+        1,
+        0.48,
+        0.32
+      ],
+      "source_sha256": "3dadd74d02542cd55bda85b8f99c3d192b1b90dc47217ddfbf13bc9e17ff026d"
+    },
+    {
+      "angle_deg": 30,
+      "case": "Cool",
+      "values": [
+        0.37,
+        0.68,
+        1
+      ],
+      "source_sha256": "fcffc03d86660591553851e814fd00bd48f411d5ab7d0910c7a6f9ec844f729c"
+    },
+    {
+      "angle_deg": 45,
+      "case": "Neutral",
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "source_sha256": "a7ceec130f83aad8b4d13d3964138ec062abf7b379904d360062cc2ad62c40f3"
+    },
+    {
+      "angle_deg": 45,
+      "case": "Warm",
+      "values": [
+        1,
+        0.48,
+        0.32
+      ],
+      "source_sha256": "586ae1baa4022ac9ed6447f9797cb545c8b290346ef9b31da9f91345bd7bd087"
+    },
+    {
+      "angle_deg": 45,
+      "case": "Cool",
+      "values": [
+        0.37,
+        0.68,
+        1
+      ],
+      "source_sha256": "3afe23102fe19df4a67bc4ed8f22288587a6061e3806b94d437d514f19a2a9ca"
+    }
+  ]
+}

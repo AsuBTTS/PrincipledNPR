@@ -25,7 +25,7 @@ hero:
 
 我们已经接通 Outline 的主要使用流程，可以对整角色和局部区域调整描边，并提供左右对比预览、预设保存和图片导出。[统一效果工作区](./guides/npr-workspace.md) 集中显示各 Mesh 和材质槽上的效果，可预览和保存 Rim、Toon 与 [MatCap](./features/matcap.md)。[Surface Master](./features/surface-material.md) 保留基础颜色、法线和自发光。各项功能的验证范围列在 [实现状态](./reference/status.md)。
 
-[查看实现状态与验证记录](./reference/status.md) · [查看更新记录](./changelog.md)
+[查看所有功能实拍图集](./features/gallery.md) · [查看实现状态与验证记录](./reference/status.md) · [查看更新记录](./changelog.md)
 
 ## 五份当前说明
 

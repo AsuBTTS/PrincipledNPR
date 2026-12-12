@@ -24,11 +24,11 @@
 
 下面依次是基础表面、开启 Rim 与第二份附加贡献、原生 Toon + Rim。图片来自本轮独立预览场景的真实渲染目标导出，分辨率 512 × 512；它们不是编辑器界面截图，也不代表角色或 Toon 质量验收。
 
-![基础颜色纹理和切线法线的真实渲染](/generated/source/Documentation/Surface/Validation/SurfaceBase.png)
+| 基础表面 | 同槽加入 Rim 与附加自发光 | 原生 Toon | 同槽 Toon 与 Rim |
+| --- | --- | --- | --- |
+| ![基础颜色纹理和切线法线](/generated/source/Documentation/Surface/Validation/SurfaceBase.png) | ![基础表面、Rim 和附加自发光](/generated/source/Documentation/Surface/Validation/SurfaceRim.png) | ![Toon 表面基线](/generated/source/Documentation/Surface/Validation/ToonBase.png) | ![Toon 与 Rim](/generated/source/Documentation/Surface/Validation/ToonRim.png) |
 
-![同一个材质槽中的基础表面、Rim 和附加自发光](/generated/source/Documentation/Surface/Validation/SurfaceRim.png)
-
-![原生 Toon 与 Rim 在同一个材质槽中显示](/generated/source/Documentation/Surface/Validation/ToonRim.png)
+这组为既有 UE 球体夹具实拍。前两格看普通受光的 Surface 组合，后两格看原生 Toon 下的 Rim。
 
 ## 家族与资产
 
