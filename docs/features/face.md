@@ -2,7 +2,7 @@
 
 # Face 面部
 
-二次元脸最怕什么？转个头、换盏灯，鼻子下面冒出一块脏影子，眼窝黑成一片。Face 的思路是：**阴影的形状由你画、由你烘，不全交给几何**。能保留原网格的起伏，也能让鼻梁、眼窝和脸颊按设计形成整齐的影形。
+Face 用于调整角色的肤色、法线、面部阴影和皮肤散射。角色转头时，鼻梁和眼窝附近的明暗交界可以由网格受光、手绘贴图或烘焙的距离场控制。
 
 **状态：开发中。** 距离图集烘焙、三路阴影合成、双姿态、逐槽角色材质和工作区都已接通，陈千语和 Wanderer 有实拍，验收关卡的 Win64 打包与 `NPR.Face.RestoredMap` 通过。表情样本、散射画质和全项目 Cook 还在处理，见 [Face 验收记录](../reference/face-validation.md)。
 
@@ -15,17 +15,17 @@
 | Multi-SDF | 按水平角、俯仰角和姿态从图集里取影形 | 还要管高低光、仰俯头，或两种姿态 |
 | 皮肤散射 | Wrap、Native 或 Burley 调整明暗过渡和皮肤扩散 | 和上面任何一种叠加 |
 
-前三种决定“影子在哪”，按 \(T_N\to T_S\to T_M\) 的顺序混合；皮肤散射决定“影子边上的皮肤怎么透”。
+前三种决定阴影位置，按 \(T_N\to T_S\to T_M\) 的顺序混合；皮肤散射决定皮肤在明暗交界处的透光效果。
 
-先看三种阴影方式的直观差别：Non-SDF 用法线和 UV 遮罩作基准，Single 用水平距离场，Multi 同时采样水平和高低角。水平组保持灯高 0°，竖直组保持水平角 0°。
+Non-SDF 用法线和 UV 遮罩作基准，Single 用水平距离场，Multi 同时采样水平和高低角。水平组保持灯高 0°，竖直组保持水平角 0°。
 
 ![横向和纵向灯光下的 Non-SDF、Single-SDF 和 Multi-SDF](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceDirectionMatrix/SDF方向对比矩阵.png)
 
 [原图](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceDirectionMatrix/SDF方向对比矩阵.png) · [设置与取样](/generated/source/Documentation/Face/Validation/2026-12-11/FaceDirectionMatrix.json)
 
-**SDF 是什么？** 有符号距离场。图集里每个像素记着它离明暗交界有多远，正数在亮面，负数在暗面。运行时在交界附近做平滑过渡，既能保留手绘影形，又能在相邻角度之间插值。
+**SDF（有符号距离场）**　图集里每个像素记着它离明暗交界有多远，正数在亮面，负数在暗面。运行时在交界附近做平滑过渡，既能保留手绘影形，又能在相邻角度之间插值。
 
-### 工作区一览
+### 工作区布局
 
 ![UE 5.8.3 中的 Face 工作区](/generated/source/Documentation/Face/Validation/2026-12-10/WorkspaceDualPose.png)
 
@@ -93,7 +93,7 @@ $$
 
 1. 启用 Single-SDF，选角度阈值图或真距图集。
 2. 先调边界位置，再调柔和度和权重。
-3. 高低灯向也要改变影形？换 Multi-SDF。
+3. 需要根据灯光高度调整影形时，选择 Multi-SDF。
 
 阈值图八方向扫角：第一行用参考角色的 G 通道作左图并镜像；第二行给右侧一张测试用的双色图，用来确认右侧确实单独采样。背向和极点三列在三种设置下差为 0，说明回退生效。
 
@@ -129,7 +129,7 @@ $$
 
 指定现有图集，或展开“Multi-SDF 烘焙”：按角色 UV 选通道，设置方向角键和分辨率。默认 17 个水平键 × 5 个俯仰键、192×192，每个姿态 85 层；整个图集最多 512 层、256 MiB 原始数据。方向层存成线性 R16F 纹理数组。
 
-| 烘焙方式 | 怎么做 |
+| 烘焙方式 | 操作 |
 | --- | --- |
 | **网格姿态** | 用所选槽当前的 LOD0 姿态，从面部 UV 找表面位置和法线，向每个灯向投射判断受光。UV 有重叠时启用“保留最前接收面”（陈千语样例就用了）。拐角圆顺调影线尖角，影边柔度调过渡宽度 |
 | **双姿态** | 在同一关卡摆好第二个角色（相同骨骼网格和头骨、对应材质槽），点 **第二姿态** 指定它，再点 **网格姿态**。烘完用姿态权重检查两端和中间 |
@@ -143,7 +143,7 @@ $$
 
 [各行设置与取样](/generated/source/Documentation/Face/Validation/2026-12-11/FaceFixedKeyMatrix.json)
 
-**换一张脸。** Wanderer 是另一套网格和 UV，烘出 45 层图集：
+**Wanderer 面部阴影**　Wanderer 使用独立的网格和 UV，烘焙图集包含 45 层。
 
 ![Wanderer 不同灯向](/generated/source/Documentation/Face/Validation/2026-12-10/WandererFace.png)
 

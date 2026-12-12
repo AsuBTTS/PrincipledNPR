@@ -2,7 +2,7 @@
 
 # Toon Light 明暗
 
-赛璐璐风格的核心就一条线：明暗交界。Toon 页让你决定这条线**放在哪**、**有多软**，再单独加一块高光。调好的整套响应可以存成风格，也能打包成运行时材质。
+Toon Light 用于调整明暗交界的位置、过渡宽度和高光。参数可保存为共享风格，也可以生成供运行时使用的材质包。
 
 **状态：已实现并验证**，范围限于 2026-10-28 至 29 的环境与夹具（UE 5.8.3、RTX 4060 Laptop、DX12 SM6）：Editor/Game 构建、Cook、13 项自动化、23 张 HDR 捕获，以及独立 Game 的两项绑定测试都通过。高光仍是参考近似，完整 S58 生产门禁还没验收。
 
@@ -19,7 +19,7 @@ Toon 页的第一个选择是**着色模型**：
 
 “继承原模型”会保留受支持源图的着色模型和实例覆写，不会偷偷换成 Default Lit。旧风格加载时新字段默认 `Inherit`，不会改变已有场景。
 
-## 2. 方法一：Substrate Toon
+## 2. Substrate Toon
 
 ### 2.1 算法原理
 
@@ -82,7 +82,7 @@ $$
 
 [输入、角度和原始帧哈希](/generated/source/Documentation/ToonLight/Validation/CharacterGallery.json)
 
-## 3. 方法二：继承原模型 / Default Lit
+## 3. 继承原模型 / Default Lit
 
 ### 3.1 算法原理
 

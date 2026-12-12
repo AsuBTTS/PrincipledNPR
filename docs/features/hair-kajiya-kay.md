@@ -2,7 +2,7 @@
 
 # Hair Kajiya–Kay
 
-经典的头发高光模型：光带沿发丝拉长，随着灯和视角在发束上滑动。主副两层错开位置和颜色，就是二次元头发上常见的“双高光”。
+Kajiya–Kay 根据发丝方向、视角和主光位置计算高光带。分别调整主副两层的位置、宽度和颜色，可以形成双层高光。
 
 **状态：已实现并验证。**
 
@@ -16,7 +16,7 @@
 
 在 UE 的几何切线空间里，\(\mathbf N=(0,0,1)\)，二维发轴 \(\mathbf D\) 来自网格切线或解码后的 RG 方向图（近零时回退到局部 X 轴）。
 
-**先确定视线和光线。** 视角偏移 \(\phi_v\) 沿发轴推一下视线，主光权重 \(\lambda\) 决定用多少真实光向：
+**视线与光照方向**　 视角偏移 \(\phi_v\) 控制视线沿发轴的偏移量，主光权重 \(\lambda\) 控制主光方向对高光的影响：
 
 $$
 \mathbf V'=\operatorname{normalize}\bigl(\mathbf V+(D_x,D_y,0)\tan\phi_v\bigr),\qquad
@@ -24,7 +24,7 @@ $$
 \mathbf H=\operatorname{normalize}(\mathbf V'+\mathbf L')
 $$
 
-**每层一条倾斜的发轴。** 偏移角 \(s_i\) 让第 \(i\) 层的“等效发轴”朝法线倾斜：
+**分层发轴偏移**　 偏移角 \(s_i\) 让第 \(i\) 层的“等效发轴”朝法线倾斜：
 
 $$
 \mathbf T_i=\bigl(D_x\cos s_i,\ D_y\cos s_i,\ \sin s_i\bigr),\qquad

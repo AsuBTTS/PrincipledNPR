@@ -1,6 +1,6 @@
 # 模块职责与数据流
 
-这一页讲“谁调用谁、数据怎么流”。C++ 路径相对于 `Plugins/PrincipledNPR/Source/`。
+以下按模块列出主要接口和调用关系。C++ 路径相对于 `Plugins/PrincipledNPR/Source/`。
 
 ## 1. 模块职责
 
@@ -15,7 +15,7 @@
 | Face 烘焙（`NPRFaceBakeLibrary`、`NPRFaceMeshBake`、`NPRFaceDistanceTransform`） | 网格姿态 / 手绘图 → R16F 距离图集 | 只在编辑器运行；运行时只读图集 |
 | Surface 组合（`NPRSurfaceRecipe`、Composer） | 在家族里选兼容 Recipe、校验参数归属 | 不改网格，`ApplyPackage` 才换材质 |
 
-## 2. 一次“应用”发生了什么
+## 2. 材质应用流程
 
 以逐槽效果为例：
 
