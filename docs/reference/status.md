@@ -1,28 +1,46 @@
-# 实现状态与证据
+# 各功能实现状态与验证范围
 
-状态用于回答“现在到底能不能用”。它不代表所有平台、资产和引擎版本都通过测试。
+这页回答一个问题：**现在到底能不能用？** 四个状态的意思：
+
+| 状态 | 意思 |
+| --- | --- |
+| 已实现并验证 | 在注明的环境和夹具里，构建、自动化和真实画面都通过 |
+| 已实现但待验证 | 代码和资产已就位，还缺对应的图像验收 |
+| 开发中 | 部分链路接通，主要验收项还没完成 |
+| 规划中 | 还没有可用链路 |
+
+“已验证”只对记录里的环境、资产和场景成立，不代表所有平台、角色和引擎版本都通过。
+
+## 通用效果
 
 | 功能 | 状态 | 证据与边界 |
 | --- | --- | --- |
-| Outline 基础后端、角色分组、旧单槽流程 | 已实现并验证 | 2026-10-17 UE 5.8.3 / DX12 / SM6 历史记录；67 项时间稳定性检查、角色与旧单槽回归，范围见原报告 |
-| Outline 分层宽度、UV0 Mask | 已实现但待验证 | 已有 Editor/Game 构建及资产编译记录；新增图像回归 NotRun |
-| NPR 调制入口、材质槽隔离与参数展开 | 已实现并验证 | 2026-10-20 UE 5.8.3 / Windows；导航、隔离切换、参数展开、可选对比及窄窗口布局；未覆盖静态网格、多 LOD 和全部规则修改；见 [改进记录](/generated/source/Documentation/Outline/MaterialSlotUI.md.txt) |
-| NPR 统一工作区、Rim 槽位卡片与实时预览 | 已实现并验证 | 2026-10-26 UE 5.8.3 / DX12 SM6；最终源码 Editor/Game 构建、10 项自动化、30 张真实 GPU 导出（含预览 MID 的 5 张）；颜色、强度、归零、多槽实例隔离、Undo、外部材质保护及最终 16/12/12 字号和总览分类入口通过，具体范围见[工作区记录](/generated/source/Documentation/Editor/WorkspaceValidation.json) |
-| General NPR 与 Specialized NPR 导航 | 已实现并验证 | 2026-11-26 UE 5.8.3 Editor 构建、原生界面切换、角色材质槽跳转和六项既有自动化通过，见[通用与特化导航验证](../guides/npr-workspace.md#_7-通用与特化导航验证) |
-| 完整 Principled 参数链路 | 开发中 | 完整契约仍为 Draft / Uncalibrated；五个 Generic Toon 参数已有解析、Adapter 与不可变资源绑定，Face/Hair 等专用 Resolver/Adapter 未完成 |
-| Face 特化材质 | 开发中 | 已接入距离图集、三路阴影、逐槽角色材质和工作区。原生散射和兼容范围按实际验证记录，见[Face](../features/face.md) |
-| Toon Light Generic 后端与编辑页 | 已实现并验证 | 2026-10-28 至 29，UE 5.8.3 / RTX 4060 / DX12 SM6；Editor/Game 构建、13 项自动化、最后 2 项 UI 复测、23 张 HDR 捕获、Cook 及独立 Game 两项绑定/模型切换通过。高光仍为参考近似，完整 S58、动画、多 LOD、冷 PSO 与生产性能未验收，见[本轮验证](toon-validation.md) |
-| Surface Master Family / Recipe 组合 | 已实现并验证 | 2026-10-22 UE 5.8.3 / DX12 SM6；主工程两项新自动化、90 项实际资产检查、17 张真实球体捕获；BaseColor/Normal 保持、HDR 贡献相加、Toon+Rim 单槽及两种 Outline 共存通过；未覆盖角色、完整语义 Resolver、Cook 或性能，见 [Surface](../features/surface-material.md)与[执行记录](/generated/source/Documentation/Surface/ImplementationValidation.json) |
-| Rim Light 独立材质 | 已实现并验证 | 2026-10-22 Windows / UE 5.8.3 / DX12 SM6，静态球体四项变化的八张真实图像、八项门禁及人工查看；不覆盖角色、阴影、动画、时域或 Cook，见[图像记录](/generated/source/Documentation/RimLight/BindingValidation/ImageMetrics.json) |
-| Rim Light ② 参数暴露与契约 | 已实现并验证 | 2026-10-22 Windows / UE 5.8.3；27 项离线交叉检查、34 项实际资产只读检查及 C++ MaterialContract 用例通过；Game/Editor 构建通过；早期 Game 启动失败记录保留，最新 Editor 验证已补齐用例执行 |
-| Rim Light ③ C++ / MID 动态调参 | 已实现并验证 | 2026-10-22 UE 5.8.3 / DX12 SM6；双槽读回、失败保持原值、外部替换与恢复；同一个 MID 跨帧更新、八项图像/自动化门禁和当前编辑器十项反射检查，见[动态调参](/generated/source/Documentation/RimLight/RuntimeBinding.md.txt)与[执行记录](/generated/source/Documentation/RimLight/ImplementationValidation.json) |
-| Rim Light 原材质派生与逐槽操作 | 已实现并验证 | 2026-10-26 UE 5.8.3 / DX12 SM6；常规 Editor/Game 构建、13 项自动化（0 警告）、传统及 Toon 原表面与 Rim 归零最大通道差 0、隔离工程原生取色器、多槽保存及新进程重开通过；Profile/Recipe 均可为空，Subsurface 覆盖实际模型与编译。复杂层、透明、动画、多 LOD、Cook、性能和皮肤散射质量未验收，见[本轮检查](/generated/source/Documentation/RimLight/OriginalSurface-2026-10-26.md.txt) |
-| Rim Light 完整工作流 | 已实现待完整视觉验收 | 保留 2026-10-25 旧 Profile/Recipe 流程与 2026-10-26 工作区历史记录；当前日常操作改为按槽启用并默认保留原材质。受控验证不替代任意角色与光照的完整验收；见[槽位工作流](/generated/source/Documentation/RimLight/EditorWorkflow.md.txt) |
-| MatCap 材质光泽 | 已实现并验证 | 2026-11-14 UE 5.8.4 / DX12 SM6；GPU 投影、线性混合、Toon 与 Rim 组合、陈千语双槽及独立 Win64 开发包通过。适用范围见 [MatCap](../features/matcap.md) |
-| 统一颜色控制 | 规划中 | 无完整插件可用链路 |
+| 描边基础后端、角色分组、旧单槽流程 | 已实现并验证 | 2026-10-17，UE 5.8.3 / DX12 / SM6；67 项时间稳定性检查与角色、单槽回归。[原始记录](/generated/source/Documentation/Outline/Temporal/Acceptance.json) |
+| 描边材质槽界面 | 已实现并验证 | 2026-10-20：隔离、参数展开、对比与窄窗口。[记录](/generated/source/Documentation/Outline/MaterialSlotUI.md.txt) |
+| 描边分层宽度、UV0 遮罩 | 已实现但待验证 | 有 Editor/Game 构建和资产编译记录，新增图像回归未运行。[实现记录](/generated/source/Documentation/Outline/WidthLayers/Implementation.json) |
+| Surface 母材质与 Recipe 组合 | 已实现并验证 | 2026-10-22：两项自动化、90 项资产检查、17 张球体捕获；底色和法线保持、HDR 贡献相加、Toon + Rim、两种描边共存。未覆盖角色、Cook、性能。[Surface](../features/surface-material.md) |
+| 统一颜色控制 | 规划中 | 没有完整可用链路 |
+| Toon 明暗 Generic 后端与编辑页 | 已实现并验证 | 2026-10-28 至 29，RTX 4060 / DX12 SM6：构建、13 项自动化、23 张 HDR 捕获、Cook、独立 Game 两项绑定。高光是参考近似，完整 S58、动画、多 LOD、冷 PSO 未验收。[Toon 验证](toon-validation.md) |
+| Rim 独立材质、参数契约、C++ / MID 调参 | 已实现并验证 | 2026-10-22：八张球体图像、八项门禁、34 项资产只读检查、双槽读回与失败保持原值。[图像记录](/generated/source/Documentation/RimLight/BindingValidation/ImageMetrics.json) · [动态调参](/generated/source/Documentation/RimLight/RuntimeBinding.md.txt) |
+| Rim 原材质派生与逐槽操作 | 已实现并验证 | 2026-10-26：13 项自动化、原表面与 Rim 归零最大通道差 0、多槽保存与重开。复杂层、透明、动画、Cook、性能未验收。[检查记录](/generated/source/Documentation/RimLight/OriginalSurface-2026-10-26.md.txt) |
+| Rim 完整工作流 | 开发中 | 日常操作已按槽启用；完整 Principled 解析和任意角色自动转换未完成 |
+| MatCap 光泽 | 已实现并验证 | 2026-11-14 UE 5.8.4 与 2026-12-03 UE 5.8.3：GPU 投影、线性混合、Toon/Rim 叠加、陈千语双槽、Win64 打包与恢复。[MatCap 验证](matcap-validation.md) |
 
-[67 项原始记录](/generated/source/Documentation/Outline/Temporal/Acceptance.json)与[宽度层实现记录](/generated/source/Documentation/Outline/WidthLayers/Implementation.json)可离线查看。历史证据不能作为后续新功能的通过证明。
+## 特化效果
 
-机器可读清单为 `docs/feature-status.json`。构建会检查状态值、对应页面与证据文件存在；不会自动判断画面是否正确，也不会把证据文件的存在等同于测试通过。
+| 功能 | 状态 | 证据与边界 |
+| --- | --- | --- |
+| Face 面部 | 开发中 | 距离图集、三路阴影、双姿态、逐槽材质和工作区已接通；验收关卡 Win64 打包与 `NPR.Face.RestoredMap` 通过。表情样本、散射画质、全项目 Cook 待处理。[Face 验收记录](face-validation.md) |
+| Eye 眼睛 | 已实现并验证 | Windows UE 5.8.3 DX12：五种配置、原角色适配、工作区读回、独立 Game 重开。[编辑器与打包验收](eye-integration.md) |
+| Hair Texture / Kajiya–Kay / Marschner / Yan Fur | 已实现并验证 | 2026-12-10：编辑器用例、GPU 读数与计算值对照、Win64 打包和四种模型的打包后恢复。[头发](../features/hair.md) |
+| Hair 颜色、透射与覆盖 | 已实现并验证 | 2026-12-10：背光、厚度、色素、刘海透显和独立发影的 HDR 读数与 Shader 统计。[颜色、透射与覆盖](../features/hair-integration.md) |
 
-2026-10-19 的历史工作只修改文档及文档工具，没有重新运行 UE。2026-10-22 的 Rim 与 Surface 新验证按上表分别记录，不追溯覆盖此前未验收项。
+## 工作区与参数
+
+| 功能 | 状态 | 证据与边界 |
+| --- | --- | --- |
+| NPR 统一工作区、隔离与原材质对比 | 已实现并验证 | 2026-10-26：构建、10 项自动化、30 张 GPU 导出。[工作区实机记录](workspace-validation.md) |
+| 通用 / 特化导航 | 已实现并验证 | 2026-11-26：原生界面切换、角色材质槽跳转和六项既有自动化。[导航验证](workspace-validation.md#navigation-2026-11-26) |
+| 完整 Principled 参数链路 | 开发中 | 契约仍是 Draft / Uncalibrated；Toon 五项、Rim 四项、MatCap 权重已走通，专用模块的统一 Resolver 未完成 |
+
+机器可读清单是 `docs/feature-status.json`。构建会检查状态值、对应页面和证据文件是否存在，但不会判断画面对不对，也不会把“文件存在”当成“测试通过”。测试环境和复现命令见[测试配置与复现入口](validation.md)。

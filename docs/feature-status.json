@@ -17,13 +17,13 @@
   },
   {
     "id": "npr-feature-navigation",
-    "page": "guides/npr-workspace.md",
+    "page": "guide/overview.md",
     "status": "已实现并验证",
     "evidence": ["Documentation/Editor/NPRWorkspace.md"]
   },
   {
     "id": "npr-workspace",
-    "page": "guides/npr-workspace.md",
+    "page": "guide/overview.md",
     "status": "已实现并验证",
     "evidence": [
       "Documentation/Editor/WorkspaceValidation.json",
@@ -135,7 +135,7 @@
   },
   {
     "id": "base-color",
-    "page": "features/base-color.md",
+    "page": "features/surface-material.md",
     "status": "规划中",
     "evidence": [
       "Documentation/Architecture.md"

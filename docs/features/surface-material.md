@@ -1,105 +1,110 @@
-# Surface 表面材质组合
+# Surface 表面与基础颜色
 
-我们用 Surface Master（表面母材质）把基础颜色、法线、自发光与多个 NPR 效果组织在同一个材质槽里。材质函数保存每个效果的计算，Recipe（预制组合说明）记录支持的效果、参数归属和组合规则，MID（运行中可调参数的材质实例）负责修改已经编译好的参数。
+所有效果最终都落在一个“表面”上：底色是什么、法线朝哪、自发光有多少。这一页讲两件事——**底色怎么定**，以及**多个效果怎样在同一个槽里和平共处**。
 
-这个功能采用方案 B：保留现有 Runtime / Editor、Rim 和 Outline，逐步增加组合能力。**已实现并验证**：2026-10-22 在 UE 5.8.3 / Windows / DX12 SM6 的静态球体上，通过基础表面、同槽多贡献、原生 Toon + Rim 及两种 Outline 共存验证。角色、动画与生产性能仍待验收。
+**状态：** Surface 母材质与 Recipe 组合**已实现并验证**（2026-10-22，UE 5.8.3 / DX12 SM6，静态球体）；跨材质统一的颜色控制（色相、饱和度、明度一键换色）仍是**规划中**。
 
-## 实现方式与选择
+## 1. 实现方式对比
 
-按现有原表面继续工作时，从相应效果页应用。需要明确组织底色、法线和附加自发光时，用 Surface 家族和 Recipe 指定输入，再由 Composer 生成绑定包。
+| | 基础颜色：贴图 × 倍率 | Surface 母材质 + Recipe |
+| --- | --- | --- |
+| 解决什么 | 皮肤、头发、衣服的主色 | 把底色、法线、自发光和多个 NPR 效果组织在同一个槽 |
+| 在哪用 | 原材质自己的底色输入，或 Surface 的 `NPR_BaseColor*` | 内容浏览器里的 Surface 资产，或 Composer 程序接口 |
+| 适合 | 角色已有材质，只想换色 | 搭新材质、写程序、调试效果组合 |
 
-![Surface · 搭建可组合的材质](/images/parameters/surface.svg)
+日常给角色加效果，不需要碰 Surface：Rim、MatCap、Toon 都会直接从原材质派生。Surface 是底层能力。
 
-## 底层调试与程序接入
+![底色、法线与自发光分开算](/images/diagrams/surface-compose.svg)
 
-1. 在内容浏览器打开 `Principled NPR Content / Surface`。
-2. `MI_NPRSurface_Preview` 展示基础纹理、切线法线和 Rim，继承 `M_NPRSurface_DefaultLit`。
-3. 底层实例可指定 BaseColor、Normal、Emissive 纹理及倍率。注意当前母材质引用的 Engine DefaultNormal 有细节，不能仅凭名字认定它是平坦法线；不需要法线时把法线强度设为 0。
-4. “边缘光”组沿用 [Rim Light](./rim-light.md) 的原有四项中文参数、单位与默认值。“附加自发光”是独立的最小第二效果模块。
-5. 运行时调用 `UNPRSurfaceComposerLibrary::ComposePackage`，提供 Family、候选 Recipe、请求效果与目标槽，再调用既有 `ApplyPackage`。继续用原有 `SetRimParameters` 更新 Rim；其他表面输入使用 UE 原生 MID 参数接口。
+## 2. 方法一：基础颜色
 
-这些是开发者调试底层组合的步骤，不是使用 Rim 的前置操作。Rim 窗口在每个具名材质槽内启用效果，自动派生原材质并追加 Rim，保留原贴图和表面参数，不显式要求 Recipe。未来需要 Normal 编辑时再增加对应入口。Composer 自身仍不分析任意原材质图，旧接口及 Recipe 资产继续兼容，源图支持边界见[槽位操作说明](/generated/source/Documentation/RimLight/EditorWorkflow.md.txt)。
+### 2.1 算法原理
 
-已经打开的旧编辑器进程需要重开工程，才能加载本轮新增的 Recipe 反射类型。主工程新的独立测试进程已加载这些类型并通过测试；不需要重新创建已保存的 Surface 资产。
+$$
+\mathbf C_\text{base}=T_\text{base}(\mathbf{uv}_0)\cdot\mathbf c
+$$
 
-下面依次是基础表面、开启 Rim 与第二份附加贡献、原生 Toon + Rim。图片来自本轮独立预览场景的真实渲染目标导出，分辨率 512 × 512；它们不是编辑器界面截图，也不代表角色或 Toon 质量验收。
+贴图保留局部细节，线性 RGB 倍率 \(\mathbf c\) 负责整体染色。都在线性空间里乘，Alpha 不参与。透明度由原材质负责。
 
-| 基础表面 | 同槽加入 Rim 与附加自发光 | 原生 Toon | 同槽 Toon 与 Rim |
-| --- | --- | --- | --- |
-| ![基础颜色纹理和切线法线](/generated/source/Documentation/Surface/Validation/SurfaceBase.png) | ![基础表面、Rim 和附加自发光](/generated/source/Documentation/Surface/Validation/SurfaceRim.png) | ![Toon 表面基线](/generated/source/Documentation/Surface/Validation/ToonBase.png) | ![Toon 与 Rim](/generated/source/Documentation/Surface/Validation/ToonRim.png) |
+### 2.2 参数与使用
 
-这组为既有 UE 球体夹具实拍。前两格看普通受光的 Surface 组合，后两格看原生 Toon 下的 Rim。
+| 输入 | 默认 | 说明 |
+| --- | --- | --- |
+| `NPR_BaseColorTexture` | 白纹理 | UV0 颜色纹理。角色原贴图要显式指定，不会自动转换原材质图 |
+| `NPR_BaseColor` | 线性 RGB 0.18 | 乘到贴图上 |
+| 原材质的 BaseColor | 由源材质决定 | Generic、Face、Hair 都会读它 |
 
-## 家族与资产
+在原材质里改颜色，原工作流照旧。想用 Surface：在预览实例里配贴图和颜色，运行时由 Composer 选 Recipe、`ApplyPackage` 绑定，再通过 MID 调。
+
+陈千语 30°、45° 侧视。服装槽用 Surface 材质读取同一张原服装贴图，分别给出中性、暖色、冷色倍率，光位和其他槽不变：
+
+![陈千语服装基础颜色倍率的两视角图集](/generated/source/Documentation/Surface/Validation/BaseColorGallery.png)
+
+[输入、角度和原始帧哈希](/generated/source/Documentation/Surface/Validation/BaseColorGallery.json)
+
+注意：契约里还没有接通统一的“色相、饱和度、明度”参数。别把源材质里同名的参数当成统一接口。
+
+## 3. 方法二：Surface 母材质 + Recipe
+
+### 3.1 算法原理
+
+三件事分开算，谁也不改谁：
+
+$$
+\mathbf n=\operatorname{normalize}\bigl(\operatorname{lerp}(\mathbf n_\text{flat},\ \mathbf n_\text{tex},\ s_n)\bigr)
+$$
+
+$$
+E=\underbrace{T_E\cdot\mathbf c_E\cdot k_E}_{E_\text{base}}+E_\text{rim}+\underbrace{\mathbf c_A\cdot k_A}_{E_\text{extra}}
+$$
+
+- \(E_\text{base}\,\) 是原有自发光（贴图 × 颜色 × 强度），\(E_\text{rim}\,\) 是 Rim 贡献，\(E_\text{extra}\,\) 是附加自发光。
+- 法线是平坦法线和解码后的法线贴图按强度 \(s_n\) 插值。Rim 仍用自己的顶点世界法线，不会被法线贴图悄悄改掉。
+- 三份自发光直接相加，不限幅。
+- 全部用材质节点和 Material Function，不新增 HLSL 或独立 Shader Pass。原生 Toon 的光照阶段仍由 UE 处理。
 
 | 资产 | 用途 |
 | --- | --- |
-| `MF_NPRSurfaceInputs` | 共用基础纹理、颜色、切线法线和原有自发光计算 |
-| `MF_RimLight` | 原有角域 Rim，直接引用，未修改算法 |
-| `MF_NPRAdditiveColor` | 颜色乘强度的最小附加自发光模块 |
-| `MF_NPRComposeEmissive` | 按固定规则相加三份贡献，不限幅 |
-| `M_NPRSurface_DefaultLit` / `SR_DefaultLit_Rim` | 普通不透明表面家族与 Recipe |
-| `M_NPRSurface_Toon` / `SR_Toon_Rim` | 引用已有未标定 Toon 探针 Profile 的原生 Toon 家族 |
-| `MI_NPRSurface_Preview` | Default Lit 预览实例，不更改 Master 默认值 |
-| `T_SurfaceValidationChecker` / `T_SurfaceValidationNormal` | 编写的测试输入纹理，不是渲染验收图 |
+| `MF_NPRSurfaceInputs` | 底色、法线和原有自发光 |
+| `MF_RimLight` | 原有角域 Rim，直接引用 |
+| `MF_NPRAdditiveColor` | 颜色 × 强度的附加自发光 |
+| `MF_NPRComposeEmissive` | 三份贡献相加 |
+| `M_NPRSurface_DefaultLit` / `SR_DefaultLit_Rim` | 普通不透明家族与 Recipe |
+| `M_NPRSurface_Toon` / `SR_Toon_Rim` | 原生 Toon 家族（引用未标定的探针 Profile） |
+| `MI_NPRSurface_Preview` | Default Lit 预览实例 |
 
-两个 Master 复用相同函数，只在最后的普通表面输出与原生 Toon BSDF 上不同。我们不为每一种开关组合复制一套材质。强度 0 可关闭贡献，但不保证省去全部计算；静态裁剪和性能预算需另行实测。
+两个 Master 复用同一套函数，只在最后接普通表面输出还是原生 Toon BSDF 上不同。强度 0 能关掉贡献，但不保证省掉全部计算。
 
-## 参数、算法与阶段
+**Recipe 和 Composer。** `UNPRSurfaceRecipe` 记录家族、预制材质、效果 ID、参数归属、依赖和组合规则；一个参数只能归一个效果。Composer 按调用方给的顺序，在指定家族里挑第一个满足请求的 Recipe，未知效果不会被静默跳过。挑选只生成绑定包，`ApplyPackage` 才真正创建 MID 并换材质。
 
-基础颜色为 `BaseColorTexture × BaseColor`。切线法线是平坦法线与解码 NormalTexture 按 NormalStrength 插值后归一化；切线空间表示相对于模型表面的局部方向。Rim 继续使用其原有顶点世界法线默认输入，基础法线不会偷偷改变它的语义。
+### 3.2 参数与使用
 
-```text
-BaseEmissive = EmissiveTexture × EmissiveColor × EmissiveScale
-AdditionalEmissiveContribution = AdditionalEmissiveColor × AdditionalEmissiveScale
-FinalEmissive = BaseEmissive + RimColorContribution + AdditionalEmissiveContribution
-```
+1. 打开插件内容 `Principled NPR Content / Surface`，双击 `MI_NPRSurface_Preview`。
+2. 指定 BaseColor、Normal、Emissive 贴图和倍率。注意：母材质引用的 Engine DefaultNormal 带细节，不要光看名字就当它是平坦法线；不需要法线时把强度设 0。
+3. “边缘光”组沿用 [Rim](../rim/rim_light_introduction.md) 的四项参数；“附加自发光”是第二份独立贡献。
+4. 程序接入：调用 `UNPRSurfaceComposerLibrary::ComposePackage`（家族、候选 Recipe、请求效果、目标槽），再 `ApplyPackage`，之后用 `SetRimParameters` 或原生 MID 接口调参。
 
-Rim 不写 BaseColor 或 Normal，不覆盖 BaseEmissive。新参数的类型、默认值、硬域、推荐范围和用途列在[参数参考](../principled/parameters.md)。这些 `NPR_` 名称是 Backend 输入，**不是新增的全局 Principled 语义 ID**。原生 MID 接口不会自动执行本项目数值硬域校验，调用方需按契约检查；Rim 仍由原有 `FNPRRimParameters::Validate` 校验。
+`NPR_` 开头的参数是后端输入，**不是**全局语义 ID，原生 MID 接口也不会自动做硬域校验。全部字段见[参数参考](../principled/parameters.md)。
 
-契约表里的 `[0,null]` 表示有限非负数，不设固定上界；仍不允许无穷大或 NaN。0 是有效值。
+| 基础表面 | 同槽加 Rim 与附加自发光 | 原生 Toon | 同槽 Toon 与 Rim |
+| --- | --- | --- | --- |
+| ![基础颜色纹理和切线法线](/generated/source/Documentation/Surface/Validation/SurfaceBase.png) | ![基础表面、Rim 和附加自发光](/generated/source/Documentation/Surface/Validation/SurfaceRim.png) | ![Toon 表面基线](/generated/source/Documentation/Surface/Validation/ToonBase.png) | ![Toon 与 Rim](/generated/source/Documentation/Surface/Validation/ToonRim.png) |
 
-组合全部使用材质节点与 Material Functions，不新增 Custom HLSL 或独立 Shader Pass。原生 Toon 的灯光阶段仍由 UE 处理，不能把表面函数组合解释成所有效果都在同一个 GPU Pass 内完成。
+来源：512×512 独立预览场景的真实渲染导出。开关 Rim 前后 BaseColor 和 Normal 缓冲差为 0；三份自发光相加的相对误差约 0.885%，低于 1% 门限。
 
-## Recipe 与 Composer
+## 4. 实现状态与验证入口
 
-`UNPRSurfaceRecipe` 保存家族、预制材质、EffectId、输出契约、SurfaceInputs / AdditiveEmissive / NativeLighting 规则、依赖及参数列表。一个实际参数只允许一个效果拥有；Rim 四项名字、类型及弧度转度映射必须符合原有契约。
+- Surface 组合：**已实现并验证**。覆盖基础表面、同槽多贡献、原生 Toon + Rim、两种描边共存。角色、动画、Cook 和性能还没验收。
+- 统一颜色控制：**规划中**。需要先约定颜色空间、叠加顺序和遮罩规则。
+- 默认只支持普通不透明的 StaticMesh / SkeletalMesh，不自动适配 Material Layers、Masked、Translucent、WPO 或任意原材质图。
+- 描边不归 Surface 管：屏幕描边继续用 CustomDepth/Stencil 和后处理，反向壳继续用辅助几何。
 
-Composer 按调用方提供的顺序，在指定家族中选择第一个满足请求的 Recipe；校验目标槽、类型、唯一归属、依赖顺序和必需效果。未知效果不会静默跳过，也不会偷偷换家族。选择只生成绑定包，不改网格；`ApplyPackage` 才创建 MID 并换材质，普通调参不应重复 Apply。
-
-请求列表表示所需能力，不等于启用效果。实际强度、颜色需另写 MID。Recipe 是受控能力说明；不能仅凭同名参数推断任意图符合组合语义。实际图连接与 GPU 另行验收，生成的包保持 `ValidationStatus=NotRun`，不因选择成功就自称画面通过。
-
-## 增加后续效果
-
-当前 `AdditionalEmission` 通过独立函数和参数归属占用组合函数的第三个输入。加入 MatCap 等效果时，先定义输入、输出、阶段和混合规则，再在编辑期将新函数接到组合点，或经版本升级扩展组合函数，同时更新 Recipe。BaseEmissive 和 Rim 输入始终保留，各效果继续共用同一个槽 MID。
-
-逐槽的 [MatCap](matcap.md) 从兼容原图派生，使用独立的参数验证和绑定入口。Toon 家族用真实 BSDF 接受同样的表面输入与自发光。逐灯、阴影和 GI 分别验收。
-
-## Outline 与兼容范围
-
-Screen Outline 继续使用 CustomDepth/Stencil 与后处理，Inverted Hull 继续使用辅助几何。Surface Composer 不接管 Stencil 或 PP MID。现有 Outline 的参数、UI、Preset、区域覆盖和绑定接口保留。
-
-未来统一 Style Profile / Backend Resolver / Execution Plan 可以调用这个选择器，并把 Outline 设置交给原控制器。本次未实现完整语义 Resolver 或跨后端事务。默认只支持普通不透明 StaticMesh/SkeletalMesh；没有自动适配 Material Layers、Masked/Translucent、WPO 或任意原材质图。
-
-## 验证与源码
-
-本轮环境为 UE 5.8.3 / CL 58210709、Windows 11、Intel UHD Graphics、D3D12 SM6、Deferred / Substrate Blendable。主工程 Game 和 Editor 构建、两项新自动化、90 项真实二进制资产检查、17 张 GPU 捕获和 18 项汇总门禁均通过。原有三项 Rim 自动化与八项图像门禁在隔离目录重跑通过，原历史证据保留。
-
-| 检查 | 本轮结果与范围 |
+| 记录 | 内容 |
 | --- | --- |
-| 基础表面与 Rim | 真实纹理球体可见，现有 `SetRimParameters` 在 Composer 创建的同槽 MID 上生效 |
-| BaseColor / Normal 保留 | 开关 Rim 前后两个缓冲差值均为 0；改为平坦法线后缓冲明显改变，证明测试法线贴图实际参与 |
-| 原有 Emissive 与第二效果 | HDR 中分别可见；三份贡献相加的相对误差约 0.885%，小于 1% 门限；不是逐像素零误差声明 |
-| Toon + Rim | 真实原生 Toon BSDF 使用现有未标定探针 Profile，与 Rim 共用同槽 MID；未验证完整 Toon 语义映射 |
-| Screen / Hull Outline | 分别与 Surface 共存可见，均未替换 Surface MID；不是全套 Outline 交互、区域和时域回归 |
-| 兼容性 | 本轮之前的插件源码、资产、地图与 Rim 历史证据按基线哈希保持；UI 实现未修改 |
+| [实施记录](/generated/source/Documentation/Surface/Implementation.md.txt) | 方案与步骤 |
+| [汇总门禁](/generated/source/Documentation/Surface/ImplementationValidation.json) | 18 项汇总检查 |
+| [资产检查](/generated/source/Documentation/Surface/AssetAudit.json) | 90 项真实二进制资产检查 |
+| [GPU 指标](/generated/source/Documentation/Surface/Validation/GpuMetrics.json) | 17 张 GPU 捕获的读数 |
+| [Rim 回归](/generated/source/Documentation/Surface/RimRegression/ImageMetrics.json) | 原有 Rim 图像门禁重跑 |
 
-原始[实施记录](/generated/source/Documentation/Surface/Implementation.md.txt)、[汇总门禁](/generated/source/Documentation/Surface/ImplementationValidation.json)、[真实资产检查](/generated/source/Documentation/Surface/AssetAudit.json)、[GPU 指标](/generated/source/Documentation/Surface/Validation/GpuMetrics.json)和[独立 Rim 回归](/generated/source/Documentation/Surface/RimRegression/ImageMetrics.json)可离线查看。早期默认材质捕获与缺失 Screen 的失败尝试保留在 `Documentation/Surface/Attempts`，未作为通过证据。
-
-下面分别为 Screen 和 Inverted Hull 共存的真实渲染导出，绿色为本次测试描边。当前没有重做原有 Outline 的 UI、Preset、区域覆盖、动画或时间稳定性全流程验收。
-
-![Surface 与 Screen Outline 共存](/generated/source/Documentation/Surface/Validation/SurfaceScreenOutline.png)
-
-![Surface 与 Inverted Hull Outline 共存](/generated/source/Documentation/Surface/Validation/SurfaceHullOutline.png)
-
-源码入口：`NPRSurfaceRecipe.h/.cpp`、`Tools/create_surface_master_assets.py`、`Tools/audit_surface_master_assets.py`、`Tools/check_surface_validation.py`。Runtime 用例为 `NPRSurfaceComposerTests.cpp`，GPU 用例为 `NPREditor/Private/Tests/NPRSurfaceRenderTests.cpp`。
+源码：`NPRSurfaceRecipe.h/.cpp`、`Tools/create_surface_master_assets.py`、`Tools/audit_surface_master_assets.py`、`Tools/check_surface_validation.py`；测试 `NPRSurfaceComposerTests.cpp`、`NPREditor/Private/Tests/NPRSurfaceRenderTests.cpp`。

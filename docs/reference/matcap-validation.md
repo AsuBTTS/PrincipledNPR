@@ -95,4 +95,4 @@
 
 运行编辑器用例后，从 `Saved/NPR/MatCap/ProfileMap.txt` 读取生成的关卡包路径。将它和 `/Game/NPR/MatCapDemo/L_MatCapDemo` 放进 Win64 Development 的打包关卡列表。分别启动两张关卡，运行对应的 `NPR.MatCap.RestoredProfileMap` 或 `NPR.MatCap.RestoredMap`。测试生成的关卡以及派生材质只作为本地验证输入。
 
-窗口与 GPU 证据见 [MatCap 面板原图](/generated/source/Documentation/MatCap/MaterialFunctionEvidence/EditorPanel.png) 和 [材质函数验证](../features/matcap-material-function.md#本轮-ue-验证)。本轮打包范围为 Win64 Development。Shipping、其他平台、复杂 Substrate 分层、真实投影阴影和生产性能需要专项验证。
+窗口与 GPU 证据见 [MatCap 面板原图](/generated/source/Documentation/MatCap/MaterialFunctionEvidence/EditorPanel.png) 和 [材质函数验证](matcap-material-function.md#本轮-ue-验证)。本轮打包范围为 Win64 Development。Shipping、其他平台、复杂 Substrate 分层、真实投影阴影和生产性能需要专项验证。

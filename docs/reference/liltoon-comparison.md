@@ -36,7 +36,7 @@ UE 对应实现是 Slate 窗口和 Details 属性面板（UE 的自定义界面�
 
 保存界面可选择功能分组与纹理；随后创建 `.asset` 并保存到 AssetDatabase。这不是完整角色的 Mesh/Section 配置格式。[保存与属性筛选](https://github.com/lilxyzw/lilToon/blob/4a3f868398fda5b7f5a254e506f86e43207103c3/Assets/lilToon/Editor/lilToonPreset.cs#L357)
 
-UE 对应为 `UNPROutlinePreset` / UDataAsset、Settings 校验及编辑器资产保存。当前预设保存基础设置，角色局部规则存关卡；不能声称已支持 lilToon 那样任意功能组的选择性预设。可考虑在兼容现有 v1 的前提下增加版本迁移、选择性字段和依赖清单，先写方案再实现。[本项目预设](../editor/presets.md)
+UE 对应为 `UNPROutlinePreset` / UDataAsset、Settings 校验及编辑器资产保存。当前预设保存基础设置，角色局部规则存关卡；不能声称已支持 lilToon 那样任意功能组的选择性预设。可考虑在兼容现有 v1 的前提下增加版本迁移、选择性字段和依赖清单，先写方案再实现。[本项目预设](../guide/overview.md)
 
 ## 5. Pass、变体和扩展机制
 
@@ -48,7 +48,7 @@ UE 则由材质编译、静态开关和引擎渲染阶段管理不同程序，MI
 
 lilToon Inspector 的 `materialEditor.targets` 和 Beta Multi-Editor 可对多个选中材质取得公共属性并统一编辑；不同 Shader 的选择会被记录为 `isMultiVariants`。这是材质批量编辑证据，不能据此推定已有角色范围的区域继承、跨 Mesh 外轮廓合并或 UE Section 隔离。[多材质入口](https://github.com/lilxyzw/lilToon/blob/4a3f868398fda5b7f5a254e506f86e43207103c3/Assets/lilToon/Editor/lilInspector/lilInspector.cs#L152)
 
-本次所读文件未找到与本项目 Actor → Component → Material → Section 完全等价的角色解析器；这不是对 lilToon 全仓库或其他配套工具“绝无此能力”的断言。UE 的一个材质槽可对应多个 Section，当前隔离方案因此只支持单 LOD、独占槽；跨 Mesh 统一 Screen 轮廓由本项目 Stencil 分组处理。[当前粒度边界](../features/outline.md)
+本次所读文件未找到与本项目 Actor → Component → Material → Section 完全等价的角色解析器；这不是对 lilToon 全仓库或其他配套工具“绝无此能力”的断言。UE 的一个材质槽可对应多个 Section，当前隔离方案因此只支持单 LOD、独占槽；跨 Mesh 统一 Screen 轮廓由本项目 Stencil 分组处理。[当前粒度边界](../outline/outline_introduction.md)
 
 ## 7. 改进顺序与自主研究
 

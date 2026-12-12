@@ -23,13 +23,12 @@
 
 ## 当前文档维护入口
 
-- `Documentation/文档写作原则.md`：Wiki 的组织顺序、写作表达、状态和图像验证要求。
-
-- `Documentation/项目架构设计.md`：模块分工、现有组合方式和实现范围。
+- `Documentation/文档写作原则.md`：整站结构、功能页统一顺序（实现方式对比 → 各方法原理 → 参数与使用 → 实现状态）、写作口吻、公式与图像要求。
+- `Documentation/项目架构设计.md`：项目总体架构；`docs/developer/modules.md`：模块职责与数据流。
 - `Documentation/项目开发说明与约束.md`：每个模块的开发约束、兼容和检查方式。
-- `Documentation/NPR调制插件使用说明.md`：实际窗口、预览、保存和未接通入口。
-- `Documentation/outline_introduction.md` 与 `Documentation/rim_light_introduction.md`：先算法与公式，再使用、限制与验证。
-- 五份原文只在 `Documentation/` 维护；运行 `npm run docs:generate` 同步网页阅读版，`docs:check` 检查两者一致。
+- `Documentation/NPR调制插件使用说明.md`：网站的“总体介绍”，窗口入口、通用与特化、参数流和保存复用。
+- 各功能页原文（`outline_introduction.md`、`rim_light_introduction.md`、`ToonLight/`、`MatCap/`、`Face/`、`Eye/`、`Hair/`）：先方法对比，再逐个方法讲原理与使用，最后写状态与验证。
+- 有原文的页面只在 `Documentation/` 维护，对应关系见 `Tools/docs.mjs` 的 `documentationPages`；运行 `npm run docs:generate` 同步网页阅读版，`docs:check` 检查两者一致。原理 SVG 放 `docs/public/images/diagrams/`。
 - 涉及数学时使用可对应 UE 材质节点或现有变量的公式，解释输入、单位、节点用途及数值例子，避免只写抽象符号。
 - `openspec/config.yaml` 引用上述文档；`openspec/specs/` 记录已有行为；`openspec/changes/` 只放真实进行中的变更。进入工作流仍需实际读取对应正文。
 - 本次历史迁移索引为 `Documentation/HistoryArchive.json` 和 `docs/reference/legacy.md`，旧路径必要兼容说明不再维护第二份正文。

@@ -1,6 +1,16 @@
-# 历史资料与归档索引
+# 历史记录与归档索引
 
-2026-10-22，我们按用户要求合并并迁出 12 份旧说明。当前五份独立原文保存在工程 `Documentation/` 中，本网站同步为阅读版：[项目架构设计](../architecture/项目架构设计.md)、[开发约束](../developer/项目开发说明与约束.md)、[插件使用说明](../guides/NPR调制插件使用说明.md)、[Outline](../outline/outline_introduction.md)、[Rim](../rim/rim_light_introduction.md)。
+想翻旧账？从这里找。
+
+| 入口 | 内容 |
+| --- | --- |
+| [更新记录](../changelog.md) | 每次功能和文档变更的摘要 |
+| [lilToon 技术对照](liltoon-comparison.md) | 2026-10-19 对 lilToon 源码的调研与对照 |
+| [文档开发](documentation.md) | 文档站的本地运行、发布和维护方式 |
+| [Face 2026-12-10 工作记录](face-worklog.md)、[2026-12-11 复拍归档](face-dev-validation.md) | Face 开发过程中的历史矩阵与工作海报 |
+| 下文 | 2026-10-22 迁出的旧说明、仓库内保留的研究原文 |
+
+2026-10-22，我们按用户要求合并并迁出 12 份旧说明，内容由当前的[项目总体架构](../architecture/项目架构设计.md)、[开发说明与约束](../developer/项目开发说明与约束.md)、[总体介绍](../guide/overview.md)、[描边](../outline/outline_introduction.md)和 [Rim](../rim/rim_light_introduction.md) 承接。
 
 ## D 盘历史归档
 
@@ -23,7 +33,7 @@
 | Outline/MultiScope/使用说明.md | 当前区域操作和边界进入 Outline 介绍 |
 | Outline/后续开发链路指导.md | 当前共用开发要求进入开发约束 |
 
-机器可读的迁出清单、原路径、大小和哈希见[HistoryArchive.json](/generated/source/Documentation/HistoryArchive.json)。完整快照清单在 D 盘归档目录；五份当前文档的离线阅读副本放在同级 `Doc_current` 目录。
+机器可读的迁出清单、原路径、大小和哈希见[HistoryArchive.json](/generated/source/Documentation/HistoryArchive.json)。完整快照清单在 D 盘归档目录。
 
 ## 为什么保留一处兼容说明
 

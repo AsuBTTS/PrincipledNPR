@@ -1,5 +1,13 @@
 # 更新记录
 
+## 2026-12-12 文档整站重排
+
+- 按“开始使用 → Principled 参数 → 通用效果 → 特化效果 → 开发者 → 参考资料”重排导航，每个功能页统一为“实现方式对比 → 各方法原理 → 参数与使用 → 实现状态与验证入口”。
+- 新增 12 张原理 SVG：描边两法、Toon 曲线、Rim 角度、MatCap 投影、Surface 合成、Face 距离场 / 图集 / Wrap、Eye 视差，以及 Hair 的 Kajiya–Kay、Marschner、Yan Fur 与参数流。
+- 主要公式改用 LaTeX；新增[总体参数图](principled/chart.md)、[各功能参数图](principled/feature-charts.md)、[模块职责与数据流](developer/modules.md)和[测试配置与复现入口](reference/validation.md)。
+- 合并重复页面：基础颜色并入 [Surface](features/surface-material.md)，Face 实拍图集拆进[面部](features/face.md)各节，MF_MatCap 接线并入 [MatCap](features/matcap.md)，窗口操作并入[总体介绍](guide/overview.md)。
+- 按当前源码同步按钮名称（描边与 Toon 页为“使用关卡选中角色”、面部新增“第二姿态”）和面部暗面下限 0.72 的说明。
+
 ## Face 文档整理
 
 - 按当前面部编辑器整理选槽、Single-SDF、Multi-SDF 双姿态烘焙和保存流程。
@@ -68,7 +76,7 @@
 
 ## 2026-12-03 MatCap 材质函数
 
-- 新派生材质使用共享的 `MF_MatCap`。函数覆盖相机空间投影、UV 变换、Mip 偏移、颜色和遮罩，并分别输出加法光泽与四种混合后的颜色。[材质函数接线](features/matcap-material-function.md)
+- 新派生材质使用共享的 `MF_MatCap`。函数覆盖相机空间投影、UV 变换、Mip 偏移、颜色和遮罩，并分别输出加法光泽与四种混合后的颜色。[材质函数接线](features/matcap.md)
 
 ## 2026-11-15 MatCap 法线与 GPU 验证
 

@@ -27,7 +27,7 @@ Face 随 [PR #15](https://github.com/AsuBTTS/PrincipledNPR/pull/15) 进入 `dev`
 | 光照与 Hair | 全局距离场遮挡和自发光已实测，Face 与 Hair 可各在自己的槽工作 | Face 的距离场路径不接收骨骼刘海投影。Hair 的独立发影槽使用美术布置的覆盖网格 |
 | 槽位与界面 | Face 可选槽、隔离、预览、应用和恢复继承；同槽被其他表面模块接管时报告冲突 | 属性字段中文化 |
 
-[实拍图集](../features/face-validation-gallery.md) · [槽位隔离](/generated/source/Documentation/Face/Validation/2026-12-10/RoleIsolation.json) · [双姿态重开](/generated/source/Documentation/Face/Validation/2026-12-10/DualPoseReopen.json) · [复拍逐帧检查](/generated/source/Documentation/Face/Validation/2026-12-11/RenderVerification.json)
+[实拍图集](../features/face.md) · [槽位隔离](/generated/source/Documentation/Face/Validation/2026-12-10/RoleIsolation.json) · [双姿态重开](/generated/source/Documentation/Face/Validation/2026-12-10/DualPoseReopen.json) · [复拍逐帧检查](/generated/source/Documentation/Face/Validation/2026-12-11/RenderVerification.json)
 
 ## 历史归档
 
