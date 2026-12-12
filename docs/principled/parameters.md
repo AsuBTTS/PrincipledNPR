@@ -126,7 +126,7 @@ Eye 颜色外观可继承风格，角色绑定提供眼球朝向和 UV 分区。
 
 ## Face 强类型设置
 
-Face 参数可在 Style Profile 中保存和继承，并在当前角色材质槽做局部覆盖。已验证范围和待接通的参数见 [Face 验收状态](../reference/face-validation.md)。
+Face 参数可在 Style Profile 中保存和继承，并在当前角色材质槽做局部覆盖。实现范围见 [Face 验收记录](../reference/face-validation.md)。
 
 | 字段 | 中文名称 | 单位 | 默认值 | 硬域 | 建议 | 启用条件 | 说明 |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -291,7 +291,7 @@ if(faceDeclarations.length!==faceFields.length || faceDeclarations.length!==(fac
   throw Error('Face 参数声明与契约字段数不同')
 }
 const faceDescriptions=new Map(faceFields.map(field=>[field.name,field]))
-generated+='\n## Face 强类型设置\n\nFace 参数可在 Style Profile 中保存和继承，并在当前角色材质槽做局部覆盖。已验证范围和待接通的参数见 [Face 验收状态](../reference/face-validation.md)。\n\n| 字段 | 中文名称 | 单位 | 默认值 | 硬域 | 建议 | 启用条件 | 说明 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n'
+generated+='\n## Face 强类型设置\n\nFace 参数可在 Style Profile 中保存和继承，并在当前角色材质槽做局部覆盖。实现范围见 [Face 验收记录](../reference/face-validation.md)。\n\n| 字段 | 中文名称 | 单位 | 默认值 | 硬域 | 建议 | 启用条件 | 说明 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n'
 for(const [,meta,type,name,initial] of faceDeclarations) {
   const field=faceDescriptions.get(name)
   const value=key=>meta.match(new RegExp(key+'\\s*=\\s*"([^"]*)"'))?.[1]??null
@@ -342,7 +342,8 @@ const documentationPages = [
  ['Documentation/Face/Implementation.md', 'docs/features/face.md'],
  ['Documentation/Face/Acceptance.md', 'docs/reference/face-validation.md'],
  ['Documentation/Face/WorkLog-2026-12-10.md', 'docs/reference/face-worklog.md'],
- ['Documentation/Face/DevValidation-2026-12-11.md', 'docs/features/face-validation-gallery.md'],
+ ['Documentation/Face/Gallery.md', 'docs/features/face-validation-gallery.md'],
+ ['Documentation/Face/DevValidation-2026-12-11.md', 'docs/reference/face-dev-validation.md'],
  ['Documentation/Eye/EyeParameters.v1.md', 'docs/developer/eye-parameters.md'],
  ['Documentation/Eye/Validation/OpticsProbe.md', 'docs/reference/eye-optics.md'],
  ['Documentation/Eye/Validation/Demo.md', 'docs/reference/eye-demo.md'],

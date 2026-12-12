@@ -12,9 +12,6 @@ hero:
     - theme: brand
       text: 了解系统
       link: /guide/overview
-    - theme: alt
-      text: 查看描边功能
-      link: /features/outline
 ---
 
 ## 从左侧目录开始

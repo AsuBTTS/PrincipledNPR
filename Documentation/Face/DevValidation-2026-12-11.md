@@ -1,4 +1,4 @@
-# Face 验收与矩阵图集
+# Face 验收与矩阵归档（2026-12-11）
 
 我们在 UE 5.8.3、Windows DX12 SM6 和 RTX 4060 Laptop GPU 上复查了 `dev` 的 `ab5b90c`。本页记录本轮复拍与打包结果，历史海报保留 12 月 9 日至 10 日的原图、测量和待处理项。
 
@@ -17,7 +17,7 @@
 
 [构建和回归日志摘录](Validation/2026-12-11/BuildAndRegression.json)
 
-## 最新 dev 复拍
+## dev 基线 ab5b90c 复拍
 
 我们沿用参考图集里的角色资源、机位、曝光和灯光条件。138 张实拍逐帧确认 10 个非 Face 槽保留原材质。带 UV 遮罩的横纵灯向矩阵有 42 张，与历史帧逐像素一致。无 UV 遮罩与固定主灯两组的头发和服装取样区仍有像素差，测量值保留在报告里。表情样本、发影投射和散射画面的局限仍见逐项验收状态。
 
@@ -44,7 +44,6 @@
 打开原始矩阵可以查看完整行列标注。
 
 - [固定主灯 · 角色水平和竖直转向](Validation/FixedKeyMatrix.png)
-- [固定主灯 · 保存版](Validation/FixedKeyMatrix.png)
 - [固定灯转角色 · 阴影调试](Validation/2026-12-11/History/FaceAnnotatedAtlas/04_固定灯转角色.png)
 - [头部水平旋转](Validation/2026-12-11/History/FaceTurnSweep/HeadYaw.png)
 - [保留 UV 遮罩 · Non-SDF / Single-SDF / Multi-SDF 横纵矩阵](Validation/2026-12-11/Dev/FaceDirectionMatrix/SDF方向对比矩阵.png)
@@ -54,11 +53,12 @@
 - [无 UV 遮罩 · 水平灯向](Validation/2026-12-11/History/FaceNoUVMatrix/水平灯向矩阵.png)
 - [无 UV 遮罩 · 竖直灯向](Validation/2026-12-11/History/FaceNoUVMatrix/竖直灯向矩阵.png)
 - [UV 遮罩开关 · 完整矩阵](Validation/UVMaskComparison.png)
-- [UV 遮罩开关 · 保存版](Validation/UVMaskComparison.png)
 - [水平极端灯向 · 实际效果与阴影权重](Validation/2026-12-11/History/FaceTurnSweep/LampHorizontal.png)
 - [竖直极端灯向 · 实际效果与阴影权重](Validation/2026-12-11/History/FaceTurnSweep/LampVertical.png)
 - [Single-SDF · 阈值图和镜像扫角](Validation/2026-12-10/SingleThreshold.png)
 - [关键案例与原始图层](Validation/DirectionalLayers.png)
+- [陈千语 · 正向灯 UV 距离图](Validation/ChenAtlasFront.png)
+- 脸颊折点调校：[早期影形](Validation/FaceCornerBefore.png) · [仅调整明暗](Validation/FaceCornerToneOnly.png) · [圆顺后的影形](Validation/FaceCornerAfter.png)
 - [陈千语 · 烘焙图集全层](Validation/2026-12-11/History/FaceAnnotatedAtlas/01_原始85层.png)
 - [烘焙图集 · 水平转灯](Validation/2026-12-11/History/FaceAnnotatedAtlas/02_水平转灯.png)
 - [烘焙图集 · 灯光升降](Validation/2026-12-11/History/FaceAnnotatedAtlas/03_灯高低.png)

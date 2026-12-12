@@ -1,5 +1,10 @@
 # 更新记录
 
+## Face 文档整理
+
+- 按当前面部编辑器整理选槽、Single-SDF、Multi-SDF 双姿态烘焙和保存流程。
+- 实拍图集按观察项目组织，旧矩阵和工作日志集中到参考资料。[Face 使用说明](features/face.md)
+
 ## 功能实拍图集
 
 - 新增基础颜色及 Toon Light 的陈千语侧视参数矩阵。
@@ -12,7 +17,7 @@
 ## Face 最新 dev 验收图集
 
 - 文档目录拆成“通用”和“特化”，Face 的使用说明、工作记录、验收和矩阵图集放在同一个入口。
-- 更新 138 张复拍的矩阵和 Win64 验收结果。Face 关卡打包回归通过，全项目 Cook 仍有引擎访问冲突。[Face 验收与矩阵图集](features/face-validation-gallery.md)
+- 更新 138 张复拍的矩阵和 Win64 验收结果。Face 关卡打包回归通过，全项目 Cook 仍有引擎访问冲突。[Face 验收与矩阵归档](reference/face-dev-validation.md)
 
 ## Hair 颜色、透射与覆盖
 

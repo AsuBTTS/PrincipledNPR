@@ -18,7 +18,7 @@
 | 功能 | 看哪组画面 |
 | --- | --- |
 | Eye | [陈千语多视角](eye.md)。原材质、Flat、Parallax、Refracted 和 POM 的角色对照，以及独立测试场景的实体分层结果。 |
-| Face | [脸部验收矩阵](face-validation-gallery.md)。横纵灯向、固定主灯转向、UV 遮罩、法线、散射和双姿态。 |
+| Face | [Face 实拍图集](face-validation-gallery.md)。横纵灯向、固定主灯转向、UV 遮罩、法线、散射和双姿态。 |
 | Hair Texture | [原发束与贴图高光](hair-texture.md)。同一陈千语发束材质槽的前后对照。 |
 | Hair Kajiya–Kay | [方向性高光](hair-kajiya-kay.md)。陈千语原发束与双层高光，另有球体转灯对照。 |
 | Hair Marschner | [三条光路](hair-marschner.md)。陈千语发束前后比较和 R、TT、TRT 分路证据。 |

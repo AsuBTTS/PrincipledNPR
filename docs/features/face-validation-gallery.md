@@ -1,80 +1,60 @@
-<!-- Generated from Documentation/Face/DevValidation-2026-12-11.md. Edit the original, then run npm run docs:generate. -->
+<!-- Generated from Documentation/Face/Gallery.md. Edit the original, then run npm run docs:generate. -->
 
-# Face 验收与矩阵图集
+# Face 实拍图集
 
-我们在 UE 5.8.3、Windows DX12 SM6 和 RTX 4060 Laptop GPU 上复查了 `dev` 的 `ab5b90c`。本页记录本轮复拍与打包结果，历史海报保留 12 月 9 日至 10 日的原图、测量和待处理项。
+看不同做法怎样改变脸上的明暗。以下角色画面来自 UE 5.8.3。方向矩阵保持相机和曝光一致，按行比较阴影方式，按列比较灯向或角色朝向。点击对应图片的原图链接可放大查看行列标注。
 
-[Face 使用说明](face.md) · [逐项验收状态](../reference/face-validation.md) · [历史工作记录](../reference/face-worklog.md)
+## 横向和纵向灯光
 
-## Win64 构建与打包
+Non-SDF 用法线与 UV 遮罩作为基准，Single 使用水平距离场，Multi 同时采样水平和高低角。水平组保持灯高 0°，竖直组保持水平角 0°。
 
-| 检查 | 结果 |
+![横向和纵向灯光下的 Non-SDF、Single-SDF 和 Multi-SDF](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceDirectionMatrix/SDF方向对比矩阵.png)
+
+[原图](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceDirectionMatrix/SDF方向对比矩阵.png) · [设置与取样](/generated/source/Documentation/Face/Validation/2026-12-11/FaceDirectionMatrix.json)
+
+## UV 遮罩开关
+
+每对左边保留遮罩，右边关闭遮罩。肤色贴图、法线、SDF 权重与曝光保持各自组内一致。
+
+![同光位的 UV 遮罩开关对照](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceNoUVMatrix/UV遮罩开关对照.png)
+
+[开关对照原图](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceNoUVMatrix/UV遮罩开关对照.png) · [无 UV 遮罩的完整方向矩阵](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceNoUVMatrix/SDF方向对比矩阵.png) · [设置与取样](/generated/source/Documentation/Face/Validation/2026-12-11/FaceNoUVMatrix.json)
+
+## 固定主灯，角色转身和俯仰
+
+方向灯固定在水平 +35°、高低 +28°。不带 SDF 的基准、不同 Single 设置和 Multi 设置并排展示。权重和柔度写在矩阵行标题中。
+
+![固定主灯下角色转身和俯仰的 SDF 对照](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceFixedKeyMatrix/固定主灯_角色朝向_SDF矩阵.png)
+
+[原图](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceFixedKeyMatrix/固定主灯_角色朝向_SDF矩阵.png) · [各行设置与取样](/generated/source/Documentation/Face/Validation/2026-12-11/FaceFixedKeyMatrix.json)
+
+## 法线与皮肤
+
+### 法线来源
+
+原始网格、球面、椭球面和自定义法线并排对照。前两行以 RGB 显示世界空间法线，后几行比较漫反射和镜面高光调节对最终画面的影响。
+
+![四种 Face 法线来源实拍](/generated/source/Documentation/Face/Validation/2026-12-10/NormalModes.png)
+
+[法线原图](/generated/source/Documentation/Face/Validation/2026-12-10/NormalModes.png)
+
+### 皮肤散射
+
+同机位比较 Native 和 Burley 的开关。试验中的灰块和颗粒保留在实拍图中。
+
+![Native 和 Burley 散射开关对照](/generated/source/Documentation/Face/Validation/2026-12-10/ScatterComparison.png)
+
+[散射原图](/generated/source/Documentation/Face/Validation/2026-12-10/ScatterComparison.png) · [取样记录](/generated/source/Documentation/Face/Validation/2026-12-10/ScatterComparisonMetrics.json)
+
+## 角色与其他设置
+
+| 对照 | 可以观察什么 |
 | --- | --- |
-| Win64 Editor 与 Game Development | 两项编译均通过 |
-| Face 验收关卡 Cook、Stage、Pak 和 Package | 通过，Cook 完成 579 个包 |
-| 打包版 `NPR.Face.RestoredMap` | 通过。读取烘焙的 R16F 图集、恢复动态材质，并确认显式零值与恢复继承 |
-| 编辑器定向回归 | 6 项通过，包含 Face 双姿态工作区、Hair 编辑器流程与 Toon 窄窗口渲染 |
-| 全资产 Cook | 两次均因引擎访问冲突失败，UAT 返回 25 |
-| 全部关卡及其依赖 Cook | 同样因引擎访问冲突失败，具体触发资产尚未定位 |
+| [Wanderer 不同灯向](/generated/source/Documentation/Face/Validation/2026-12-10/WandererFace.png) | 另一套脸部网格和 UV 的 45 层烘焙结果 |
+| [Single 八方向扫角](/generated/source/Documentation/Face/Validation/2026-12-10/SingleThreshold.png) | 左右响应与背向、极点回退，独立右图使用测试素材 |
+| [头部水平转向](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceTurnSweep/HeadYaw.png) | 同一朝向的 Beauty 和阴影权重 |
+| [接收阴影与自发光](/generated/source/Documentation/Face/Validation/2026-12-10/LightingControls.png) | 从静态遮挡接收阴影，以及独立调节自发光 |
+| [Face 与 Hair 同场](/generated/source/Documentation/Face/Validation/2026-12-10/FaceHairMatrix.png) | 面部和头发在各自材质槽启用、关闭 |
+| [双姿态图集与动画抽帧](/generated/source/Documentation/Face/Validation/2026-12-10/DualPoseAnimation.png) | 该样例在动画帧变化下的取样连续性，样本的下颌位移为 0.014 cm |
 
-[构建和回归日志摘录](/generated/source/Documentation/Face/Validation/2026-12-11/BuildAndRegression.json)
-
-## 最新 dev 复拍
-
-我们沿用参考图集里的角色资源、机位、曝光和灯光条件。138 张实拍逐帧确认 10 个非 Face 槽保留原材质。带 UV 遮罩的横纵灯向矩阵有 42 张，与历史帧逐像素一致。无 UV 遮罩与固定主灯两组的头发和服装取样区仍有像素差，测量值保留在报告里。表情样本、发影投射和散射画面的局限仍见逐项验收状态。
-
-[逐帧对照摘要](/generated/source/Documentation/Face/Validation/2026-12-11/RenderVerification.json) · [有遮罩取样](/generated/source/Documentation/Face/Validation/2026-12-11/FaceDirectionMatrix.json) · [无罩取样](/generated/source/Documentation/Face/Validation/2026-12-11/FaceNoUVMatrix.json) · [固定主灯取样](/generated/source/Documentation/Face/Validation/2026-12-11/FaceFixedKeyMatrix.json)
-
-### 保留 UV 遮罩 · 横纵灯向复拍
-
-![保留 UV 遮罩 · 横纵灯向复拍](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceDirectionMatrix/SDF方向对比矩阵.png)
-
-### 无 UV 遮罩 · 横纵灯向复拍
-
-![无 UV 遮罩 · 横纵灯向复拍](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceNoUVMatrix/SDF方向对比矩阵.png)
-
-### UV 遮罩开关 · 同机位复拍
-
-![UV 遮罩开关 · 同机位复拍](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceNoUVMatrix/UV遮罩开关对照.png)
-
-### 固定主灯 · 角色水平旋转与俯仰复拍
-
-![固定主灯 · 角色水平旋转与俯仰复拍](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceFixedKeyMatrix/固定主灯_角色朝向_SDF矩阵.png)
-
-## 历史矩阵与工作海报
-
-打开原始矩阵可以查看完整行列标注。
-
-- [固定主灯 · 角色水平和竖直转向](/generated/source/Documentation/Face/Validation/FixedKeyMatrix.png)
-- [固定主灯 · 保存版](/generated/source/Documentation/Face/Validation/FixedKeyMatrix.png)
-- [固定灯转角色 · 阴影调试](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceAnnotatedAtlas/04_固定灯转角色.png)
-- [头部水平旋转](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceTurnSweep/HeadYaw.png)
-- [保留 UV 遮罩 · Non-SDF / Single-SDF / Multi-SDF 横纵矩阵](/generated/source/Documentation/Face/Validation/2026-12-11/Dev/FaceDirectionMatrix/SDF方向对比矩阵.png)
-- [保留 UV 遮罩 · 水平灯向](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceDirectionMatrix/水平灯向矩阵.png)
-- [保留 UV 遮罩 · 竖直灯向](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceDirectionMatrix/竖直灯向矩阵.png)
-- [无 UV 遮罩 · Non-SDF / Single-SDF / Multi-SDF 横纵矩阵](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceNoUVMatrix/SDF方向对比矩阵.png)
-- [无 UV 遮罩 · 水平灯向](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceNoUVMatrix/水平灯向矩阵.png)
-- [无 UV 遮罩 · 竖直灯向](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceNoUVMatrix/竖直灯向矩阵.png)
-- [UV 遮罩开关 · 完整矩阵](/generated/source/Documentation/Face/Validation/UVMaskComparison.png)
-- [UV 遮罩开关 · 保存版](/generated/source/Documentation/Face/Validation/UVMaskComparison.png)
-- [水平极端灯向 · 实际效果与阴影权重](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceTurnSweep/LampHorizontal.png)
-- [竖直极端灯向 · 实际效果与阴影权重](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceTurnSweep/LampVertical.png)
-- [Single-SDF · 阈值图和镜像扫角](/generated/source/Documentation/Face/Validation/2026-12-10/SingleThreshold.png)
-- [关键案例与原始图层](/generated/source/Documentation/Face/Validation/DirectionalLayers.png)
-- [陈千语 · 烘焙图集全层](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceAnnotatedAtlas/01_原始85层.png)
-- [烘焙图集 · 水平转灯](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceAnnotatedAtlas/02_水平转灯.png)
-- [烘焙图集 · 灯光升降](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceAnnotatedAtlas/03_灯高低.png)
-- [阴影路径拆分](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceAnnotatedAtlas/05_路径拆分.png)
-- [法线代理与 SDF 隔离](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceTurnSweep/SourceIsolation.png)
-- [Wanderer · 第二种脸型](/generated/source/Documentation/Face/Validation/2026-12-10/WandererFace.png)
-- [法线来源与漫反射／镜面权重](/generated/source/Documentation/Face/Validation/2026-12-10/NormalModes.png)
-- [Blendable GBuffer · 散射早期实拍](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceScatterComparisonTAA/FaceScatterComparison.png)
-- [Adaptive GBuffer · 散射复拍](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceScatterAdaptiveWarmed/FaceScatterComparison.png)
-- [接收阴影与自发光](/generated/source/Documentation/Face/Validation/2026-12-10/LightingControls.png)
-- [Face 与 Hair · 分别切换](/generated/source/Documentation/Face/Validation/2026-12-10/FaceHairMatrix.png)
-- [双姿态动画抽帧 · 下颌样本局限保留](/generated/source/Documentation/Face/Validation/2026-12-10/DualPoseAnimation.png)
-- [Face 编辑器操作 · 序号与红框](/generated/source/Documentation/Face/Validation/2026-12-11/History/FaceWalkthrough/Face编辑器操作标注.png)
-
-[历史工作交付海报原图](/generated/source/Documentation/Face/Validation/2026-12-11/FacePoster.png) · [海报原图来源和哈希](/generated/source/Documentation/Face/Validation/2026-12-11/PosterSources.json) · [矩阵来源和哈希](/generated/source/Documentation/Face/Validation/2026-12-11/MatrixSources.json)
-
-![Face 特化材质工作交付海报](/generated/source/Documentation/Face/Validation/2026-12-11/FacePoster.png)
+[Face 使用说明](face.md) · [验收与复拍记录](../reference/face-validation.md)

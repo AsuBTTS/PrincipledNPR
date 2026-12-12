@@ -31,9 +31,7 @@ export default withMermaid(defineConfig({
           { text: 'Eye 眼睛特化', link: '/features/eye' },
           {
             text: 'Face 面部特化', link: '/features/face', collapsed: false, items: [
-              { text: '验收与矩阵图集', link: '/features/face-validation-gallery' },
-              { text: '逐项验收状态', link: '/reference/face-validation' },
-              { text: '历史工作记录', link: '/reference/face-worklog' }
+              { text: 'Face 实拍图集', link: '/features/face-validation-gallery' }
             ]
           },
           { ...section('Hair 头发特化', [
@@ -46,7 +44,7 @@ export default withMermaid(defineConfig({
       { text: '功能实拍图集', link: '/features/gallery' },
       { text: '统一效果工作区', link: '/guides/npr-workspace' },
       section('开发者', [['项目架构设计','/architecture/项目架构设计'],['项目开发说明与约束','/developer/项目开发说明与约束'],['渲染管线','/developer/shader-pipeline'],['参数契约与校验','/developer/parameter-schema'],['文档写作原则','/developer/文档写作原则']]),
-      section('参考资料', [['lilToon 源码对照','/reference/liltoon-comparison'],['既有技术资料','/reference/legacy'],['实现状态与证据','/reference/status'],['Toon Light 验证','/reference/toon-validation'],['MatCap 验证','/reference/matcap-validation'],['Eye GPU 原型验证','/reference/eye-optics'],['Eye 关卡实测','/reference/eye-demo'],['文档开发','/reference/documentation']])
+      section('参考资料', [['lilToon 源码对照','/reference/liltoon-comparison'],['既有技术资料','/reference/legacy'],['实现状态与证据','/reference/status'],['Face 验收记录','/reference/face-validation'],['Toon Light 验证','/reference/toon-validation'],['MatCap 验证','/reference/matcap-validation'],['Eye GPU 原型验证','/reference/eye-optics'],['Eye 关卡实测','/reference/eye-demo'],['文档开发','/reference/documentation']])
     ],
     search: { provider: 'local', options: { locales: { root: { translations: { button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' }, modal: { noResultsText: '没有找到结果', resetButtonTitle: '清除搜索', footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' } } } } } } },
     outline: { label: '本页目录', level: [2,3] }, docFooter: { prev: '上一页', next: '下一页' },
