@@ -4,24 +4,16 @@
 
 Face 用于调节面部贴图、法线、灯向阴影和皮肤响应。我们可以给每个面部材质槽选一套共享风格，也可以只为当前角色微调。当前状态为**开发中**。陈千语和第二种脸型 Wanderer 已经验证了转灯、转身时的 SDF 影形，原生散射、多角色隔离和打包也有 UE 实测；表情样本、头发投影和散射画面问题仍待处理。[Issue #6 验收记录](../reference/face-validation.md)
 
-## 在 NPR 调制窗口操作
+## 实现方式与选择
 
-![Face 工作区截图，红框编号对应下方六步](/generated/source/Documentation/Face/Guide/Workspace.png)
+| 想调整什么 | 选择 |
+| --- | --- |
+| 只修亮面圆润程度 | 调整法线；漫反射与镜面分别校正 |
+| 保持左右转灯的画法 | Single-SDF，使用水平距离场或方向阈值 |
+| 高低灯向和不同姿态都参与 | Multi-SDF，按角度与姿态查 UV 距离图集 |
+| 调整皮肤明暗柔和度 | 选择 Wrap、Burley 或 Native，结合当前后端条件 |
 
-图为 UE 5.8.3 中的陈千语验证关卡。下方局部图取自同一界面的不同滚动位置。[原始工作区截图](/generated/source/Documentation/Face/Guide/WorkspaceRaw.jpg) · [SDF 设置](/generated/source/Documentation/Face/Guide/SDFSettingsRaw.jpg) · [烘焙设置](/generated/source/Documentation/Face/Guide/BakeSettingsRaw.jpg) · [调试菜单](/generated/source/Documentation/Face/Guide/DebugMenuRaw.jpg)
-
-这组截图拍于 12-10 界面精简之前，按钮文字略有不同。精简后的界面如下，顶栏分为「烘焙 / 预览 / 预设」三组，槽位按“槽号 + 材质槽名”列出：
-
-![12-10 精简后的 Face 页，自动化测试保存的真实截图](/generated/source/Documentation/Face/Validation/2026-12-10/WorkspaceDualPose.png)
-
-1. **读取角色。** 在关卡中选中角色，打开「窗口 → NPR 调制 → 特化 → 面部」，点击「读取角色」。
-2. **选面部材质槽。** 从右侧选面部槽，勾选「隔离」，在中间的预览中确认脸部覆盖范围。
-3. **设置风格和主灯。** 选共享 Style Profile，或直接改当前槽。设置头骨或 Socket 和头部局部坐标。选择方向灯，或填写备用灯向。顶部六种组合预设可作为起点，应用预设后可以继续改开关和权重。
-4. **选用或烘焙图集。** 已有图集可以直接指定。需要新建时，展开「Multi-SDF 烘焙」填写 UV、角度和分辨率，再点「烘焙 · 网格姿态」或「烘焙 · 手绘图」。陈千语的面部 UV 有重叠，重烘这个样例时使用「Use Frontmost UV」保留最靠前的接收面。
-5. **预览和检查。** 点「预览 · 转动灯光」检查光向变化，用「原材质对比」查看调整前后。调试下拉框提供漫反射法线、距离场、阴影权重和散射四项。检查后切回 Beauty。
-6. **应用和保存。** 点击「应用」把配置写入关卡角色，再保存关卡。「恢复继承」会清空本槽覆盖，重新读取共享风格。
-
-使用指定的方向灯时，组件在网格更新后按头部局部方向选择图集层。权重为 0 的效果退出计算，全部有效贡献归零时该槽恢复原材质。Face 调制页使用现有对照和隔离视口。当前 Face 主材质占用所选槽，已由其他表面模块接管的同槽会显示冲突。
+![Face · 面部阴影与散射](/images/parameters/face.svg)
 
 ## 实际效果对照
 
@@ -85,6 +77,25 @@ Face 用于调节面部贴图、法线、灯向阴影和皮肤响应。我们可
 ## Style Profile 参数
 
 新建 Style Profile 或读取缺少 Face 字段的旧风格时，五项开关默认关闭。每一项权重的取值为 0 到 1。六种组合预设写入普通开关和权重，所以应用后可以继续改动。覆盖接口记录字段名，填 0 仍表示覆盖。移除该字段名后将重新读取共享风格的值。字段的默认值、单位、硬域、推荐值和显示条件见 [Face 参数契约](/generated/source/Documentation/Face/FaceParameters.v1.json) 和[生成参数页](../principled/parameters.md)。
+
+## 在 NPR 调制窗口操作
+
+![Face 工作区截图，红框编号对应下方六步](/generated/source/Documentation/Face/Guide/Workspace.png)
+
+图为 UE 5.8.3 中的陈千语验证关卡。下方局部图取自同一界面的不同滚动位置。[原始工作区截图](/generated/source/Documentation/Face/Guide/WorkspaceRaw.jpg) · [SDF 设置](/generated/source/Documentation/Face/Guide/SDFSettingsRaw.jpg) · [烘焙设置](/generated/source/Documentation/Face/Guide/BakeSettingsRaw.jpg) · [调试菜单](/generated/source/Documentation/Face/Guide/DebugMenuRaw.jpg)
+
+这组截图拍于 12-10 界面精简之前，按钮文字略有不同。精简后的界面如下，顶栏分为「烘焙 / 预览 / 预设」三组，槽位按“槽号 + 材质槽名”列出：
+
+![12-10 精简后的 Face 页，自动化测试保存的真实截图](/generated/source/Documentation/Face/Validation/2026-12-10/WorkspaceDualPose.png)
+
+1. **读取角色。** 在关卡中选中角色，打开「窗口 → NPR 调制 → 特化 → 面部」，点击「读取角色」。
+2. **选面部材质槽。** 从右侧选面部槽，勾选「隔离」，在中间的预览中确认脸部覆盖范围。
+3. **设置风格和主灯。** 选共享 Style Profile，或直接改当前槽。设置头骨或 Socket 和头部局部坐标。选择方向灯，或填写备用灯向。顶部六种组合预设可作为起点，应用预设后可以继续改开关和权重。
+4. **选用或烘焙图集。** 已有图集可以直接指定。需要新建时，展开「Multi-SDF 烘焙」填写 UV、角度和分辨率，再点「烘焙 · 网格姿态」或「烘焙 · 手绘图」。陈千语的面部 UV 有重叠，重烘这个样例时使用「Use Frontmost UV」保留最靠前的接收面。
+5. **预览和检查。** 点「预览 · 转动灯光」检查光向变化，用「原材质对比」查看调整前后。调试下拉框提供漫反射法线、距离场、阴影权重和散射四项。检查后切回 Beauty。
+6. **应用和保存。** 点击「应用」把配置写入关卡角色，再保存关卡。「恢复继承」会清空本槽覆盖，重新读取共享风格。
+
+使用指定的方向灯时，组件在网格更新后按头部局部方向选择图集层。权重为 0 的效果退出计算，全部有效贡献归零时该槽恢复原材质。Face 调制页使用现有对照和隔离视口。当前 Face 主材质占用所选槽，已由其他表面模块接管的同槽会显示冲突。
 
 ## UE 实测记录
 

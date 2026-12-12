@@ -1,22 +1,14 @@
 # 参数映射与控制粒度
 
-## 全局语义链路（开发中）
+## 先查功能，再查写入位置
+
+共享语义按契约和已接通的适配器解析。Toon 使用自己的映射与后端包，面部、眼睛、头发和描边使用模块控制。入口见[功能与后端对照](overview.md)。
+
+参数覆盖以稳定 ID 为键。缺字段时读上一层，写入 0 时保留这个值。恢复继承会删除本层字段。硬域用于校验，推荐范围用于调节参考。
 
 ```text
-资产事实 + PBR 表面输入 + Material Semantics + Style Semantics
-→ 稀疏 Resolve → Capability Check → Backend Mapping / Calibration
-→ Immutable Backend Package → MIC / MID Bundle
+视觉控制 → 读取共享值与逐槽覆写 → 检查当前材质输入 → 转换单位 → 写入后端
 ```
-
-契约覆盖顺序是 `SchemaDefaults → MaterialDefaults → StyleDefaults → StyleMaterialPatch → InstancePatch → RuntimeTransientPatch`。该顺序是设计契约，完整解析器尚未实现；目前没有完整 MaterialDefaults 数值集合，不应自行补猜。
-
-Patch 以稳定 ID 为键，`isSet=false` 或缺字段表示继承，`0` 是有效值，Reset 删除本层字段。硬域非法应报错，不静默 clamp；推荐域只给诊断。JSON 与 C++ 分别使用 `isSet/value` 和 `bIsSet/Value`，尚无完整自动导入转换。
-
-```json
-{ "TerminatorDotCenter": { "isSet": true, "value": 0 } }
-```
-
-S58 中交界坐标候选 `u=(tau+1)/2` 仅在限定条件下坐标精确，不证明 LUT、AA、最终外观精确。高光角宽需拟合 Roughness + SpecularRamp，禁止采用 `size=1-roughness`。Face 逐灯 terminator 替换受公开接口限制；主光 PatternUV offset bridge 是近似候选，需测试量化和 wrap 接缝。所有现有映射条件逐项列在[自动表](./parameters.md)。
 
 ## Rim Light 四项参数映射（第②步）
 

@@ -33,7 +33,7 @@
 
 `NPRMatCapGraph::Add` 为派生材质连接 `MF_MatCap`，并继续使用现有纹理、染色、混合权重、法线影响和透视修正参数名。MatCap 面板和运行时逐槽参数支持 UV、Mip、强度、遮罩及混合控制。已有的内联 MatCap 材质在使用默认参数时继续沿用旧图，需要新增控制时，编辑器在派生图中接入共享函数并保留原表面及其他已应用效果。
 
-函数资产保存在插件 Content 中。用 `Tools/create_matcap_function.py` 可以在没有该资产的工作区从原生节点生成它。已有资产按路径与归属标记识别，保留编辑过的内容。参数设计与 WebGL 验证见[第一阶段研究](Research/Phase1.md)，旧版资产的 UE 5.8.4 验证见[验证记录](Validation.md)。
+函数资产保存在插件 Content 中。用 `Tools/create_matcap_function.py` 可以在没有该资产的工作区从原生节点生成它。已有资产按路径与归属标记识别，保留编辑过的内容。材质图及构建记录见[验证记录](Validation.md)。
 
 ## 本轮 UE 验证
 

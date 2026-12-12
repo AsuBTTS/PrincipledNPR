@@ -39,7 +39,8 @@
     "status": "已实现并验证",
     "evidence": [
       "Documentation/Outline/Temporal/Acceptance.json",
-      "Documentation/Outline/Temporal/抖动修复报告.md"
+      "Documentation/Outline/Temporal/抖动修复报告.md",
+      "Documentation/Outline/Guide/OutlineWidthMatrix.json"
     ]
   },
   {

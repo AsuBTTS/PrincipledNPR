@@ -4,6 +4,12 @@
 
 **已实现并验证。** Hair 的四个模型共享发轴、根梢染色和发束遮蔽。角色可单独调整发色、加逆光，以及控制眼眉前的刘海透显和落在面部的独立发影。
 
+## 实现方式与选择
+
+这页讲四个模型共用的颜色与发轴，以及不同发束槽的透射和覆盖。先在 [Hair 总览](hair.md) 选方法，再回来检查素材和材质槽。
+
+![Hair · 发轴决定光带方向](/images/parameters/hair.svg)
+
 ## 从材质槽开始
 
 1. 在编辑器选中角色，打开 **窗口 → NPR 调制 → Specialized NPR → Hair · 头发**。选择头发材质槽并启用 Hair，然后选 [Texture](hair-texture.md)、[Kajiya–Kay](hair-kajiya-kay.md)、[Marschner](hair-marschner.md) 或 [Yan Fur](hair-yan-fur.md)。

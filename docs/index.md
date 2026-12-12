@@ -10,8 +10,8 @@ hero:
     alt: 青绿色调的初音未来插画，手边托着一颗青绿色光球
   actions:
     - theme: brand
-      text: 开始使用
-      link: /guide/quick-start
+      text: 了解系统
+      link: /guide/overview
     - theme: alt
       text: 查看描边功能
       link: /features/outline
@@ -19,7 +19,7 @@ hero:
 
 ## 从左侧目录开始
 
-我们把文档按用途放在左侧分组里。第一次打开工程，可以先读[系统介绍](./guide/introduction.md)、[安装与环境](./guide/installation.md)和[快速开始](./guide/quick-start.md)；需要调整描边、明暗或反光时，可以在“通用”找对应功能；面部、眼睛和头发的独立编辑流程放在“特化”。Face 的使用说明和验收图集从同一组进入。想了解插件实现，可以继续看“开发者”。点击分组标题可以展开或收起，点击页面名称即可跳转。
+我们把文档按用途放在左侧分组里。第一次打开工程，可以先读[系统介绍](./guide/introduction.md)、[安装与环境](./guide/installation.md)和[总体介绍](./guide/overview.md)；需要调整描边、明暗或反光时，可以在“通用”找对应功能；面部、眼睛和头发的独立编辑流程放在“特化”。Face 的使用说明和验收图集从同一组进入。想了解插件实现，可以继续看“开发者”。点击分组标题可以展开或收起，点击页面名称即可跳转。
 
 ## 我们做到哪一步了
 

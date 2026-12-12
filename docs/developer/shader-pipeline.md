@@ -1,5 +1,16 @@
 # 渲染管线
 
+
+## 入口和职责
+
+| 层 | 在哪里看 | 做什么 |
+| --- | --- | --- |
+| 编辑器 | `NPREditor` | 选择角色和材质槽，提供预览、烘焙和保存入口 |
+| 数据与绑定 | `NPRRuntime` | 保存风格参数、局部覆盖与资源引用，随关卡加载恢复各槽配置 |
+| 材质和后端 | 插件 Content 及对应构建工具 | 生成材质函数、材质实例和样本资源，执行材质与描边计算 |
+
+完整模块关系见[项目架构设计](../architecture/项目架构设计.md)。下面按渲染功能列出具体路径。
+
 ## Hair Texture
 
 `NPRHairMaterialBuilder` 在派生材质的底色与自发光引脚上组合根梢染色和两层绘制高光。材质节点负责纹理采样、乘色和插值，小段 HLSL 负责方向退化、UV 变换和混合枚举。通用光泽继续使用独立的 MatCap。[Hair Texture](../features/hair-texture.md)
@@ -90,9 +101,7 @@ S58 Toon Light 已实现五参数解析、曲线生成与材质包构造；角�
 
 CPU 参考、原生 FP16/双线性采样参考和真实 HDR GPU 输出分别检查；默认 64 分辨率不能保证转折点与数学函数逐点相同。参数、操作、原始高级入口与当前验证范围见 [Toon Light](../features/toon-shading.md)。
 
-2026-10-28 的 [Toon GPU 调研](../research/toon-bsdf-gpu.md)使用独立工程和临时材质节点，直接连接原生 Toon BSDF；Profile 曲线在测试开始前生成，运行中使用 MID 参数或预制材质切换。Rim/Outline 对照复用既有函数和控制器，没有新增 HLSL 文件或独立渲染 Pass。73 张捕获验证指定静态场景的原生响应与组合，记录了自影对负阈值的限制，不代替完整语义后端或生产验收。
 
-[实时 Profile 研究](../research/toon-profile-mechanism.md)追踪到 CPU 曲线 → FP16 缓冲 → native atlas compute → View 采样的路径。109 次动态更新没有新增 Shader 编译，但通知会使当前全局图集失效并重建所有层。夹具使用原生材质节点和资源更新入口，两段无参数 RDG 命令只用于 GPU 时间戳；没有新增着色算法、HLSL 或生产渲染阶段。Editor 和游戏 Runtime 能力边界分别记录，生产模块未接入该实验。
 
 
 ## Rim 的原表面派生

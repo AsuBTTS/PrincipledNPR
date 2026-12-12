@@ -23,6 +23,8 @@
 
 ## 当前文档维护入口
 
+- `Documentation/文档写作原则.md`：Wiki 的组织顺序、写作表达、状态和图像验证要求。
+
 - `Documentation/项目架构设计.md`：模块分工、现有组合方式和实现范围。
 - `Documentation/项目开发说明与约束.md`：每个模块的开发约束、兼容和检查方式。
 - `Documentation/NPR调制插件使用说明.md`：实际窗口、预览、保存和未接通入口。

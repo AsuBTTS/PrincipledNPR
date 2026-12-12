@@ -11,7 +11,7 @@
 | General NPR 与 Specialized NPR 导航 | 已实现并验证 | 2026-11-26 UE 5.8.3 Editor 构建、原生界面切换、角色材质槽跳转和六项既有自动化通过，见[通用与特化导航验证](../guides/npr-workspace.md#_7-通用与特化导航验证) |
 | 完整 Principled 参数链路 | 开发中 | 完整契约仍为 Draft / Uncalibrated；五个 Generic Toon 参数已有解析、Adapter 与不可变资源绑定，Face/Hair 等专用 Resolver/Adapter 未完成 |
 | Face 特化材质 | 开发中 | 已接入距离图集、三路阴影、逐槽角色材质和工作区。原生散射和兼容范围按实际验证记录，见[Face](../features/face.md) |
-| Toon Light Generic 后端与编辑页 | 已实现并验证 | 2026-10-28 至 29，UE 5.8.3 / RTX 4060 / DX12 SM6；Editor/Game 构建、13 项自动化、最后 2 项 UI 复测、23 张 HDR 捕获、Cook 及独立 Game 两项绑定/模型切换通过。高光仍为参考近似，完整 S58、动画、多 LOD、冷 PSO 与生产性能未验收，见[本轮验证](toon-validation.md)；旧隔离实验另见[GPU 调研](../research/toon-bsdf-gpu.md) |
+| Toon Light Generic 后端与编辑页 | 已实现并验证 | 2026-10-28 至 29，UE 5.8.3 / RTX 4060 / DX12 SM6；Editor/Game 构建、13 项自动化、最后 2 项 UI 复测、23 张 HDR 捕获、Cook 及独立 Game 两项绑定/模型切换通过。高光仍为参考近似，完整 S58、动画、多 LOD、冷 PSO 与生产性能未验收，见[本轮验证](toon-validation.md) |
 | Surface Master Family / Recipe 组合 | 已实现并验证 | 2026-10-22 UE 5.8.3 / DX12 SM6；主工程两项新自动化、90 项实际资产检查、17 张真实球体捕获；BaseColor/Normal 保持、HDR 贡献相加、Toon+Rim 单槽及两种 Outline 共存通过；未覆盖角色、完整语义 Resolver、Cook 或性能，见 [Surface](../features/surface-material.md)与[执行记录](/generated/source/Documentation/Surface/ImplementationValidation.json) |
 | Rim Light 独立材质 | 已实现并验证 | 2026-10-22 Windows / UE 5.8.3 / DX12 SM6，静态球体四项变化的八张真实图像、八项门禁及人工查看；不覆盖角色、阴影、动画、时域或 Cook，见[图像记录](/generated/source/Documentation/RimLight/BindingValidation/ImageMetrics.json) |
 | Rim Light ② 参数暴露与契约 | 已实现并验证 | 2026-10-22 Windows / UE 5.8.3；27 项离线交叉检查、34 项实际资产只读检查及 C++ MaterialContract 用例通过；Game/Editor 构建通过；早期 Game 启动失败记录保留，最新 Editor 验证已补齐用例执行 |

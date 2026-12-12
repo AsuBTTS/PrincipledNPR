@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="445" viewBox="0 0 880 445" role="img" aria-labelledby="title"><title id="title">Outline · 两种线宽</title><rect width="880" height="445" rx="12" fill="#142020"/><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><text x="28" y="39" fill="#eef5f2" font-size="23">Outline · 两种线宽</text><rect x="28" y="57" width="824" height="46" rx="5" fill="#1c3030" stroke="#3f5b57"/><text x="45" y="86" fill="#a2d4c7" font-size="17">外壳描边</text><path d="M143 80h27m-7 -5 7 5 -7 5" fill="none" stroke="#83b8a9"/><text x="184" y="86" fill="#e6efea" font-size="16">顶点法线 + 厘米外扩 → 反向壳 → 留下外缘</text><rect x="28" y="119" width="824" height="46" rx="5" fill="#1c3030" stroke="#3f5b57"/><text x="45" y="148" fill="#a2d4c7" font-size="17">屏幕空间</text><path d="M143 142h27m-7 -5 7 5 -7 5" fill="none" stroke="#83b8a9"/><text x="184" y="148" fill="#e6efea" font-size="16">CustomDepth / Stencil → 像素邻域 → 屏幕后处理</text><rect x="28" y="181" width="824" height="46" rx="5" fill="#1c3030" stroke="#3f5b57"/><text x="45" y="210" fill="#a2d4c7" font-size="17">局部控制</text><path d="M143 204h27m-7 -5 7 5 -7 5" fill="none" stroke="#83b8a9"/><text x="184" y="210" fill="#e6efea" font-size="16">角色底值 × 局部宽度与遮罩 → 逐 Mesh / 槽覆盖</text><g font-size="15" fill="#e6efea">
+<text x="48" y="264">横截面：沿法线推外壳</text>
+<circle cx="178" cy="344" r="45" fill="#344747" stroke="#d0dfdc"/>
+<circle cx="178" cy="344" r="59" fill="none" stroke="#83b8a9" stroke-width="3"/>
+<path d="M223 344h14m-5-4 5 4-5 4m-54-49v-14m-4 5 4-5 4 5" stroke="#e3cc8e" fill="none" stroke-width="2"/>
+<text x="254" y="349">外扩距离 cm</text>
+<text x="464" y="264">像素网格：在标记边界外找邻居</text>
+<path d="M486 286h300v120H486z" fill="#1c3030" stroke="#56706b"/>
+<path d="M486 326h300m-300 40h300m-240-80v120m60-120v120m60-120v120m60-120v120" stroke="#56706b"/>
+<path d="M546 326h120v80H546z" fill="#354c4b"/>
+<path d="M486 326h60v80h-60zM546 286h120v40H546zM666 326h60v80h-60z" fill="#83b8a9" fill-opacity=".63"/>
+<text x="488" y="429">青色单元示意屏幕描边覆盖</text></g></g></svg>

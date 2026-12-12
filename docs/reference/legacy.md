@@ -41,3 +41,7 @@
 | Surface 实现与验收 | `Documentation/Surface/`；保留组合契约、实际资产审查和 GPU 捕获 |
 
 历史资料中的“当前”指各自编写日期；当前功能状态见[状态页](./status.md)。旧图、旧计划和失败尝试不会被重命名为本轮新验收。
+
+## 仓库里的研究原文
+
+已完成的 Toon 与 MatCap 研究保存于仓库的 `Documentation/Research/` 和 `Documentation/MatCap/Research/`。开发者目录以现行架构、参数契约和复跑入口为主。

@@ -1,0 +1,134 @@
+{
+  "engine": "5.8.3-58210709+++UE5+Release-5.8",
+  "asset": "/Game/EndfieldRender/Character/Qianyu/SKM_Chen",
+  "captures": [
+    {
+      "id": "Yaw30_Off",
+      "angle_deg": 30,
+      "width": 0,
+      "unit": "",
+      "sha256": "dbe90c573403b44e09d5e4ce28bcadcf3c28318052527bddaa5fc3f5cdfdeabe"
+    },
+    {
+      "id": "Yaw30_Screen1",
+      "angle_deg": 30,
+      "width": 1,
+      "unit": "px",
+      "sha256": "430e67f51aaead20f14c66cb8138b8742ab72a6607a11bd6368af1e2f7fd58b7",
+      "green_outline_pixels": 2197
+    },
+    {
+      "id": "Yaw30_Screen3",
+      "angle_deg": 30,
+      "width": 3,
+      "unit": "px",
+      "sha256": "f5de3a5cf6b71834f8a1183ed3669478aa36f9c2fa4c76eccd80065f43930fa5",
+      "green_outline_pixels": 4409
+    },
+    {
+      "id": "Yaw30_Screen6",
+      "angle_deg": 30,
+      "width": 6,
+      "unit": "px",
+      "sha256": "83eb4bed0be9b46ce19fdc0796d078d4d9ad7e95a21f006307e55a7ef68a8816",
+      "green_outline_pixels": 8188
+    },
+    {
+      "id": "Yaw30_Hull20",
+      "angle_deg": 30,
+      "width": 0.2,
+      "unit": "cm",
+      "sha256": "00acc26414e6ad643fdd8b1a4bf3041d3a8eed9c0c222a424e3962990c0d5f6e",
+      "green_outline_pixels": 2200
+    },
+    {
+      "id": "Yaw30_Hull60",
+      "angle_deg": 30,
+      "width": 0.6,
+      "unit": "cm",
+      "sha256": "2e1614c8402ad86093c17f984a59e2917670162065d949760fb5ee491fceaaa3",
+      "green_outline_pixels": 4966
+    },
+    {
+      "id": "Yaw30_Hull120",
+      "angle_deg": 30,
+      "width": 1.2,
+      "unit": "cm",
+      "sha256": "ecc5261a5e4df809b30028b9ecb5830b2644fd6d272a76e444852f81eebbc99f",
+      "green_outline_pixels": 7994
+    },
+    {
+      "id": "Yaw45_Off",
+      "angle_deg": 45,
+      "width": 0,
+      "unit": "",
+      "sha256": "ffe5e1a56b73d28bf57598de43f43f49214c373001c3b6f5af82b5959d2a3ce9"
+    },
+    {
+      "id": "Yaw45_Screen1",
+      "angle_deg": 45,
+      "width": 1,
+      "unit": "px",
+      "sha256": "c6ca47202d76c572eff3d8d96105e36fe58ec3aa7bae1434b55c26d283e00ac6",
+      "green_outline_pixels": 2000
+    },
+    {
+      "id": "Yaw45_Screen3",
+      "angle_deg": 45,
+      "width": 3,
+      "unit": "px",
+      "sha256": "791b869341f7eb157e5619fee6ebc340cbf6a99d67f3de72052247e454792214",
+      "green_outline_pixels": 4070
+    },
+    {
+      "id": "Yaw45_Screen6",
+      "angle_deg": 45,
+      "width": 6,
+      "unit": "px",
+      "sha256": "4810d089739759da599dc4ec1deed70fa9e671e599679b99fcb947d919c37647",
+      "green_outline_pixels": 7609
+    },
+    {
+      "id": "Yaw45_Hull20",
+      "angle_deg": 45,
+      "width": 0.2,
+      "unit": "cm",
+      "sha256": "efbfa622f7fc4a4c17d3277ee26189dc438fbeebbb50acfa152cf3cd13e62ff1",
+      "green_outline_pixels": 2226
+    },
+    {
+      "id": "Yaw45_Hull60",
+      "angle_deg": 45,
+      "width": 0.6,
+      "unit": "cm",
+      "sha256": "c86b2ed8155e1ce24fd898154439def9fc726bf20246c42ba0cb8e666d4742ef",
+      "green_outline_pixels": 4838
+    },
+    {
+      "id": "Yaw45_Hull120",
+      "angle_deg": 45,
+      "width": 1.2,
+      "unit": "cm",
+      "sha256": "7223a63426c0d20afc3f262ab006cbab9622617959590ba35a3321a330ff4fd0",
+      "green_outline_pixels": 7935
+    }
+  ],
+  "non_opaque_sections_excluded": [
+    "M_actor_chen_brow_01_002",
+    "M_actor_chen_hair_01_001",
+    "M_eyeshadow_common_01",
+    "M_hairshadow_common_03_001"
+  ],
+  "state": "captured",
+  "base_commit": "ab5b90c",
+  "capture_size": [
+    480,
+    360
+  ],
+  "line_color_linear": [
+    0.06,
+    0.8,
+    0.28
+  ],
+  "script": "Tools/verify_outline_width_gallery.py"
+}

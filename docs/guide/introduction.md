@@ -1,13 +1,9 @@
 # 系统介绍
 
-我们正在开发 Principled NPR，一套面向泛二次元角色的 UE5 材质渲染编辑工具。我们希望美术能直接调整明暗、反光和轮廓这些看得见的效果，再由系统把这些控制转换为具体的渲染参数。
+角色换一盏灯，脸上的阴影就压住了眼睛。描边稍微加粗，远景清楚了，近景又像套上一圈黑框。这些画面问题很具体，解决它们却经常要钻进不同的材质图，在一堆名字相近的参数里找旋钮。
 
-```text
-Principled Parameters → Parameter Mapping → Shader / Rendering Implementation
-```
+我们做 Principled NPR，就是想缩短这段路。美术可以直接说「把明暗交界往后推」「让眼睛有一层深度」「让轮廓在远处也读得出来」。编辑器把这些意图变成可预览的控制，渲染端再选用适合的做法。比如，屏幕描边用像素定宽，外壳描边用模型空间的厘米外扩，两个旋钮各有用处。
 
-NPR 调制窗口提供[统一效果总览](../guides/npr-workspace.md)，可以查看各 Mesh/材质槽已登记的效果，再进入对应编辑页。[Outline 描边](../outline/outline_introduction.md) 支持两种方法、角色与局部设置、对比和预设保存，原有单槽流程继续保留。[Rim Light](../rim/rim_light_introduction.md) 支持 Profile、显式表面输入、实时调参、角色隔离预览和保存绑定；Surface 组合继续保留明确提供的基础表面，不自动分析任意原材质图。
+在 UE 的 **窗口 → NPR 调制** 中，可以先看整个人物，再钻进一个材质槽。描边、Toon 明暗、Rim 和 MatCap 放在「通用」，面部、眼睛和头发放在「特化」。调好的效果可以按功能保存为角色绑定、风格资产或预设，供同一关卡或后续角色使用。
 
-完整参数体系已有数据格式、两份未标定风格草案和基础资产类型；完整自动转换仍未接通。[MatCap](../features/matcap.md) 仍在规划。各项进展和验证范围见[状态与证据](../reference/status.md)。
-
-文档面向角色美术、技术美术和插件开发者。首次使用从[安装](./installation.md)和[快速开始](./quick-start.md)进入；开发扩展先读[架构](../developer/architecture.md)与[参数映射](../principled/mapping.md)。
+从[总体介绍](overview.md)看系统和工作流程，从[安装与环境](installation.md)准备工程。要理解为什么同一个画面意图会对应不同的材质输入，可以继续读 [Principled 参数](../principled/overview.md)。

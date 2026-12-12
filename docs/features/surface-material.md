@@ -4,6 +4,12 @@
 
 这个功能采用方案 B：保留现有 Runtime / Editor、Rim 和 Outline，逐步增加组合能力。**已实现并验证**：2026-10-22 在 UE 5.8.3 / Windows / DX12 SM6 的静态球体上，通过基础表面、同槽多贡献、原生 Toon + Rim 及两种 Outline 共存验证。角色、动画与生产性能仍待验收。
 
+## 实现方式与选择
+
+按现有原表面继续工作时，从相应效果页应用。需要明确组织底色、法线和附加自发光时，用 Surface 家族和 Recipe 指定输入，再由 Composer 生成绑定包。
+
+![Surface · 搭建可组合的材质](/images/parameters/surface.svg)
+
 ## 底层调试与程序接入
 
 1. 在内容浏览器打开 `Principled NPR Content / Surface`。
