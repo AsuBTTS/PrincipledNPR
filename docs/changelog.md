@@ -2,6 +2,7 @@
 
 ## 2026-12-12 文档整站重排
 
+- 阅读到文章末尾后自动进入下一篇；Face 状态改为“已实现但待验证”，并保留未完成项目说明。
 - 按“开始使用 → Principled 参数 → 通用效果 → 特化效果 → 开发者 → 参考资料”重排导航，每个功能页统一为“实现方式对比 → 各方法原理 → 参数与使用 → 实现状态与验证入口”。
 - 新增 12 张原理 SVG：描边两法、Toon 曲线、Rim 角度、MatCap 投影、Surface 合成、Face 距离场 / 图集 / Wrap、Eye 视差，以及 Hair 的 Kajiya–Kay、Marschner、Yan Fur 与参数流。
 - 主要公式改用 LaTeX；新增[总体参数图](principled/chart.md)、[各功能参数图](principled/feature-charts.md)、[模块职责与数据流](developer/modules.md)和[测试配置与复现入口](reference/validation.md)。

@@ -4,7 +4,7 @@
 
 Face 用于调整角色的肤色、法线、面部阴影和皮肤散射。角色转头时，鼻梁和眼窝附近的明暗交界可以由网格受光、手绘贴图或烘焙的距离场控制。
 
-**状态：开发中。** 距离图集烘焙、三路阴影合成、双姿态、逐槽角色材质和工作区都已接通，陈千语和 Wanderer 有实拍，验收关卡的 Win64 打包与 `NPR.Face.RestoredMap` 通过。表情样本、散射画质和全项目 Cook 还在处理，见 [Face 验收记录](../reference/face-validation.md)。
+**状态：已实现但待验证。** 距离图集烘焙、三路阴影合成、双姿态、逐槽角色材质和工作区均已接入，陈千语和 Wanderer 有实拍，验收关卡的 Win64 打包与 `NPR.Face.RestoredMap` 已完成。表情样本、散射画质和全项目 Cook 仍需补齐，见 [Face 验收记录](../reference/face-validation.md)。
 
 ## 1. 实现方式对比
 
@@ -205,6 +205,6 @@ $$
 | Native、Burley 同机位开关 | 灰块与颗粒；目标平台回退 |
 | 验收关卡 Win64 打包、`NPR.Face.RestoredMap` | 全项目 Cook（引擎访问冲突） |
 
-**状态：开发中。** [验收记录](../reference/face-validation.md) · [2026-12-11 复拍归档](../reference/face-dev-validation.md) · [2026-12-10 工作记录](../reference/face-worklog.md) · [参数表](../principled/parameters.md) · [模块架构图](/generated/source/Documentation/Face/Guide/Architecture.svg)
+**状态：已实现但待验证。** [验收记录](../reference/face-validation.md) · [2026-12-11 复拍归档](../reference/face-dev-validation.md) · [2026-12-10 工作记录](../reference/face-worklog.md) · [参数表](../principled/parameters.md) · [模块架构图](/generated/source/Documentation/Face/Guide/Architecture.svg)
 
 源码：[工作区](/generated/source/Plugins/PrincipledNPR/Source/NPREditor/Private/NPRFaceEditorUI.cpp.txt) · [运行时绑定](/generated/source/Plugins/PrincipledNPR/Source/NPRRuntime/Private/NPRStyleBindingFace.cpp.txt) · [光照代码](/generated/source/Tools/Face/FaceLighting.hlsl.txt) · [SDF 响应构建](/generated/source/Tools/Face/build_face_sdf_response.py.txt)

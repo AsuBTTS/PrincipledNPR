@@ -2,7 +2,7 @@
   {
     "id": "face-specialization",
     "page": "features/face.md",
-    "status": "开发中",
+    "status": "已实现但待验证",
     "evidence": ["Documentation/Face/Validation/BakeResults.json", "Documentation/Face/Validation/AtlasReadback.json", "Documentation/Face/Validation/ShadowReadback.json", "Documentation/Face/Validation/Automation.json", "Documentation/Face/Validation/CharacterResults.json", "Documentation/Face/Validation/RoundedBake.json", "Documentation/Face/Validation/FixedKeyMatrix.json", "Documentation/Face/Validation/PersistenceResults.json", "Documentation/Face/WorkLog-2026-12-10.md", "Documentation/Face/Validation/2026-12-10/Regression.json", "Documentation/Face/Validation/2026-12-10/WandererResults.json", "Documentation/Face/Validation/2026-12-10/LightingControlsResults.json", "Documentation/Face/Validation/2026-12-10/ScatterComparisonMetrics.json", "Documentation/Face/Validation/2026-12-10/RoleIsolation.json", "Documentation/Face/Validation/2026-12-10/GpuBudgetTiming.json"]
   },
   {
