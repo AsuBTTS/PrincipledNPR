@@ -1,12 +1,10 @@
 # 安装与环境
 
-五分钟把工程跑起来。
-
-## 你需要
+## 基本环境要求
 
 | 项目 | 要求 |
 | --- | --- |
-| 引擎 | UE 5.8。最近一次验证用 UE 5.8.3（CL 58210709）、Win64、DX12 / SM6 |
+| 引擎 | UE 5.8。 UE 5.8.3（CL 58210709）、Win64、DX12 / SM6 |
 | 编译工具 | UE 5.8 对应的 Windows C++ 工具链（Visual Studio 组件） |
 | 资源 | Git LFS。关卡、材质和贴图都存在 LFS 里 |
 | 文档站（可选） | Node.js 20 或更新版本 |
@@ -23,7 +21,7 @@
 3. **打开工程。** 双击 `PrincipledNPR.uproject`，在菜单 **窗口 → NPR 调制** 打开工作区。
 4. **检查一个项目设置。** 屏幕空间描边依赖 CustomDepth with Stencil，本工程已设 `r.CustomDepth=3`。把插件搬到别的工程时，记得同步这项设置。
 
-## 几个默认场景
+## 默认场景
 
 - 编辑器启动场景：`L_TwoStyle_CharacterProbe`。
 - 游戏默认场景：`L_S58_ToonProbe`，主要用于 Toon 探针。
